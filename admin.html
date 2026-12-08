@@ -470,6 +470,7 @@
       });
 
       renderAdmin();
+      store.ready.then(() => renderAdmin());
     })();
   </script>
 </body>

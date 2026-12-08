@@ -431,15 +431,30 @@
               <span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shield_lock</span>
               <span class="font-body text-body-sm">${escapeHtml(t('cart.escrowNote'))}</span>
             </div>
-            <a href="/checkout" class="w-full text-center bg-secondary text-on-secondary font-label text-label-lg py-gutter-sm px-gutter-md rounded hover:brightness-95 ${items.length === 0 ? 'pointer-events-none opacity-50' : ''}">
-              ${escapeHtml(t('cart.checkoutBtn'))}
-            </a>
+            <div class="flex gap-gutter-sm">
+              ${
+                items.length > 0
+                  ? `<button type="button" id="clear-cart-drawer-btn" class="px-gutter-md py-gutter-sm rounded border border-outline-variant font-label text-label-md text-on-surface hover:border-error hover:text-error shrink-0">
+                      ${escapeHtml(i18n?.getLang() === 'fr' ? 'Vider' : 'Clear')}
+                    </button>`
+                  : ''
+              }
+              <a href="/checkout" class="flex-1 text-center bg-secondary text-on-secondary font-label text-label-lg py-gutter-sm px-gutter-md rounded hover:brightness-95 ${items.length === 0 ? 'pointer-events-none opacity-50' : ''}">
+                ${escapeHtml(t('cart.checkoutBtn'))}
+              </a>
+            </div>
           </div>
         </aside>
       </div>
     `;
 
     document.getElementById('close-cart-btn')?.addEventListener('click', closeCartDrawer);
+    document.getElementById('clear-cart-drawer-btn')?.addEventListener('click', () => {
+      store.clearCart();
+      updateCartBadges();
+      openCartDrawer();
+      showToast(i18n?.getLang() === 'fr' ? 'Panier vidé' : 'Basket cleared', 'info');
+    });
     document.getElementById('cart-backdrop')?.addEventListener('click', (e) => {
       if (e.target.id === 'cart-backdrop') closeCartDrawer();
     });
@@ -529,6 +544,12 @@
   function closeCityModal() {
     const root = document.getElementById('city-modal-root');
     if (root) root.innerHTML = '';
+  }
+
+  if (window.LungobayStore && typeof window.LungobayStore.subscribe === 'function') {
+    window.LungobayStore.subscribe(() => {
+      updateCartBadges();
+    });
   }
 
   window.LungobayUI = {

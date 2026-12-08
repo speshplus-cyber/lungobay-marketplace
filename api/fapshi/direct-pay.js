@@ -1,6 +1,8 @@
 import { metric } from '@vercel/functions';
+import { recordPaymentTx } from '../../lib/db.js';
 import {
   calculateFeeBreakdown,
+  detectCameroonMobileOperator,
   fapshiRequest,
   getFapshiConfig,
   isValidCameroonMobilePhone,
@@ -14,7 +16,8 @@ export async function POST(request) {
     const body = await request.json();
     const amount = Math.round(Number(body.amount) || 0);
     const phone = normalizeCameroonPhone(body.phone);
-    const medium = mapPaymentMethodToFapshiMedium(body.medium || body.paymentMethod || 'mobile money') || 'mobile money';
+    const detected = detectCameroonMobileOperator(phone);
+    const medium = mapPaymentMethodToFapshiMedium(body.medium || body.paymentMethod || '') || detected || 'mobile money';
 
     if (amount < 100) {
       return Response.json({ error: 'Minimum Fapshi payment is 100 FCFA.' }, { status: 400 });
@@ -28,14 +31,17 @@ export async function POST(request) {
     const externalId = String(body.externalId || `LB-${Date.now()}`).replace(/[^a-zA-Z0-9\-_]/g, '').slice(0, 100);
 
     if (!cfg.configured) {
+      const transId = `FAP-MOMO-${Math.floor(100000 + Math.random() * 899999)}`;
+      await recordPaymentTx({ transId, externalId, amount, medium, phone, status: 'PENDING', mode: 'simulation' });
       metric('fapshi.payment.initiated', 1, { flow: 'direct-pay', outcome: 'simulated' });
       return Response.json(
         {
           mode: 'simulation',
           configured: false,
-          transId: `FAP-MOMO-${Math.floor(100000 + Math.random() * 899999)}`,
+          transId,
           externalId,
           medium,
+          detectedOperator: detected,
           phone,
           status: 'PENDING',
           message: 'Fapshi API credentials not configured yet; simulated mobile money prompt triggered.',
@@ -66,6 +72,17 @@ export async function POST(request) {
       );
     }
 
+    await recordPaymentTx({
+      transId: result.data.transId,
+      externalId,
+      amount,
+      medium,
+      phone,
+      status: 'PENDING',
+      mode: cfg.envName,
+      dateInitiated: result.data.dateInitiated
+    });
+
     metric('fapshi.payment.initiated', 1, { flow: 'direct-pay', outcome: 'success' });
     return Response.json(
       {
@@ -75,9 +92,10 @@ export async function POST(request) {
         dateInitiated: result.data.dateInitiated,
         externalId,
         medium,
+        detectedOperator: detected,
         phone,
         status: 'PENDING',
-        message: result.data.message || 'Payment prompt sent to customer phone.',
+        message: result.data.message || 'MoMo USSD prompt sent to customer phone. Approve with your PIN.',
         feeBreakdown
       },
       { status: 200 }

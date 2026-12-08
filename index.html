@@ -267,6 +267,11 @@
       renderProductSections();
       renderTopSellers();
       i18n.applyTranslations();
+      store.ready.then(() => {
+        renderProductSections();
+        renderTopSellers();
+        i18n.applyTranslations();
+      });
 
       let secondsLeft = 4 * 3600 + 28 * 60 + 19;
       const countdownEl = document.getElementById('flash-countdown');

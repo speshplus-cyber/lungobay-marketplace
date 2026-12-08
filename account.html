@@ -416,10 +416,10 @@
           `;
           document.getElementById('settings-form')?.addEventListener('submit', (e) => {
             e.preventDefault();
-            const c = store.getState().customer;
-            c.name = document.getElementById('set-name').value.trim() || c.name;
-            c.phone = document.getElementById('set-phone').value.trim() || c.phone;
-            localStorage.setItem('lungobay_platform_v2', JSON.stringify(store.getState()));
+            store.updateProfile({
+              name: document.getElementById('set-name').value.trim(),
+              phone: document.getElementById('set-phone').value.trim()
+            });
             ui.showToast('Profile settings saved');
             renderSidebar();
           });
@@ -437,6 +437,11 @@
           });
         });
       }
+
+      store.ready.then(() => {
+        renderSidebar();
+        renderContent();
+      });
 
       renderSidebar();
       renderContent();

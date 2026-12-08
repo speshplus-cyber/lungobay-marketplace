@@ -5,6 +5,7 @@
   "type": "module",
   "description": "LUNGOBAY Cameroon multi-vendor marketplace with Fapshi payment & fee processing",
   "dependencies": {
+    "@vercel/blob": "^2.9.0",
     "@vercel/functions": "^3.9.0"
   }
 }

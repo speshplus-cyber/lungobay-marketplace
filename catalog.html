@@ -401,6 +401,7 @@
       });
 
       applyFilters();
+      store.ready.then(() => applyFilters());
     })();
   </script>
 </body>

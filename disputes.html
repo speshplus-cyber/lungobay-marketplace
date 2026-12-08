@@ -423,6 +423,10 @@
       populateOrderSelect();
       renderActiveDispute();
       if (params.get('view') === 'admin') switchDisputeView('admin');
+      store.ready.then(() => {
+        populateOrderSelect();
+        renderActiveDispute();
+      });
     })();
   </script>
 </body>

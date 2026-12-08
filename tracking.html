@@ -318,6 +318,11 @@
       renderTrackingTimeline();
       renderPartnerTable();
       if (params.get('view') === 'partner') switchTrackingView('partner');
+      store.ready.then(() => {
+        populateOrderSelector();
+        renderTrackingTimeline();
+        renderPartnerTable();
+      });
     })();
   </script>
 </body>

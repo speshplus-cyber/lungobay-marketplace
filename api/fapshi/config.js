@@ -1,3 +1,4 @@
+import { storageMode } from '../../lib/db.js';
 import { getFapshiConfig } from '../../lib/fapshi.js';
 
 export async function GET() {
@@ -12,7 +13,9 @@ export async function GET() {
         feePercent: cfg.feePercent,
         currency: process.env.APP_CURRENCY || 'FCFA',
         country: process.env.APP_COUNTRY || 'CM',
-        channels: ['mobile money', 'orange money', 'card']
+        storage: storageMode(),
+        channels: ['mobile money', 'orange money', 'card'],
+        webhookEndpoints: ['/api/fapshi/webhook', '/api/webhooks/fapshi']
       },
       { status: 200 }
     );

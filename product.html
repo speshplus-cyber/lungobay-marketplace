@@ -403,6 +403,7 @@
       }
 
       renderReviewsAndQA();
+      store.ready.then(() => renderReviewsAndQA());
 
       document.getElementById('review-form').addEventListener('submit', (e) => {
         e.preventDefault();

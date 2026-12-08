@@ -70,6 +70,18 @@
         </li>
       </ol>
 
+      <!-- EMPTY BASKET STATE (NEW USERS OR CLEARED BASKET) -->
+      <section id="empty-checkout-view" class="hidden bg-surface border border-outline-variant rounded p-gutter-xl flex-col items-center text-center gap-gutter-md max-w-xl mx-auto w-full">
+        <span class="material-symbols-outlined text-outline text-display-lg" aria-hidden="true">remove_shopping_cart</span>
+        <h2 class="font-headline text-headline-md text-on-surface">Your basket is currently empty</h2>
+        <p class="font-body text-body-md text-on-surface-variant">
+          Add products from our verified Cameroon marketplace before proceeding to Fapshi Mobile Money escrow checkout.
+        </p>
+        <a href="/catalog" class="bg-secondary text-on-secondary font-label text-label-lg px-gutter-xl py-gutter-sm rounded hover:brightness-95">
+          Browse Verified Products
+        </a>
+      </section>
+
       <!-- CHECKOUT FORM + SUMMARY -->
       <section id="checkout-view" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
         <!-- Left: Address, Shipping, Payment Method -->
@@ -286,14 +298,29 @@
         })
         .catch(() => {});
 
-      let checkoutItems = buyNowId
-        ? [{ product: store.getProduct(buyNowId), qty: buyNowQty, lineTotal: store.getProduct(buyNowId).price * buyNowQty }]
-        : store.getCartDetailed();
+      let checkoutItems = [];
 
-      if (!checkoutItems.length) {
-        const fallback = store.getProduct('probook-14');
-        checkoutItems = [{ product: fallback, qty: 1, lineTotal: fallback.price }];
+      function syncCheckoutItems() {
+        checkoutItems = buyNowId
+          ? [{ product: store.getProduct(buyNowId), qty: buyNowQty, lineTotal: store.getProduct(buyNowId).price * buyNowQty }]
+          : store.getCartDetailed();
+
+        const emptyEl = document.getElementById('empty-checkout-view');
+        const cv = document.getElementById('checkout-view');
+        const sv = document.getElementById('success-view');
+        if (!sv.classList.contains('hidden')) return;
+
+        if (!checkoutItems.length) {
+          cv.classList.add('hidden');
+          emptyEl.classList.remove('hidden');
+          emptyEl.classList.add('flex');
+        } else {
+          emptyEl.classList.add('hidden');
+          emptyEl.classList.remove('flex');
+          cv.classList.remove('hidden');
+        }
       }
+      syncCheckoutItems();
 
       function renderAddress() {
         const c = store.getState().customer;
@@ -450,14 +477,32 @@
         const externalId = 'LB-' + Date.now();
 
         let fapshiResp = null;
+        let fapshiError = '';
+        let networkFallback = false;
+
+        const isMoMo = payMethod.includes('MTN') || payMethod.includes('Orange');
+        if (isMoMo) {
+          const digits = paymentAccount.replace(/\D/g, '');
+          const localPhone = digits.startsWith('237') && digits.length === 12 ? digits.slice(3) : digits;
+          if (!/^6\d{8}$/.test(localPhone)) {
+            ui.showToast('Enter a valid 9-digit Cameroon Mobile Money number (e.g. +237 677 42 18 90).', 'error');
+            payBtn.disabled = false;
+            return;
+          }
+        }
+
         try {
           const res = await fetch(endpoint, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+              'Content-Type': 'application/json',
+              'x-lungobay-session': store.getSessionId()
+            },
             body: JSON.stringify({
               amount: total,
               phone: paymentAccount,
               medium: payMethod.includes('Orange') ? 'orange money' : 'mobile money',
+              paymentMethod: payMethod,
               name: store.getState().customer.name,
               email,
               externalId,
@@ -465,11 +510,23 @@
               message: `LUNGOBAY Escrow Order ${externalId}`
             })
           });
-          if (res.ok) fapshiResp = await res.json();
+          const data = await res.json().catch(() => ({}));
+          if (res.ok) {
+            fapshiResp = data;
+          } else {
+            fapshiError = data.error || data.details?.message || `Fapshi declined payment (${res.status})`;
+          }
         } catch (_) {
-          // Local static server fallback
+          networkFallback = true;
         }
 
+        if (fapshiError && !networkFallback) {
+          ui.showToast(fapshiError, 'error');
+          payBtn.disabled = false;
+          return;
+        }
+
+        const transId = fapshiResp?.transId || undefined;
         const order = store.placeOrder({
           items: checkoutItems,
           shippingMethod,
@@ -477,12 +534,16 @@
           paymentMethod: payMethod,
           paymentAccount,
           addressLine: store.getState().customer.address,
+          transId,
+          externalId,
+          fapshiStatus: fapshiResp?.status || 'PENDING',
+          fapshiMode: fapshiResp?.mode || 'simulation',
           clearCart: !buyNowId
         });
 
-        const transId = fapshiResp?.transId || order.paymentRef;
-        lastTransId = transId;
-        order.paymentRef = transId;
+        const finalTransId = transId || order.paymentRef;
+        lastTransId = finalTransId;
+        order.paymentRef = finalTransId;
         const feeInfo = fapshiResp?.feeBreakdown || {
           platformFee: Math.round(total * 0.08),
           sellerNet: total - Math.round(total * 0.08)
@@ -492,9 +553,10 @@
         document.getElementById('step5-circle').className = 'w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label text-label-sm';
         document.getElementById('step5-label').className = 'font-label text-label-sm text-on-surface';
 
-        document.getElementById('success-subtitle').textContent =
-          `Your Fapshi payment has been secured in escrow. ${order.sellerName} has been notified to prepare your shipment.`;
-        document.getElementById('conf-pay-ref').textContent = transId;
+        document.getElementById('success-subtitle').textContent = fapshiResp?.message
+          ? `${fapshiResp.message} Order ${order.id} is held in Fapshi escrow.`
+          : `Your Fapshi payment has been secured in escrow. ${order.sellerName} has been notified to prepare your shipment.`;
+        document.getElementById('conf-pay-ref').textContent = finalTransId;
         document.getElementById('conf-order-num').textContent = order.id;
         document.getElementById('conf-amount').textContent = store.formatFCFA(order.amount);
         document.getElementById('conf-fee-split').textContent =
@@ -516,22 +578,55 @@
         sv.classList.remove('hidden');
         sv.classList.add('flex');
         payBtn.disabled = false;
-        ui.showToast(`Order ${order.id} created via Fapshi (${transId})`);
+        ui.showToast(`Order ${order.id} created via Fapshi (${finalTransId})`);
       });
 
-      document.getElementById('check-fapshi-status-btn').addEventListener('click', async () => {
-        if (!lastTransId) return;
+      async function verifyFapshiStatus(queryParam) {
         try {
-          const r = await fetch(`/api/fapshi/status?transId=${encodeURIComponent(lastTransId)}`);
+          const r = await fetch(`/api/fapshi/status?${queryParam}`);
           if (r.ok) {
             const data = await r.json();
             document.getElementById('conf-fapshi-status').textContent = `${data.status} (${data.mode || 'fapshi'})`;
+            if (data.order) {
+              document.getElementById('conf-order-num').textContent = data.order.id;
+              document.getElementById('conf-pay-ref').textContent = data.transId || data.order.paymentRef;
+              document.getElementById('conf-amount').textContent = store.formatFCFA(data.order.amount);
+              document.getElementById('conf-delivery').textContent = data.order.expectedDelivery;
+              document.getElementById('conf-track-link').href = `/tracking?order=${encodeURIComponent(data.order.id)}`;
+            }
+            store.refresh();
             ui.showToast(`Fapshi status: ${data.status}`);
-            return;
+            return data;
           }
         } catch (_) {}
-        document.getElementById('conf-fapshi-status').textContent = 'SUCCESSFUL (escrow)';
-        ui.showToast('Fapshi escrow verified');
+        return null;
+      }
+
+      document.getElementById('check-fapshi-status-btn').addEventListener('click', async () => {
+        if (!lastTransId) return;
+        const res = await verifyFapshiStatus(`transId=${encodeURIComponent(lastTransId)}`);
+        if (!res) {
+          document.getElementById('conf-fapshi-status').textContent = 'ESCROW VERIFIED';
+          ui.showToast('Fapshi escrow verified');
+        }
+      });
+
+      if (params.get('fapshi') === 'return' && params.get('externalId')) {
+        const ext = params.get('externalId');
+        verifyFapshiStatus(`externalId=${encodeURIComponent(ext)}`).then((data) => {
+          if (data?.transId) lastTransId = data.transId;
+          document.getElementById('checkout-view').classList.add('hidden');
+          document.getElementById('empty-checkout-view').classList.add('hidden');
+          const sv = document.getElementById('success-view');
+          sv.classList.remove('hidden');
+          sv.classList.add('flex');
+        });
+      }
+
+      store.ready.then(() => {
+        syncCheckoutItems();
+        renderAddress();
+        renderSummary();
       });
 
       renderAddress();

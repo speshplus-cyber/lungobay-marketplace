@@ -1,4 +1,5 @@
 import { metric } from '@vercel/functions';
+import { recordPaymentTx } from '../../lib/db.js';
 import { calculateFeeBreakdown, fapshiRequest, getFapshiConfig } from '../../lib/fapshi.js';
 
 export async function POST(request) {
@@ -15,12 +16,14 @@ export async function POST(request) {
     const externalId = String(body.externalId || `LB-${Date.now()}`).replace(/[^a-zA-Z0-9\-_]/g, '').slice(0, 100);
 
     if (!cfg.configured) {
+      const transId = `FAP-SIM-${Math.floor(100000 + Math.random() * 899999)}`;
+      await recordPaymentTx({ transId, externalId, amount, status: 'CREATED', mode: 'simulation' });
       metric('fapshi.payment.initiated', 1, { flow: 'initiate-pay', outcome: 'simulated' });
       return Response.json(
         {
           mode: 'simulation',
           configured: false,
-          transId: `FAP-SIM-${Math.floor(100000 + Math.random() * 899999)}`,
+          transId,
           externalId,
           status: 'CREATED',
           link: null,
@@ -37,7 +40,7 @@ export async function POST(request) {
       email: body.email || undefined,
       userId: body.userId || 'lungobay-customer',
       externalId,
-      redirectUrl: body.redirectUrl || `${origin}/checkout.html?fapshi=return&externalId=${encodeURIComponent(externalId)}`,
+      redirectUrl: body.redirectUrl || `${origin}/checkout?fapshi=return&externalId=${encodeURIComponent(externalId)}`,
       message: body.message || `LUNGOBAY Escrow Order ${externalId}`,
       cardOnly: Boolean(body.cardOnly)
     };
@@ -51,6 +54,16 @@ export async function POST(request) {
         { status: result.status || 502 }
       );
     }
+
+    await recordPaymentTx({
+      transId: result.data.transId,
+      externalId,
+      amount,
+      link: result.data.link,
+      status: 'CREATED',
+      mode: cfg.envName,
+      dateInitiated: result.data.dateInitiated
+    });
 
     metric('fapshi.payment.initiated', 1, { flow: 'initiate-pay', outcome: 'success' });
     return Response.json(
