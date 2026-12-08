@@ -435,7 +435,7 @@
               ${
                 items.length > 0
                   ? `<button type="button" id="clear-cart-drawer-btn" class="px-gutter-md py-gutter-sm rounded border border-outline-variant font-label text-label-md text-on-surface hover:border-error hover:text-error shrink-0">
-                      ${escapeHtml(i18n?.getLang() === 'fr' ? 'Vider' : 'Clear')}
+                      ${escapeHtml(window.LungobayI18n?.getLang() === 'fr' ? 'Vider' : 'Clear')}
                     </button>`
                   : ''
               }
@@ -453,7 +453,7 @@
       store.clearCart();
       updateCartBadges();
       openCartDrawer();
-      showToast(i18n?.getLang() === 'fr' ? 'Panier vidé' : 'Basket cleared', 'info');
+      showToast(window.LungobayI18n?.getLang() === 'fr' ? 'Panier vidé' : 'Basket cleared', 'info');
     });
     document.getElementById('cart-backdrop')?.addEventListener('click', (e) => {
       if (e.target.id === 'cart-backdrop') closeCartDrawer();
