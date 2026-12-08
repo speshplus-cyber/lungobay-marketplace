@@ -1,5 +1,13 @@
 import { metric } from '@vercel/functions';
-import { getSession, parseSessionId, saveSession, sessionCookieHeader } from '../lib/db.js';
+import {
+  buildPublicUser,
+  getSession,
+  getUserById,
+  parseSessionId,
+  saveSession,
+  saveUser,
+  sessionCookieHeader
+} from '../lib/db.js';
 
 function jsonWithSession(sid, payload, status = 200) {
   return Response.json(payload, {
@@ -66,6 +74,9 @@ export async function POST(request) {
     } else if (action === 'set_city') {
       if (body.city) session.selectedCity = String(body.city).trim();
     } else if (action === 'add_address') {
+      if (!session.authenticated || !session.customer) {
+        return Response.json({ error: 'Sign in required to save delivery addresses.', code: 'AUTH_REQUIRED' }, { status: 401 });
+      }
       const addr = body.address || {};
       if (!addr.line) {
         return Response.json({ error: 'Address line is required' }, { status: 400 });
@@ -79,13 +90,17 @@ export async function POST(request) {
         city: addr.city || session.selectedCity,
         isDefault: true
       };
+      session.customer.savedAddresses = Array.isArray(session.customer.savedAddresses) ? session.customer.savedAddresses : [];
       session.customer.savedAddresses.forEach((a) => (a.isDefault = false));
       session.customer.savedAddresses.unshift(newAddr);
       session.customer.address = newAddr.line;
       session.customer.phone = newAddr.phone;
       session.selectedCity = newAddr.city;
     } else if (action === 'set_default_address') {
-      const target = session.customer.savedAddresses.find((a) => a.id === body.addrId);
+      if (!session.authenticated || !session.customer) {
+        return Response.json({ error: 'Sign in required.', code: 'AUTH_REQUIRED' }, { status: 401 });
+      }
+      const target = (session.customer.savedAddresses || []).find((a) => a.id === body.addrId);
       if (target) {
         session.customer.savedAddresses.forEach((a) => (a.isDefault = a.id === body.addrId));
         session.customer.address = target.line;
@@ -93,6 +108,9 @@ export async function POST(request) {
         session.selectedCity = target.city;
       }
     } else if (action === 'update_profile') {
+      if (!session.authenticated || !session.customer) {
+        return Response.json({ error: 'Sign in required.', code: 'AUTH_REQUIRED' }, { status: 401 });
+      }
       if (body.name) {
         session.customer.name = String(body.name).trim();
         const parts = session.customer.name.split(/\s+/);
@@ -107,9 +125,20 @@ export async function POST(request) {
       if (body.phone) session.customer.phone = String(body.phone).trim();
       if (body.email) session.customer.email = String(body.email).trim();
     } else if (action === 'mark_notifications_read') {
-      (session.customer.notifications || []).forEach((n) => (n.unread = false));
+      if (session.customer?.notifications) {
+        session.customer.notifications.forEach((n) => (n.unread = false));
+      }
     } else {
       return Response.json({ error: `Unknown cart/session action: ${action}` }, { status: 400 });
+    }
+
+    if (session.authenticated && session.userId && ['add_address', 'set_default_address', 'update_profile', 'mark_notifications_read'].includes(action)) {
+      const existingUser = await getUserById(session.userId);
+      if (existingUser && session.customer) {
+        const merged = { ...existingUser, ...session.customer, city: session.selectedCity };
+        await saveUser(merged);
+        session.customer = buildPublicUser(merged);
+      }
     }
 
     await saveSession(sid, session);

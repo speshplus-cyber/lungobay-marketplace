@@ -29,7 +29,7 @@
       ]
     },
     {
-      "source": "/(admin|seller|checkout|account)(.*)",
+      "source": "/(admin|seller|checkout|account|auth)(.*)",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]

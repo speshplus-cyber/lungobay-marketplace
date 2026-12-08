@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In or Create Account — LUNGOBAY Cameroon</title>
+  <meta name="description" content="Create your LUNGOBAY buyer account, sign in, or reset your password to shop safely across Cameroon with Mobile Money escrow.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101D36">
+  <link rel="canonical" href="https://www.lungobay.com/auth">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header id="app-header"></header>
+
+    <main class="flex-1 max-w-2xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm self-start">
+            <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shield_lock</span>
+            <span>LUNGOBAY Buyer Account Protection</span>
+          </span>
+          <h1 id="auth-page-heading" class="font-headline text-headline-md text-on-surface">Create Account, Sign In, or Reset Password</h1>
+          <p id="auth-next-note" class="font-body text-body-sm text-on-surface-variant">
+            Every LUNGOBAY shopper must create an account or sign in before completing purchases with MTN MoMo, Orange Money, or Card.
+          </p>
+        </div>
+
+        <!-- Tabs -->
+        <div role="tablist" aria-label="Account Access Options" class="grid grid-cols-3 gap-gutter-xs bg-surface-container-low p-gutter-xs rounded border border-outline-variant">
+          <button type="button" id="auth-tab-register" role="tab" aria-selected="true" class="py-gutter-xs px-gutter-sm rounded-sm font-label text-label-md bg-primary text-on-primary">Create Account</button>
+          <button type="button" id="auth-tab-login" role="tab" aria-selected="false" class="py-gutter-xs px-gutter-sm rounded-sm font-label text-label-md text-on-surface hover:bg-surface-container">Sign In</button>
+          <button type="button" id="auth-tab-forgot" role="tab" aria-selected="false" class="py-gutter-xs px-gutter-sm rounded-sm font-label text-label-md text-on-surface hover:bg-surface-container">Forgot Password</button>
+        </div>
+
+        <!-- CREATE ACCOUNT FORM -->
+        <form id="register-form" class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-name" class="font-label text-label-md text-on-surface">Full Name</label>
+              <input id="reg-name" type="text" required placeholder="e.g. Jean-Paul Kamga" class="rounded-sm border-outline-variant font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-email" class="font-label text-label-md text-on-surface">Email Address</label>
+              <input id="reg-email" type="email" required placeholder="you@example.com" class="rounded-sm border-outline-variant font-body text-body-md">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-phone" class="font-label text-label-md text-on-surface">Mobile Money Phone (Cameroon)</label>
+              <input id="reg-phone" type="tel" required placeholder="+237 677 42 18 90" class="rounded-sm border-outline-variant font-mono text-mono-sm tabular-nums">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-city" class="font-label text-label-md text-on-surface">City</label>
+              <select id="reg-city" class="rounded-sm border-outline-variant font-body text-body-md">
+                <option value="Douala">Douala</option>
+                <option value="Yaoundé">Yaoundé</option>
+                <option value="Bafoussam">Bafoussam</option>
+                <option value="Bamenda">Bamenda</option>
+                <option value="Limbe">Limbe</option>
+                <option value="Kribi">Kribi</option>
+                <option value="Garoua">Garoua</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-address" class="font-label text-label-md text-on-surface">Delivery Quarter / Street</label>
+              <input id="reg-address" type="text" required placeholder="e.g. Bonapriso / Bastos" class="rounded-sm border-outline-variant font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="reg-password" class="font-label text-label-md text-on-surface">Password (min 6 chars)</label>
+              <input id="reg-password" type="password" required minlength="6" placeholder="••••••••" class="rounded-sm border-outline-variant font-body text-body-md">
+            </div>
+          </div>
+
+          <button type="submit" id="reg-submit-btn" class="w-full bg-secondary text-on-secondary font-label text-label-lg py-gutter-sm px-gutter-lg rounded hover:brightness-95">
+            Create Account &amp; Continue
+          </button>
+        </form>
+
+        <!-- SIGN IN FORM -->
+        <form id="login-form" class="hidden flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="login-email" class="font-label text-label-md text-on-surface">Email Address</label>
+            <input id="login-email" type="email" required placeholder="you@example.com" class="rounded-sm border-outline-variant font-body text-body-md">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label for="login-password" class="font-label text-label-md text-on-surface">Password</label>
+              <button type="button" id="go-forgot-link" class="font-label text-label-sm text-primary hover:underline">Forgot password?</button>
+            </div>
+            <input id="login-password" type="password" required placeholder="••••••••" class="rounded-sm border-outline-variant font-body text-body-md">
+          </div>
+          <button type="submit" id="login-submit-btn" class="w-full bg-primary text-on-primary font-label text-label-lg py-gutter-sm px-gutter-lg rounded hover:bg-primary-container">
+            Sign In to LUNGOBAY
+          </button>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            New to LUNGOBAY? <button type="button" id="go-register-link" class="text-primary font-label text-label-sm hover:underline">Create an account</button>.
+          </p>
+        </form>
+
+        <!-- FORGOT PASSWORD FORM -->
+        <div id="forgot-panel" class="hidden flex-col gap-gutter-md">
+          <form id="forgot-request-form" class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="forgot-email" class="font-label text-label-md text-on-surface">Registered Email Address</label>
+              <input id="forgot-email" type="email" required placeholder="you@example.com" class="rounded-sm border-outline-variant font-body text-body-md">
+            </div>
+            <button type="submit" id="forgot-send-btn" class="w-full bg-primary text-on-primary font-label text-label-lg py-gutter-sm px-gutter-lg rounded hover:bg-primary-container">
+              Send 6-Digit Reset Code
+            </button>
+          </form>
+
+          <div id="forgot-code-banner" class="hidden bg-tertiary-container border border-trust-green rounded p-gutter-sm font-body text-body-sm text-on-tertiary-container"></div>
+
+          <form id="forgot-reset-form" class="hidden flex-col gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="reset-code" class="font-label text-label-md text-on-surface">6-Digit Reset Code</label>
+                <input id="reset-code" type="text" required maxlength="6" placeholder="123456" class="rounded-sm border-outline-variant font-mono text-mono-sm tabular-nums">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="reset-new-password" class="font-label text-label-md text-on-surface">New Password (min 6 chars)</label>
+                <input id="reset-new-password" type="password" required minlength="6" placeholder="••••••••" class="rounded-sm border-outline-variant font-body text-body-md">
+              </div>
+            </div>
+            <button type="submit" id="reset-submit-btn" class="w-full bg-secondary text-on-secondary font-label text-label-lg py-gutter-sm px-gutter-lg rounded hover:brightness-95">
+              Reset Password &amp; Sign In
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer id="app-footer"></footer>
+  </div>
+
+  <script src="/js/store.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/ui.js"></script>
+  <script>
+    (function initAuthPage() {
+      const store = window.LungobayStore;
+      const ui = window.LungobayUI;
+      const params = new URLSearchParams(window.location.search);
+      const nextUrl = params.get('next') || '/account';
+
+      ui.renderHeader({ activeAccount: true });
+      ui.renderFooter();
+
+      const tabReg = document.getElementById('auth-tab-register');
+      const tabLog = document.getElementById('auth-tab-login');
+      const tabFor = document.getElementById('auth-tab-forgot');
+      const formReg = document.getElementById('register-form');
+      const formLog = document.getElementById('login-form');
+      const panelFor = document.getElementById('forgot-panel');
+
+      function switchTab(tab) {
+        const map = [
+          { id: 'register', btn: tabReg, el: formReg },
+          { id: 'login', btn: tabLog, el: formLog },
+          { id: 'forgot', btn: tabFor, el: panelFor }
+        ];
+        map.forEach((item) => {
+          const active = item.id === tab;
+          item.btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          item.btn.className = active
+            ? 'py-gutter-xs px-gutter-sm rounded-sm font-label text-label-md bg-primary text-on-primary'
+            : 'py-gutter-xs px-gutter-sm rounded-sm font-label text-label-md text-on-surface hover:bg-surface-container';
+          item.el.classList.toggle('hidden', !active);
+          item.el.classList.toggle('flex', active);
+        });
+      }
+
+      tabReg.addEventListener('click', () => switchTab('register'));
+      tabLog.addEventListener('click', () => switchTab('login'));
+      tabFor.addEventListener('click', () => switchTab('forgot'));
+      document.getElementById('go-forgot-link').addEventListener('click', () => switchTab('forgot'));
+      document.getElementById('go-register-link').addEventListener('click', () => switchTab('register'));
+
+      const initialTab = params.get('tab');
+      if (initialTab === 'login' || initialTab === 'forgot' || initialTab === 'register') {
+        switchTab(initialTab);
+      }
+
+      if (nextUrl.includes('/checkout')) {
+        document.getElementById('auth-next-note').textContent =
+          'Sign in or create your LUNGOBAY account to complete your purchase and trigger Fapshi Mobile Money escrow.';
+      }
+
+      formReg.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('reg-submit-btn');
+        btn.disabled = true;
+        try {
+          await store.register({
+            name: document.getElementById('reg-name').value.trim(),
+            email: document.getElementById('reg-email').value.trim(),
+            phone: document.getElementById('reg-phone').value.trim(),
+            city: document.getElementById('reg-city').value,
+            address: document.getElementById('reg-address').value.trim(),
+            password: document.getElementById('reg-password').value
+          });
+          ui.showToast('Account created! Redirecting...');
+          setTimeout(() => {
+            window.location.href = nextUrl;
+          }, 350);
+        } catch (err) {
+          ui.showToast(err.message || 'Could not create account', 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      formLog.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('login-submit-btn');
+        btn.disabled = true;
+        try {
+          await store.login({
+            email: document.getElementById('login-email').value.trim(),
+            password: document.getElementById('login-password').value
+          });
+          ui.showToast('Signed in! Redirecting...');
+          setTimeout(() => {
+            window.location.href = nextUrl;
+          }, 350);
+        } catch (err) {
+          ui.showToast(err.message || 'Sign in failed', 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      let forgotEmailValue = '';
+      document.getElementById('forgot-request-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('forgot-send-btn');
+        forgotEmailValue = document.getElementById('forgot-email').value.trim();
+        btn.disabled = true;
+        try {
+          const data = await store.forgotPassword(forgotEmailValue);
+          const banner = document.getElementById('forgot-code-banner');
+          banner.textContent = data.resetCode
+            ? `Recovery code for ${forgotEmailValue}: ${data.resetCode} (expires in ${data.expiresInMinutes} minutes).`
+            : data.message;
+          banner.classList.remove('hidden');
+          const rf = document.getElementById('forgot-reset-form');
+          rf.classList.remove('hidden');
+          rf.classList.add('flex');
+          ui.showToast('Reset code generated');
+        } catch (err) {
+          ui.showToast(err.message || 'Could not request reset code', 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('forgot-reset-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('reset-submit-btn');
+        btn.disabled = true;
+        try {
+          await store.resetPassword({
+            email: forgotEmailValue || document.getElementById('forgot-email').value.trim(),
+            code: document.getElementById('reset-code').value.trim(),
+            newPassword: document.getElementById('reset-new-password').value
+          });
+          ui.showToast('Password updated! Signed in.');
+          setTimeout(() => {
+            window.location.href = nextUrl;
+          }, 350);
+        } catch (err) {
+          ui.showToast(err.message || 'Password reset failed', 'error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      store.ready.then(() => {
+        if (store.isAuthenticated() && params.get('force') !== '1') {
+          window.location.href = nextUrl;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

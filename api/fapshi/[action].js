@@ -1,5 +1,13 @@
 import { metric } from '@vercel/functions';
-import { getCollection, getPaymentTx, mutateCollection, recordPaymentTx, storageMode } from '../../lib/db.js';
+import {
+  getCollection,
+  getPaymentTx,
+  getSession,
+  mutateCollection,
+  parseSessionId,
+  recordPaymentTx,
+  storageMode
+} from '../../lib/db.js';
 import {
   calculateFeeBreakdown,
   detectCameroonMobileOperator,
@@ -116,7 +124,22 @@ async function handleStatus(request) {
 async function handleDirectPay(request) {
   const startedAt = performance.now();
   try {
-    const body = await request.json();
+    const { sid } = parseSessionId(request);
+    const session = await getSession(sid);
+    if (!session.authenticated || !session.userId) {
+      metric('fapshi.payment.initiated', 1, { flow: 'direct-pay', outcome: 'unauthorized' });
+      return Response.json(
+        { error: 'Account required: please create an account or sign in before making a payment.', code: 'AUTH_REQUIRED' },
+        { status: 401 }
+      );
+    }
+
+    let body = {};
+    try {
+      body = await request.json();
+    } catch (_) {
+      return Response.json({ error: 'Invalid JSON request body' }, { status: 400 });
+    }
     const amount = Math.round(Number(body.amount) || 0);
     const phone = normalizeCameroonPhone(body.phone);
     const detected = detectCameroonMobileOperator(phone);
@@ -215,7 +238,22 @@ async function handleDirectPay(request) {
 async function handleInitiatePay(request) {
   const startedAt = performance.now();
   try {
-    const body = await request.json();
+    const { sid } = parseSessionId(request);
+    const session = await getSession(sid);
+    if (!session.authenticated || !session.userId) {
+      metric('fapshi.payment.initiated', 1, { flow: 'initiate-pay', outcome: 'unauthorized' });
+      return Response.json(
+        { error: 'Account required: please create an account or sign in before making a payment.', code: 'AUTH_REQUIRED' },
+        { status: 401 }
+      );
+    }
+
+    let body = {};
+    try {
+      body = await request.json();
+    } catch (_) {
+      return Response.json({ error: 'Invalid JSON request body' }, { status: 400 });
+    }
     const amount = Math.round(Number(body.amount) || 0);
     if (amount < 100) {
       return Response.json({ error: 'Minimum Fapshi amount is 100 FCFA.' }, { status: 400 });

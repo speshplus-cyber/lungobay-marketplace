@@ -70,9 +70,19 @@
       ui.renderHeader({ activeAccount: true });
       ui.renderFooter();
 
+      function getUserOrders(state) {
+        const c = state.customer || {};
+        return state.orders.filter(
+          (o) =>
+            (c.id && o.userId === c.id) ||
+            (c.email && o.customerEmail === c.email) ||
+            (c.id === 'usr_clarisse_cm' && o.belongsToCurrentUser)
+        );
+      }
+
       function renderSidebar() {
         const state = store.getState();
-        const userOrders = state.orders.filter((o) => o.belongsToCurrentUser);
+        const userOrders = getUserOrders(state);
         const activeDisputes = state.disputes.filter((d) => !d.adminStatus.includes('Refund') && !d.adminStatus.includes('Payout')).length;
         const unreadNotifs = state.customer.notifications.filter((n) => n.unread).length;
 
@@ -109,12 +119,21 @@
           `;
             })
             .join('') +
-          `<div class="pt-gutter-sm mt-gutter-xs border-t border-outline-variant">
-            <a href="/" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-error hover:bg-error-container font-label text-label-md transition-colors duration-state-change">
+          `<div class="pt-gutter-sm mt-gutter-xs border-t border-outline-variant flex flex-col gap-gutter-xs">
+            <button type="button" id="account-logout-btn" class="w-full flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-error hover:bg-error-container font-label text-label-md transition-colors duration-state-change text-left">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+              <span>Sign Out</span>
+            </button>
+            <a href="/" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
               <span>Back to Storefront</span>
             </a>
           </div>`;
+
+        document.getElementById('account-logout-btn')?.addEventListener('click', async () => {
+          await store.logout();
+          window.location.href = '/auth?tab=login';
+        });
 
         navEl.querySelectorAll('[data-acc-tab]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -190,7 +209,7 @@
 
       function renderContent() {
         const state = store.getState();
-        const userOrders = state.orders.filter((o) => o.belongsToCurrentUser);
+        const userOrders = getUserOrders(state);
         const pendingCount = userOrders.filter((o) => !['Completed', 'Refunded'].includes(o.status)).length;
         const deliveredCount = userOrders.filter((o) => o.status === 'Completed' || o.status.includes('Delivered')).length;
         const activeDisputesCount = state.disputes.filter((d) => !d.adminStatus.includes('Refund') && !d.adminStatus.includes('Payout')).length;
@@ -237,7 +256,12 @@
                 <h2 class="font-headline text-headline-sm text-on-surface">Recent Orders</h2>
                 <button type="button" id="view-all-orders-link" class="font-label text-label-lg text-primary hover:underline">View all ${userOrders.length} orders</button>
               </div>
-              ${userOrders.slice(0, 4).map(renderOrderCard).join('')}
+              ${userOrders.length
+                ? userOrders.slice(0, 4).map(renderOrderCard).join('')
+                : `<div class="bg-surface border border-outline-variant rounded p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+                    <p class="font-body text-body-md text-on-surface-variant">You have not placed any orders yet.</p>
+                    <a href="/catalog" class="bg-secondary text-on-secondary font-label text-label-md px-gutter-lg py-gutter-sm rounded">Browse Verified Products</a>
+                  </div>`}
             </div>
           `;
           document.getElementById('view-all-orders-link')?.addEventListener('click', () => {
@@ -247,7 +271,12 @@
           });
         } else if (activeTab === 'orders' || activeTab === 'tracking') {
           heading.textContent = activeTab === 'tracking' ? 'Track Packages' : 'My Orders';
-          container.innerHTML = `<div class="flex flex-col gap-gutter-md">${userOrders.map(renderOrderCard).join('')}</div>`;
+          container.innerHTML = userOrders.length
+            ? `<div class="flex flex-col gap-gutter-md">${userOrders.map(renderOrderCard).join('')}</div>`
+            : `<div class="bg-surface border border-outline-variant rounded p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+                <p class="font-body text-body-md text-on-surface-variant">You have not placed any orders yet.</p>
+                <a href="/catalog" class="bg-secondary text-on-secondary font-label text-label-md px-gutter-lg py-gutter-sm rounded">Browse Verified Products</a>
+              </div>`;
         } else if (activeTab === 'wishlist') {
           heading.textContent = 'My Wishlist';
           const wishedProducts = state.wishlist.map((id) => store.getProduct(id)).filter(Boolean);
@@ -439,6 +468,10 @@
       }
 
       store.ready.then(() => {
+        if (!store.isAuthenticated()) {
+          window.location.href = '/auth?tab=login&next=' + encodeURIComponent('/account' + window.location.search);
+          return;
+        }
         renderSidebar();
         renderContent();
       });

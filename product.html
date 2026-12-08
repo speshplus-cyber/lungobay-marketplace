@@ -355,7 +355,13 @@
 
       document.getElementById('buy-now-btn').addEventListener('click', () => {
         const qty = Number(document.getElementById('qty-select').value || 1);
-        window.location.href = `/checkout?buynow=${encodeURIComponent(product.id)}&qty=${qty}`;
+        const targetUrl = `/checkout?buynow=${encodeURIComponent(product.id)}&qty=${qty}`;
+        if (!store.isAuthenticated()) {
+          ui.showToast('Create an account or sign in before making a purchase', 'info');
+          window.location.href = `/auth?tab=register&next=${encodeURIComponent(targetUrl)}`;
+          return;
+        }
+        window.location.href = targetUrl;
       });
 
       function renderReviewsAndQA() {

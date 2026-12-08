@@ -68,10 +68,10 @@
         <div class="order-2 lg:order-3 flex items-center gap-gutter-sm md:gap-gutter-md shrink-0">
           ${i18n ? i18n.renderLangToggleHtml() : ''}
 
-          <a href="/account" class="hidden md:flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm ${activeAccount ? 'bg-primary-container' : 'hover:bg-primary-container'} transition-colors duration-state-change">
+          <a id="header-account-link" href="${store.isAuthenticated() ? '/account' : '/auth?tab=login'}" class="hidden md:flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm ${activeAccount ? 'bg-primary-container' : 'hover:bg-primary-container'} transition-colors duration-state-change">
             <span class="material-symbols-outlined ${activeAccount ? 'text-secondary' : 'text-on-primary-container'} text-headline-sm" ${activeAccount ? 'style="font-variation-settings: \'FILL\' 1;"' : ''} aria-hidden="true">person</span>
             <div class="flex flex-col">
-              <span class="font-label text-label-sm text-on-primary-container">${escapeHtml(state.customer.shortName)}</span>
+              <span id="header-account-name" class="font-label text-label-sm text-on-primary-container">${escapeHtml(store.isAuthenticated() ? state.customer.shortName : (window.LungobayI18n?.getLang() === 'fr' ? 'Connexion' : 'Sign In / Join'))}</span>
               <span class="font-label text-label-md ${activeAccount ? 'text-secondary' : 'text-on-primary'}">${escapeHtml(t('nav.accountLists'))}</span>
             </div>
           </a>
@@ -553,6 +553,16 @@
   if (window.LungobayStore && typeof window.LungobayStore.subscribe === 'function') {
     window.LungobayStore.subscribe(() => {
       updateCartBadges();
+      const s = window.LungobayStore;
+      const acctLink = document.getElementById('header-account-link');
+      const acctName = document.getElementById('header-account-name');
+      if (acctLink && acctName) {
+        const authed = s.isAuthenticated();
+        acctLink.setAttribute('href', authed ? '/account' : '/auth?tab=login');
+        acctName.textContent = authed
+          ? s.getState().customer.shortName
+          : (window.LungobayI18n?.getLang() === 'fr' ? 'Connexion' : 'Sign In / Join');
+      }
     });
   }
 

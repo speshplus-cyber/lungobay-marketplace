@@ -1,6 +1,20 @@
 (function () {
-  const STORAGE_KEY = 'lungobay_platform_v3';
+  const STORAGE_KEY = 'lungobay_platform_v4';
   const SESSION_KEY = 'lungobay_sid_v1';
+
+  function guestCustomer() {
+    return {
+      id: null,
+      name: 'Guest Shopper',
+      shortName: 'Sign In',
+      initials: 'LB',
+      phone: '',
+      email: '',
+      address: 'Douala, Cameroon',
+      savedAddresses: [],
+      notifications: []
+    };
+  }
 
   const CITIES = [
     { name: 'Douala', region: 'Littoral Region', eta: 'Same-Day / Next-Day', freeThreshold: 25000 },
@@ -647,40 +661,10 @@
 
   function createInitialState() {
     return {
+      authenticated: false,
+      userId: null,
       selectedCity: 'Douala',
-      customer: {
-        name: 'Clarisse Ngono',
-        shortName: 'Clarisse N.',
-        initials: 'CN',
-        phone: '+237 677 42 18 90',
-        email: 'clarisse.ngono@lungobay.cm',
-        address: 'Rue des Cocotiers, Bonapriso, Douala, Littoral Region, Cameroon',
-        savedAddresses: [
-          {
-            id: 'addr-1',
-            label: 'Home — Bonapriso, Douala',
-            recipient: 'Clarisse Ngono',
-            phone: '+237 677 42 18 90',
-            line: 'Rue des Cocotiers, Bonapriso, Douala, Littoral Region, Cameroon',
-            city: 'Douala',
-            isDefault: true
-          },
-          {
-            id: 'addr-2',
-            label: 'Office — Bastos, Yaoundé',
-            recipient: 'Clarisse Ngono',
-            phone: '+237 677 42 18 90',
-            line: 'Avenue Jean-Paul II, Bastos, Yaoundé, Centre Region, Cameroon',
-            city: 'Yaoundé',
-            isDefault: false
-          }
-        ],
-        notifications: [
-          { id: 'n1', title: 'Parcel Out for Delivery', text: 'Order #LB-2026-85104 is with CamPost Express courier Rodrigue N.', time: 'Today, 11:30', unread: true },
-          { id: 'n2', title: 'Confirm Delivery to Release Escrow', text: 'Order #LB-2026-84921 was delivered. Please inspect and confirm.', time: 'Yesterday', unread: true },
-          { id: 'n3', title: 'Dispute #DSP-2026-0914 Frozen in Escrow', text: '34 500 FCFA remains safeguarded while our team reviews evidence.', time: '07 Dec 2026', unread: false }
-        ]
-      },
+      customer: guestCustomer(),
       // New visitors always start with a completely empty basket
       cart: [],
       wishlist: [],
@@ -760,9 +744,12 @@
           localStorage.setItem(SESSION_KEY, data.sessionId);
         } catch (_) {}
       }
+      const isAuthed = Boolean(data.authenticated && data.customer);
       state = Object.assign(createInitialState(), {
+        authenticated: isAuthed,
+        userId: data.userId || (data.customer ? data.customer.id : null),
         selectedCity: data.selectedCity || 'Douala',
-        customer: data.customer || state.customer,
+        customer: isAuthed ? data.customer : guestCustomer(),
         cart: Array.isArray(data.cart) ? data.cart : [],
         wishlist: Array.isArray(data.wishlist) ? data.wishlist : [],
         products: Array.isArray(data.products) && data.products.length ? data.products : state.products,
@@ -778,6 +765,80 @@
     } catch (_) {
       return state;
     }
+  }
+
+  function isAuthenticated() {
+    return Boolean(state.authenticated && state.userId);
+  }
+
+  async function register(payload) {
+    const data = await apiRequest('/api/auth', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'register', ...payload })
+    });
+    if (data.user) {
+      state.authenticated = true;
+      state.userId = data.user.id;
+      state.customer = data.user;
+      state.selectedCity = data.user.city || state.selectedCity;
+      saveState();
+    }
+    await refresh();
+    return data;
+  }
+
+  async function login(payload) {
+    const data = await apiRequest('/api/auth', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'login', ...payload })
+    });
+    if (data.user) {
+      state.authenticated = true;
+      state.userId = data.user.id;
+      state.customer = data.user;
+      state.selectedCity = data.user.city || state.selectedCity;
+      saveState();
+    }
+    await refresh();
+    return data;
+  }
+
+  async function forgotPassword(email) {
+    return apiRequest('/api/auth', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'forgot_password', email })
+    });
+  }
+
+  async function resetPassword(payload) {
+    const data = await apiRequest('/api/auth', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'reset_password', ...payload })
+    });
+    if (data.user) {
+      state.authenticated = true;
+      state.userId = data.user.id;
+      state.customer = data.user;
+      state.selectedCity = data.user.city || state.selectedCity;
+      saveState();
+    }
+    await refresh();
+    return data;
+  }
+
+  async function logout() {
+    try {
+      await apiRequest('/api/auth', {
+        method: 'POST',
+        body: JSON.stringify({ action: 'logout' })
+      });
+    } catch (_) {}
+    state.authenticated = false;
+    state.userId = null;
+    state.customer = guestCustomer();
+    state.cart = [];
+    saveState();
+    await refresh();
   }
 
   const ready = refresh();
@@ -976,24 +1037,52 @@
       unread: true
     });
     saveState();
+    return newOrder;
+  }
 
-    fireSync('/api/orders', 'POST', {
-      orderId: orderNum,
-      items: items.map((it) => ({ productId: it.product.id, qty: it.qty })),
-      city: state.selectedCity,
+  async function placeOrderAsync(orderPayload) {
+    const {
+      items,
       shippingMethod,
       shippingFee,
       paymentMethod,
       paymentAccount,
       addressLine,
-      transId: paymentRef,
-      externalId: externalId || orderNum,
-      fapshiStatus: fapshiStatus || 'PENDING',
-      fapshiMode: fapshiMode || 'production',
-      clearCart: shouldClear
+      transId,
+      externalId,
+      fapshiStatus,
+      fapshiMode,
+      clearCart: shouldClear = true
+    } = orderPayload;
+
+    const orderNum = '#LB-2026-' + String(Math.floor(85209 + Math.random() * 700));
+    const resp = await apiRequest('/api/orders', {
+      method: 'POST',
+      body: JSON.stringify({
+        orderId: orderNum,
+        items: items.map((it) => ({ productId: it.product.id, qty: it.qty })),
+        city: state.selectedCity,
+        shippingMethod,
+        shippingFee,
+        paymentMethod,
+        paymentAccount,
+        addressLine,
+        transId,
+        externalId: externalId || orderNum,
+        fapshiStatus: fapshiStatus || 'PENDING',
+        fapshiMode: fapshiMode || 'production',
+        clearCart: shouldClear
+      })
     });
 
-    return newOrder;
+    if (resp.order) {
+      state.orders.unshift(resp.order);
+      if (shouldClear) state.cart = [];
+      saveState();
+      await refresh();
+      return resp.order;
+    }
+    throw new Error('Failed to create order');
   }
 
   function confirmDelivery(orderId) {
@@ -1315,6 +1404,12 @@
     refresh,
     apiRequest,
     getSessionId,
+    isAuthenticated,
+    register,
+    login,
+    forgotPassword,
+    resetPassword,
+    logout,
     getState: () => state,
     subscribe,
     formatFCFA,
@@ -1332,6 +1427,7 @@
     setDefaultAddress,
     updateProfile,
     placeOrder,
+    placeOrderAsync,
     confirmDelivery,
     advanceOrderTracking,
     submitDispute,

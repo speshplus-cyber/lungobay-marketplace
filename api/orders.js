@@ -31,7 +31,22 @@ export async function POST(request) {
   const startedAt = performance.now();
   try {
     const { sid } = parseSessionId(request);
-    const body = await request.json();
+    let body = {};
+    try {
+      body = await request.json();
+    } catch (_) {
+      return Response.json({ error: 'Invalid JSON request body' }, { status: 400 });
+    }
+
+    const session = await getSession(sid);
+    if (!session.authenticated || !session.userId || !session.customer) {
+      metric('marketplace.orders.created', 1, { outcome: 'unauthorized' });
+      return Response.json(
+        { error: 'Account required: please create an account or sign in before making a purchase.', code: 'AUTH_REQUIRED' },
+        { status: 401 }
+      );
+    }
+
     const items = Array.isArray(body.items) ? body.items : [];
     if (!items.length) {
       return Response.json({ error: 'Cannot create order with empty basket' }, { status: 400 });
@@ -51,7 +66,6 @@ export async function POST(request) {
       return Response.json({ error: 'Valid products required to place order' }, { status: 400 });
     }
 
-    const session = await getSession(sid);
     const city = body.city || session.selectedCity || 'Douala';
     const shippingMethod = body.shippingMethod || 'LUNGOBAY Express Courier';
     const shippingFee = Math.max(0, Math.round(Number(body.shippingFee) || 0));
@@ -106,6 +120,8 @@ export async function POST(request) {
       escrowState: `Escrow Protected (${paymentMethod} • ${fapshiStatus})`,
       trackingStage: fapshiStatus === 'SUCCESSFUL' ? 2 : 1,
       belongsToCurrentUser: true,
+      userId: session.userId,
+      customerEmail: session.customer.email,
       sessionId: sid,
       shippingAddress: body.addressLine || session.customer.address
     };

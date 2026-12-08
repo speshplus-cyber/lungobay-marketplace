@@ -61,9 +61,11 @@ export async function GET(request) {
     return Response.json(
       {
         sessionId: sid,
+        authenticated: Boolean(session.authenticated && session.userId),
+        userId: session.authenticated ? session.userId : null,
         storage: storageMode(),
         selectedCity: session.selectedCity || 'Douala',
-        customer: session.customer,
+        customer: session.authenticated ? session.customer : null,
         cart: Array.isArray(session.cart) ? session.cart : [],
         wishlist: Array.isArray(session.wishlist) ? session.wishlist : [],
         products,
