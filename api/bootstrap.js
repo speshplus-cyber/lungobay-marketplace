@@ -7,10 +7,38 @@ import {
   sessionCookieHeader,
   storageMode
 } from '../lib/db.js';
+import { getFapshiConfig } from '../lib/fapshi.js';
 import { createInitialSessionState } from '../lib/seed.js';
 
 export async function GET(request) {
   const startedAt = performance.now();
+  const url = new URL(request.url);
+  if (url.searchParams.get('health') === '1') {
+    try {
+      const products = await getCollection('products');
+      const fapshi = getFapshiConfig();
+      metric('marketplace.health.checked', 1, { outcome: 'ok' });
+      return Response.json(
+        {
+          ok: true,
+          service: 'lungobay-api',
+          storage: storageMode(),
+          productCount: Array.isArray(products) ? products.length : 0,
+          fapshiConfigured: fapshi.configured,
+          fapshiEnvironment: fapshi.envName,
+          feePercent: fapshi.feePercent,
+          timestamp: new Date().toISOString()
+        },
+        { status: 200 }
+      );
+    } catch (err) {
+      metric('marketplace.health.checked', 1, { outcome: 'error' });
+      return Response.json({ ok: false, error: err?.message || 'Health check failed' }, { status: 500 });
+    } finally {
+      metric('marketplace.health.duration_ms', performance.now() - startedAt);
+    }
+  }
+
   try {
     const { sid, isNew } = parseSessionId(request);
     const [products, sellers, applications, orders, disputes, ledger, parcels, session] = await Promise.all([

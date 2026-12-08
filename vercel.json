@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    { "source": "/api/health", "destination": "/api/bootstrap?health=1" },
+    { "source": "/api/webhooks/fapshi", "destination": "/api/fapshi/webhook" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
