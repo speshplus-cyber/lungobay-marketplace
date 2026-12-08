@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Customer Account Dashboard — LUNGOBAY</title>
+  <title>Customer Account Dashboard â€” LUNGOBAY</title>
   <meta name="description" content="Manage your LUNGOBAY customer profile, saved addresses, Mobile Money escrow orders, and delivery confirmations in Cameroon.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#101D36">
@@ -12,10 +12,10 @@
   <link rel="apple-touch-icon" href="/favicon.svg">
   <link rel="manifest" href="/site.webmanifest">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="/js/tailwind-config.js"></script>
+  <script src="/js/tailwind-config.js?v=20261208b"></script>
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/styles.css?v=20261208b">
 </head>
 <body class="bg-surface-container-low text-on-surface antialiased">
   <div class="min-h-screen flex flex-col">
@@ -57,9 +57,9 @@
     <footer id="app-footer"></footer>
   </div>
 
-  <script src="/js/store.js"></script>
-  <script src="/js/i18n.js"></script>
-  <script src="/js/ui.js"></script>
+  <script src="/js/store.js?v=20261208b"></script>
+  <script src="/js/i18n.js?v=20261208b"></script>
+  <script src="/js/ui.js?v=20261208b"></script>
   <script>
     (function initAccountDashboard() {
       const store = window.LungobayStore;
@@ -146,7 +146,7 @@
 
       function renderOrderCard(order) {
         const isCompleted = order.status === 'Completed';
-        const isAwaitingConfirm = order.status === 'Delivered — Awaiting Confirmation';
+        const isAwaitingConfirm = order.status === 'Delivered â€” Awaiting Confirmation';
         const isDisputed = order.status.includes('Disputed') || order.status === 'Refunded';
 
         const statusClass = isCompleted

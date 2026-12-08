@@ -31,11 +31,11 @@ export async function GET(request) {
       return Response.json({ authenticated: true, myApplications }, { status: 200 });
     }
 
-    // Never expose raw CNI/RCCM numbers on general collection reads
-    const sanitizedApps = applications.map((a) => ({
-      ...a,
-      cniMasked: maskDoc(a.cni),
-      rccmMasked: maskDoc(a.rccm)
+    // Never expose raw CNI/RCCM/NIU numbers on general collection reads
+    const sanitizedApps = applications.map(({ cni, rccm, niu, ...rest }) => ({
+      ...rest,
+      cniMasked: maskDoc(cni),
+      rccmMasked: maskDoc(rccm)
     }));
     return Response.json({ sellers, applications: sanitizedApps }, { status: 200 });
   } catch (err) {

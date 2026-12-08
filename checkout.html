@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Escrow Checkout &amp; Confirmation — LUNGOBAY</title>
+  <title>Escrow Checkout &amp; Confirmation â€” LUNGOBAY</title>
   <meta name="description" content="Complete your LUNGOBAY Cameroon order safely with MTN MoMo, Orange Money, or Fapshi escrow payment protection.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#101D36">
@@ -12,10 +12,10 @@
   <link rel="apple-touch-icon" href="/favicon.svg">
   <link rel="manifest" href="/site.webmanifest">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="/js/tailwind-config.js"></script>
+  <script src="/js/tailwind-config.js?v=20261208b"></script>
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/styles.css?v=20261208b">
 </head>
 <body class="bg-surface-container-low text-on-surface antialiased">
   <div class="min-h-screen flex flex-col">
@@ -122,7 +122,7 @@
                 <input id="new-addr-line" type="text" placeholder="Street / Quarter (e.g. Bonamoussadi)" class="rounded-sm border-outline-variant font-body text-body-sm text-on-surface">
                 <select id="new-addr-city" class="rounded-sm border-outline-variant font-body text-body-sm text-on-surface">
                   <option value="Douala">Douala (Littoral)</option>
-                  <option value="Yaoundé">Yaoundé (Centre)</option>
+                  <option value="YaoundÃ©">YaoundÃ© (Centre)</option>
                   <option value="Bafoussam">Bafoussam (West)</option>
                   <option value="Bamenda">Bamenda (North-West)</option>
                   <option value="Limbe">Limbe (South-West)</option>
@@ -140,14 +140,14 @@
             <label class="shipping-option flex items-center justify-between p-gutter-sm rounded border border-primary bg-surface-container-low cursor-pointer">
               <span class="flex items-center gap-gutter-sm">
                 <input type="radio" name="shipping" value="express" checked class="text-primary focus:ring-primary">
-                <span class="font-title text-title-sm text-on-surface">LUNGOBAY Express Courier (1–2 Days)</span>
+                <span class="font-title text-title-sm text-on-surface">LUNGOBAY Express Courier (1â€“2 Days)</span>
               </span>
               <span id="express-fee-label" class="font-label text-label-md text-tertiary">Free</span>
             </label>
             <label class="shipping-option flex items-center justify-between p-gutter-sm rounded border border-outline-variant cursor-pointer">
               <span class="flex items-center gap-gutter-sm">
                 <input type="radio" name="shipping" value="pickup" class="text-primary focus:ring-primary">
-                <span class="font-title text-title-sm text-on-surface">Pickup Station — Akwa Hub</span>
+                <span class="font-title text-title-sm text-on-surface">Pickup Station â€” Akwa Hub</span>
               </span>
               <span class="font-label text-label-md text-tertiary">Free</span>
             </label>
@@ -191,7 +191,7 @@
             </div>
 
             <p data-i18n="chk.fapshiNotice" class="font-body text-body-sm text-on-surface-variant">
-              Powered by Fapshi Cameroon — supports MTN MoMo, Orange Money direct prompts &amp; Visa/Mastercard hosted checkout.
+              Powered by Fapshi Cameroon â€” supports MTN MoMo, Orange Money direct prompts &amp; Visa/Mastercard hosted checkout.
             </p>
           </article>
         </div>
@@ -248,7 +248,7 @@
         <div class="w-14 h-14 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
           <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
         </div>
-        <h2 data-i18n="chk.successTitle" class="font-headline text-headline-md text-on-surface">Payment Successful — Protected in Escrow</h2>
+        <h2 data-i18n="chk.successTitle" class="font-headline text-headline-md text-on-surface">Payment Successful â€” Protected in Escrow</h2>
         <p id="success-subtitle" class="font-body text-body-md text-on-surface-variant"></p>
 
         <dl class="w-full bg-surface-container-low rounded p-gutter-md grid grid-cols-2 gap-gutter-sm text-left">
@@ -284,9 +284,9 @@
     </main>
   </div>
 
-  <script src="/js/store.js"></script>
-  <script src="/js/i18n.js"></script>
-  <script src="/js/ui.js"></script>
+  <script src="/js/store.js?v=20261208b"></script>
+  <script src="/js/i18n.js?v=20261208b"></script>
+  <script src="/js/ui.js?v=20261208b"></script>
   <script>
     (function initCheckout() {
       const store = window.LungobayStore;
@@ -366,7 +366,7 @@
 
       function renderAddress() {
         const c = store.getState().customer;
-        document.getElementById('addr-recipient').textContent = `${c.name} • ${c.phone}`;
+        document.getElementById('addr-recipient').textContent = `${c.name} â€¢ ${c.phone}`;
         document.getElementById('addr-line').textContent = c.address;
 
         const listEl = document.getElementById('saved-addr-list');
@@ -507,7 +507,7 @@
 
         const payMethod = document.querySelector('input[name="pay"]:checked')?.value || 'MTN Mobile Money';
         const shipType = document.querySelector('input[name="shipping"]:checked')?.value || 'express';
-        const shippingMethod = shipType === 'pickup' ? 'Pickup Station — Akwa Hub' : 'LUNGOBAY Express Courier';
+        const shippingMethod = shipType === 'pickup' ? 'Pickup Station â€” Akwa Hub' : 'LUNGOBAY Express Courier';
         const shippingFee = getShippingFee();
         const paymentAccount = document.getElementById('momo-phone').value.trim();
         const email = document.getElementById('customer-email').value.trim();

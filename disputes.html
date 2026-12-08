@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Buyer Protection &amp; Dispute Centre — LUNGOBAY</title>
+  <title>Buyer Protection &amp; Dispute Centre â€” LUNGOBAY</title>
   <meta name="description" content="Open a LUNGOBAY Buyer Protection dispute or refund request in Cameroon. Your MTN MoMo or Orange Money escrow payment stays protected during review.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#101D36">
@@ -15,14 +15,14 @@
   <link rel="sitemap" type="application/xml" title="Sitemap" href="https://www.lungobay.com/sitemap.xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LUNGOBAY">
-  <meta property="og:title" content="Buyer Protection &amp; Dispute Centre — LUNGOBAY">
+  <meta property="og:title" content="Buyer Protection &amp; Dispute Centre â€” LUNGOBAY">
   <meta property="og:description" content="Open a LUNGOBAY Buyer Protection dispute or refund request in Cameroon. Your MTN MoMo or Orange Money escrow payment stays protected during review.">
   <meta property="og:url" content="https://www.lungobay.com/disputes">
   <meta property="og:image" content="https://www.lungobay.com/assets/images/dispute_and_refund_centre.png">
   <meta property="og:locale" content="en_CM">
   <meta property="og:locale:alternate" content="fr_CM">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Buyer Protection &amp; Dispute Centre — LUNGOBAY">
+  <meta name="twitter:title" content="Buyer Protection &amp; Dispute Centre â€” LUNGOBAY">
   <meta name="twitter:description" content="Open a LUNGOBAY Buyer Protection dispute or refund request in Cameroon. Your MTN MoMo or Orange Money escrow payment stays protected during review.">
   <meta name="twitter:image" content="https://www.lungobay.com/assets/images/dispute_and_refund_centre.png">
   <script type="application/ld+json">
@@ -31,7 +31,7 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "name": "Buyer Protection & Dispute Centre — LUNGOBAY",
+        "name": "Buyer Protection & Dispute Centre â€” LUNGOBAY",
         "url": "https://www.lungobay.com/disputes",
         "description": "Open a LUNGOBAY Buyer Protection dispute or refund request in Cameroon with escrow safeguard.",
         "isPartOf": { "@id": "https://www.lungobay.com/#website" }
@@ -47,10 +47,10 @@
   }
   </script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="/js/tailwind-config.js"></script>
+  <script src="/js/tailwind-config.js?v=20261208b"></script>
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/styles.css?v=20261208b">
 </head>
 <body class="bg-surface-container-low text-on-surface antialiased">
   <div class="min-h-screen flex flex-col">
@@ -261,9 +261,9 @@
     <footer id="app-footer"></footer>
   </div>
 
-  <script src="/js/store.js"></script>
-  <script src="/js/i18n.js"></script>
-  <script src="/js/ui.js"></script>
+  <script src="/js/store.js?v=20261208b"></script>
+  <script src="/js/i18n.js?v=20261208b"></script>
+  <script src="/js/ui.js?v=20261208b"></script>
   <script>
     (function initDisputes() {
       const store = window.LungobayStore;
@@ -286,7 +286,7 @@
         const orders = store.getState().orders.filter((o) => o.belongsToCurrentUser);
         const sel = document.getElementById('dispute-order');
         sel.innerHTML = orders
-          .map((o) => `<option value="${ui.escapeHtml(o.id)}">${ui.escapeHtml(o.id)} — ${ui.escapeHtml(o.productTitle)} (${store.formatFCFA(o.amount)})</option>`)
+          .map((o) => `<option value="${ui.escapeHtml(o.id)}">${ui.escapeHtml(o.id)} â€” ${ui.escapeHtml(o.productTitle)} (${store.formatFCFA(o.amount)})</option>`)
           .join('');
         const requested = params.get('order');
         if (requested && orders.some((o) => o.id === requested)) {
@@ -311,7 +311,7 @@
 
         document.getElementById('active-case-id').textContent = `Case ${d.id}`;
         document.getElementById('active-case-status').textContent = d.status;
-        document.getElementById('case-seller-review').textContent = `${d.sellerName} notified • 24h response window`;
+        document.getElementById('case-seller-review').textContent = `${d.sellerName} notified â€¢ 24h response window`;
         document.getElementById('case-mediator-status').textContent =
           d.adminStatus === 'Awaiting Admin Decision' ? 'Pending mediator decision' : d.adminStatus;
 
@@ -328,8 +328,8 @@
           .join('');
 
         // Admin panel sync
-        document.getElementById('admin-dispute-heading').textContent = `Admin Dispute Resolution — ${d.id}`;
-        document.getElementById('admin-dispute-subtitle').textContent = `Order ${d.orderId} • ${d.reason}`;
+        document.getElementById('admin-dispute-heading').textContent = `Admin Dispute Resolution â€” ${d.id}`;
+        document.getElementById('admin-dispute-subtitle').textContent = `Order ${d.orderId} â€¢ ${d.reason}`;
         const admBadge = document.getElementById('admin-resolution-badge');
         admBadge.textContent = d.adminStatus;
         admBadge.className = d.adminStatus === 'Awaiting Admin Decision'
@@ -341,7 +341,7 @@
         document.getElementById('adm-sell-name').textContent = d.sellerName;
         document.getElementById('adm-sell-meta').textContent = d.sellerMeta;
         document.getElementById('adm-amount').textContent = store.formatFCFA(d.amount);
-        document.getElementById('adm-pay-method').textContent = `${d.paymentMethod} • Escrow Locked`;
+        document.getElementById('adm-pay-method').textContent = `${d.paymentMethod} â€¢ Escrow Locked`;
         document.getElementById('adm-courier').textContent = d.courierMeta;
         document.getElementById('adm-delivery-note').textContent = d.deliveryNote;
         document.getElementById('adm-evidence-img').src = d.evidenceImage;
