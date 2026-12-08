@@ -1252,6 +1252,28 @@
     return newApp;
   }
 
+  async function submitSellerApplicationAsync(appData) {
+    const resp = await apiRequest('/api/sellers', {
+      method: 'POST',
+      body: JSON.stringify(appData)
+    });
+    if (resp.application) {
+      state.sellerApplications.unshift(resp.application);
+      saveState();
+      await refresh();
+      return resp.application;
+    }
+    throw new Error('Could not submit business application');
+  }
+
+  async function getMySellerApplications() {
+    try {
+      return await apiRequest('/api/sellers?mine=1', { method: 'GET' });
+    } catch (_) {
+      return { authenticated: isAuthenticated(), myApplications: [] };
+    }
+  }
+
   function updateSellerApplicationStatus(appId, status) {
     const app = state.sellerApplications.find((a) => String(a.id) === String(appId));
     if (!app) return null;
@@ -1434,6 +1456,8 @@
     addDisputeMessage,
     resolveDispute,
     submitSellerApplication,
+    submitSellerApplicationAsync,
+    getMySellerApplications,
     updateSellerApplicationStatus,
     publishProduct,
     requestSellerPayout,

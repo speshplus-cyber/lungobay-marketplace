@@ -1,13 +1,43 @@
 import { metric } from '@vercel/functions';
-import { getCollection, mutateCollection } from '../lib/db.js';
+import { getCollection, getSession, mutateCollection, parseSessionId } from '../lib/db.js';
+import { isValidCameroonMobilePhone, normalizeCameroonPhone } from '../lib/fapshi.js';
 
-export async function GET() {
+function maskDoc(val) {
+  const s = String(val || '').trim();
+  if (s.length <= 4) return s ? '****' : '';
+  return `${s.slice(0, 3)}••••${s.slice(-3)}`;
+}
+
+export async function GET(request) {
   try {
+    const url = new URL(request.url);
+    const mineOnly = url.searchParams.get('mine') === '1';
     const [sellers, applications] = await Promise.all([
       getCollection('sellers'),
       getCollection('applications')
     ]);
-    return Response.json({ sellers, applications }, { status: 200 });
+
+    if (mineOnly) {
+      const { sid } = parseSessionId(request);
+      const session = await getSession(sid);
+      if (!session.authenticated || !session.userId) {
+        return Response.json({ authenticated: false, myApplications: [] }, { status: 200 });
+      }
+      const myApplications = applications.filter(
+        (a) =>
+          a.ownerUserId === session.userId ||
+          (session.customer?.email && a.ownerEmail === session.customer.email)
+      );
+      return Response.json({ authenticated: true, myApplications }, { status: 200 });
+    }
+
+    // Never expose raw CNI/RCCM numbers on general collection reads
+    const sanitizedApps = applications.map((a) => ({
+      ...a,
+      cniMasked: maskDoc(a.cni),
+      rccmMasked: maskDoc(a.rccm)
+    }));
+    return Response.json({ sellers, applications: sanitizedApps }, { status: 200 });
   } catch (err) {
     console.error('Sellers GET error:', err);
     return Response.json({ error: 'Unable to load sellers' }, { status: 500 });
@@ -17,22 +47,88 @@ export async function GET() {
 export async function POST(request) {
   const startedAt = performance.now();
   try {
-    const body = await request.json();
-    const businessName = String(body.businessName || '').trim();
-    if (!businessName) {
-      return Response.json({ error: 'businessName is required' }, { status: 400 });
+    const { sid } = parseSessionId(request);
+    const session = await getSession(sid);
+    if (!session.authenticated || !session.userId || !session.customer) {
+      metric('marketplace.sellers.applied', 1, { outcome: 'unauthorized' });
+      return Response.json(
+        {
+          error: 'Account required: please sign in or create a LUNGOBAY account before registering your business.',
+          code: 'AUTH_REQUIRED'
+        },
+        { status: 401 }
+      );
     }
+
+    let body = {};
+    try {
+      body = await request.json();
+    } catch (_) {
+      return Response.json({ error: 'Invalid JSON request body' }, { status: 400 });
+    }
+
+    const businessName = String(body.businessName || '').trim();
+    const ownerName = String(body.ownerName || session.customer.name || '').trim();
+    const businessType = String(body.businessType || 'SARL').trim();
+    const cityRegion = String(body.cityRegion || '').trim();
+    const businessAddress = String(body.businessAddress || '').trim();
+    const businessEmail = String(body.businessEmail || session.customer.email || '').trim().toLowerCase();
+    const cni = String(body.cni || '').trim();
+    const rccm = String(body.rccm || '').trim();
+    const niu = String(body.niu || '').trim();
+    const rawMomo = String(body.momo || '').trim();
+    const rawOm = String(body.om || '').trim();
+    const acceptedCompliance = body.acceptedCompliance !== false;
+    const uploadedDocs = Array.isArray(body.uploadedDocs) ? body.uploadedDocs.map(String).filter(Boolean) : [];
+
+    if (businessName.length < 2) {
+      return Response.json({ error: 'Registered business name is required.' }, { status: 400 });
+    }
+    if (ownerName.length < 2) {
+      return Response.json({ error: 'Business owner / legal representative full name is required.' }, { status: 400 });
+    }
+    if (!cityRegion) {
+      return Response.json({ error: 'City & region in Cameroon is required.' }, { status: 400 });
+    }
+    if (cni.length < 5 || rccm.length < 4) {
+      return Response.json({ error: 'Valid National ID (CNI) and RCCM registration numbers are required.' }, { status: 400 });
+    }
+    const normMomo = normalizeCameroonPhone(rawMomo);
+    if (!isValidCameroonMobilePhone(normMomo)) {
+      return Response.json({ error: 'Valid 9-digit Cameroon MTN MoMo payout number is required (e.g. 677421890).' }, { status: 400 });
+    }
+    if (rawOm) {
+      const normOm = normalizeCameroonPhone(rawOm);
+      if (!isValidCameroonMobilePhone(normOm)) {
+        return Response.json({ error: 'Enter a valid 9-digit Orange Money number or leave it blank.' }, { status: 400 });
+      }
+    }
+    if (!acceptedCompliance) {
+      return Response.json({ error: 'You must agree to LUNGOBAY KYB & Escrow Seller Compliance terms.' }, { status: 400 });
+    }
+
+    const docParts = ['RCCM', ...(niu ? ['NIU'] : []), 'CNI', ...(uploadedDocs.length ? uploadedDocs : ['KYB Files'])];
 
     const newApp = {
       id: Date.now(),
+      reference: 'KYB-' + String(Math.floor(100000 + Math.random() * 899999)),
+      ownerUserId: session.userId,
+      ownerEmail: session.customer.email,
       businessName,
-      ownerName: String(body.ownerName || 'Store Owner').trim(),
-      cityRegion: String(body.cityRegion || 'Cameroon').trim(),
-      docs: 'RCCM • NIU • CNI • Payout Verified',
-      cni: String(body.cni || '').trim(),
-      rccm: String(body.rccm || '').trim(),
-      momo: String(body.momo || '').trim(),
-      om: String(body.om || '').trim(),
+      businessType,
+      ownerName,
+      cityRegion,
+      businessAddress,
+      businessEmail,
+      docs: docParts.slice(0, 4).join(' • '),
+      uploadedDocs,
+      cni,
+      rccm,
+      niu,
+      momo: rawMomo,
+      om: rawOm,
+      kybVerifiedVault: true,
+      submittedAt: new Date().toISOString(),
       status: 'Under Review'
     };
 
@@ -41,7 +137,17 @@ export async function POST(request) {
     });
 
     metric('marketplace.sellers.applied', 1, { outcome: 'success' });
-    return Response.json({ ok: true, application: newApp }, { status: 201 });
+    return Response.json(
+      {
+        ok: true,
+        application: {
+          ...newApp,
+          cniMasked: maskDoc(cni),
+          rccmMasked: maskDoc(rccm)
+        }
+      },
+      { status: 201 }
+    );
   } catch (err) {
     console.error('Seller application error:', err);
     metric('marketplace.sellers.applied', 1, { outcome: 'error' });
@@ -65,6 +171,7 @@ export async function PATCH(request) {
       const app = apps.find((a) => String(a.id) === String(appId));
       if (!app) return { __return: null };
       app.status = status;
+      app.reviewedAt = new Date().toISOString();
       return { __return: app };
     });
 

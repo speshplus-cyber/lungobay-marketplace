@@ -24,13 +24,19 @@
     <main class="flex-1 max-w-2xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
       <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
         <div class="flex flex-col gap-gutter-xs">
-          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm self-start">
-            <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shield_lock</span>
-            <span>LUNGOBAY Buyer Account Protection</span>
-          </span>
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm self-start">
+              <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shield_lock</span>
+              <span id="auth-role-badge">LUNGOBAY Account Protection</span>
+            </span>
+            <a href="/seller-register" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-primary hover:underline">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">storefront</span>
+              <span>Business Onboarding Safe Space &rarr;</span>
+            </a>
+          </div>
           <h1 id="auth-page-heading" class="font-headline text-headline-md text-on-surface">Create Account, Sign In, or Reset Password</h1>
           <p id="auth-next-note" class="font-body text-body-sm text-on-surface-variant">
-            Every LUNGOBAY shopper must create an account or sign in before completing purchases with MTN MoMo, Orange Money, or Card.
+            Every LUNGOBAY shopper and business owner must sign in or create an account before purchasing or registering a verified store.
           </p>
         </div>
 
@@ -197,6 +203,11 @@
       if (nextUrl.includes('/checkout')) {
         document.getElementById('auth-next-note').textContent =
           'Sign in or create your LUNGOBAY account to complete your purchase and trigger Fapshi Mobile Money escrow.';
+      } else if (params.get('role') === 'business' || nextUrl.includes('/seller-register')) {
+        document.getElementById('auth-role-badge').textContent = 'LUNGOBAY Business Safe Space';
+        document.getElementById('auth-page-heading').textContent = 'Business Owner Account — Safe KYB Access';
+        document.getElementById('auth-next-note').textContent =
+          'Sign in or create your verified owner account to enter the protected Business Registration & KYB Document Vault.';
       }
 
       formReg.addEventListener('submit', async (e) => {
