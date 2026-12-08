@@ -38,7 +38,7 @@
     headerEl.innerHTML = `
       <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-sm flex flex-wrap lg:flex-nowrap items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-lg shrink-0">
-          <a href="index.html" class="flex items-center gap-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-sm px-gutter-xs py-gutter-xs">
+          <a href="/" class="flex items-center gap-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-sm px-gutter-xs py-gutter-xs">
             <span class="material-symbols-outlined text-secondary text-headline-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shopping_bag</span>
             <span class="font-headline text-headline-md tracking-tight">
               <span class="text-on-primary">LUNGO</span><span class="text-secondary">BAY</span>
@@ -68,7 +68,7 @@
         <div class="order-2 lg:order-3 flex items-center gap-gutter-sm md:gap-gutter-md shrink-0">
           ${i18n ? i18n.renderLangToggleHtml() : ''}
 
-          <a href="account.html" class="hidden md:flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm ${activeAccount ? 'bg-primary-container' : 'hover:bg-primary-container'} transition-colors duration-state-change">
+          <a href="/account" class="hidden md:flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm ${activeAccount ? 'bg-primary-container' : 'hover:bg-primary-container'} transition-colors duration-state-change">
             <span class="material-symbols-outlined ${activeAccount ? 'text-secondary' : 'text-on-primary-container'} text-headline-sm" ${activeAccount ? 'style="font-variation-settings: \'FILL\' 1;"' : ''} aria-hidden="true">person</span>
             <div class="flex flex-col">
               <span class="font-label text-label-sm text-on-primary-container">${escapeHtml(state.customer.shortName)}</span>
@@ -76,7 +76,7 @@
             </div>
           </a>
 
-          <a href="tracking.html" class="hidden md:flex flex-col px-gutter-sm py-gutter-xs rounded-sm hover:bg-primary-container transition-colors duration-state-change">
+          <a href="/tracking" class="hidden md:flex flex-col px-gutter-sm py-gutter-xs rounded-sm hover:bg-primary-container transition-colors duration-state-change">
             <span class="font-label text-label-sm text-on-primary-container">${escapeHtml(t('nav.escrowProtected'))}</span>
             <span class="font-label text-label-md text-on-primary">${escapeHtml(t('nav.ordersReturns'))}</span>
           </a>
@@ -94,21 +94,21 @@
       <nav aria-label="Marketplace Categories" class="bg-primary-container text-on-primary-container border-t border-primary">
         <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-xs flex items-center justify-between gap-gutter-md">
           <div class="flex items-center gap-gutter-md overflow-x-auto no-scrollbar">
-            <a href="catalog.html" class="inline-flex items-center gap-gutter-xs shrink-0 px-gutter-sm py-gutter-xs rounded-sm bg-primary text-on-primary hover:text-secondary transition-colors duration-state-change">
+            <a href="/catalog" class="inline-flex items-center gap-gutter-xs shrink-0 px-gutter-sm py-gutter-xs rounded-sm bg-primary text-on-primary hover:text-secondary transition-colors duration-state-change">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
               <span class="font-label text-label-md">${escapeHtml(t('nav.allCategories'))}</span>
             </a>
             ${navCats
               .map((cat) => {
                 const isActive = activeCategory === cat.id;
-                return `<a href="catalog.html?category=${encodeURIComponent(cat.id)}" class="shrink-0 font-label text-label-md ${isActive ? 'text-secondary' : 'text-on-primary-container hover:text-secondary'} px-gutter-xs py-gutter-xs transition-colors duration-state-change">${escapeHtml(cat.label)}</a>`;
+                return `<a href="/catalog?category=${encodeURIComponent(cat.id)}" class="shrink-0 font-label text-label-md ${isActive ? 'text-secondary' : 'text-on-primary-container hover:text-secondary'} px-gutter-xs py-gutter-xs transition-colors duration-state-change">${escapeHtml(cat.label)}</a>`;
               })
               .join('')}
-            <a href="catalog.html?deals=1" class="shrink-0 font-label text-label-md text-secondary hover:underline px-gutter-xs py-gutter-xs">${escapeHtml(t('nav.deals'))}</a>
+            <a href="/catalog?deals=1" class="shrink-0 font-label text-label-md text-secondary hover:underline px-gutter-xs py-gutter-xs">${escapeHtml(t('nav.deals'))}</a>
           </div>
           <div class="hidden xl:flex items-center gap-gutter-md shrink-0 border-l border-primary pl-gutter-md">
-            <a href="seller.html" class="font-label text-label-sm text-on-primary-container hover:text-secondary transition-colors">${escapeHtml(t('nav.sellerCentral'))}</a>
-            <a href="admin.html" class="font-label text-label-sm text-on-primary-container hover:text-secondary transition-colors">${escapeHtml(t('nav.adminPanel'))}</a>
+            <a href="/seller" class="font-label text-label-sm text-on-primary-container hover:text-secondary transition-colors">${escapeHtml(t('nav.sellerCentral'))}</a>
+            <a href="/admin" class="font-label text-label-sm text-on-primary-container hover:text-secondary transition-colors">${escapeHtml(t('nav.adminPanel'))}</a>
           </div>
         </div>
       </nav>
@@ -133,7 +133,7 @@
         if (/(^|\/)catalog(\.html)?$/i.test(window.location.pathname) && typeof window.onCatalogSearch === 'function') {
           window.onCatalogSearch(q);
         } else {
-          window.location.href = q ? `catalog.html?q=${encodeURIComponent(q)}` : 'catalog.html';
+          window.location.href = q ? `/catalog?q=${encodeURIComponent(q)}` : '/catalog';
         }
       });
     }
@@ -163,30 +163,30 @@
         <div class="flex flex-col gap-gutter-sm">
           <h3 class="font-title text-title-sm text-on-primary">${escapeHtml(t('footer.customerSupport'))}</h3>
           <ul class="flex flex-col gap-gutter-xs">
-            <li><a href="account.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.customerAccount'))}</a></li>
-            <li><a href="tracking.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.trackOrder'))}</a></li>
-            <li><a href="disputes.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.disputeCentre'))}</a></li>
-            <li><a href="tracking.html?view=partner" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.deliveryPartners'))}</a></li>
+            <li><a href="/account" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.customerAccount'))}</a></li>
+            <li><a href="/tracking" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.trackOrder'))}</a></li>
+            <li><a href="/disputes" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.disputeCentre'))}</a></li>
+            <li><a href="/tracking?view=partner" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.deliveryPartners'))}</a></li>
           </ul>
         </div>
 
         <div class="flex flex-col gap-gutter-sm">
           <h3 class="font-title text-title-sm text-on-primary">${escapeHtml(t('footer.sellOn'))}</h3>
           <ul class="flex flex-col gap-gutter-xs">
-            <li><a href="seller-register.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.registerBusiness'))}</a></li>
-            <li><a href="seller-register.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.bizVerification'))}</a></li>
-            <li><a href="seller.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('nav.sellerCentral'))}</a></li>
-            <li><a href="seller.html#escrow-wallet" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.escrowPayouts'))}</a></li>
+            <li><a href="/seller-register" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.registerBusiness'))}</a></li>
+            <li><a href="/seller-register" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.bizVerification'))}</a></li>
+            <li><a href="/seller" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('nav.sellerCentral'))}</a></li>
+            <li><a href="/seller#escrow-wallet" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.escrowPayouts'))}</a></li>
           </ul>
         </div>
 
         <div class="flex flex-col gap-gutter-sm">
           <h3 class="font-title text-title-sm text-on-primary">${escapeHtml(t('footer.governance'))}</h3>
           <ul class="flex flex-col gap-gutter-xs">
-            <li><a href="checkout.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.escrowCheckout'))}</a></li>
-            <li><a href="disputes.html?view=admin" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.adminMediation'))}</a></li>
-            <li><a href="admin.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.adminDashboard'))}</a></li>
-            <li><a href="catalog.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.verifiedCatalog'))}</a></li>
+            <li><a href="/checkout" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.escrowCheckout'))}</a></li>
+            <li><a href="/disputes?view=admin" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.adminMediation'))}</a></li>
+            <li><a href="/admin" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.adminDashboard'))}</a></li>
+            <li><a href="/catalog" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.verifiedCatalog'))}</a></li>
           </ul>
         </div>
       </div>
@@ -235,8 +235,8 @@
       <article data-product-id="${escapeHtml(product.id)}" class="card-lift bg-surface border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm hover:border-primary h-full">
         <div class="flex flex-col gap-gutter-sm">
           <div class="relative bg-surface-container-low rounded-sm ${imgHeight} overflow-hidden">
-            <a href="product.html?id=${encodeURIComponent(product.id)}" class="block w-full h-full">
-              <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.title)}" class="w-full h-full object-cover">
+            <a href="/product?id=${encodeURIComponent(product.id)}" class="block w-full h-full">
+              <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.title)}" loading="lazy" width="400" height="400" class="w-full h-full object-cover">
             </a>
             ${badgeTopLeft}
             <button type="button" data-wishlist-id="${escapeHtml(product.id)}" aria-label="${isWished ? 'Remove from wishlist' : 'Save to wishlist'}" class="wishlist-toggle-btn absolute top-2 right-2 w-8 h-8 rounded-full bg-surface border border-outline-variant flex items-center justify-center ${isWished ? 'text-error' : 'text-on-surface-variant hover:text-error'} transition-colors">
@@ -244,7 +244,7 @@
             </button>
           </div>
           <div class="flex flex-col gap-gutter-xs">
-            <a href="product.html?id=${encodeURIComponent(product.id)}" class="hover:text-primary transition-colors">
+            <a href="/product?id=${encodeURIComponent(product.id)}" class="hover:text-primary transition-colors">
               <h3 class="font-title text-title-sm text-on-surface text-balance line-clamp-2">${escapeHtml(compact ? product.shortTitle : product.title)}</h3>
             </a>
             <div class="flex items-center gap-gutter-xs">
@@ -393,7 +393,7 @@
                 ? `<div class="flex flex-col items-center justify-center text-center py-section gap-gutter-md">
                     <span class="material-symbols-outlined text-outline text-display-lg" aria-hidden="true">remove_shopping_cart</span>
                     <p class="font-body text-body-md text-on-surface-variant">${escapeHtml(t('cart.empty'))}</p>
-                    <a href="catalog.html" class="bg-secondary text-on-secondary font-label text-label-md px-gutter-lg py-gutter-sm rounded">${escapeHtml(t('cart.browseCatalog'))}</a>
+                    <a href="/catalog" class="bg-secondary text-on-secondary font-label text-label-md px-gutter-lg py-gutter-sm rounded">${escapeHtml(t('cart.browseCatalog'))}</a>
                   </div>`
                 : items
                     .map(
@@ -401,7 +401,7 @@
                   <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-sm flex gap-gutter-sm items-center">
                     <img src="${escapeHtml(it.product.image)}" alt="${escapeHtml(it.product.shortTitle)}" class="w-16 h-16 rounded-sm object-cover border border-outline-variant shrink-0">
                     <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
-                      <a href="product.html?id=${encodeURIComponent(it.product.id)}" class="font-title text-title-sm text-on-surface truncate hover:text-primary">${escapeHtml(it.product.shortTitle)}</a>
+                      <a href="/product?id=${encodeURIComponent(it.product.id)}" class="font-title text-title-sm text-on-surface truncate hover:text-primary">${escapeHtml(it.product.shortTitle)}</a>
                       <span class="font-body text-body-sm text-on-surface-variant">${escapeHtml(it.product.sellerName)}</span>
                       <div class="flex items-center justify-between gap-gutter-sm">
                         <span class="font-mono text-mono-sm text-on-surface tabular-nums">${store.formatFCFA(it.lineTotal)}</span>
@@ -431,7 +431,7 @@
               <span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shield_lock</span>
               <span class="font-body text-body-sm">${escapeHtml(t('cart.escrowNote'))}</span>
             </div>
-            <a href="checkout.html" class="w-full text-center bg-secondary text-on-secondary font-label text-label-lg py-gutter-sm px-gutter-md rounded hover:brightness-95 ${items.length === 0 ? 'pointer-events-none opacity-50' : ''}">
+            <a href="/checkout" class="w-full text-center bg-secondary text-on-secondary font-label text-label-lg py-gutter-sm px-gutter-md rounded hover:brightness-95 ${items.length === 0 ? 'pointer-events-none opacity-50' : ''}">
               ${escapeHtml(t('cart.checkoutBtn'))}
             </a>
           </div>

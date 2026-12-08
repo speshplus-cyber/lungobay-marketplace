@@ -3,19 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Seller Registration &amp; Business Verification — LUNGOBAY</title>
+  <title>Become a Verified Seller in Cameroon — LUNGOBAY</title>
+  <meta name="description" content="Register your Cameroon business on LUNGOBAY with RCCM/NIU verification, get instant Mobile Money payouts via Fapshi, and reach buyers nationwide.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#101D36">
+  <link rel="canonical" href="https://www.lungobay.com/seller-register">
+  <link rel="alternate" hreflang="x-default" href="https://www.lungobay.com/seller-register">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LUNGOBAY">
+  <meta property="og:title" content="Become a Verified Seller in Cameroon — LUNGOBAY">
+  <meta property="og:description" content="Register your Cameroon business on LUNGOBAY with RCCM/NIU verification, get instant Mobile Money payouts via Fapshi, and reach buyers nationwide.">
+  <meta property="og:url" content="https://www.lungobay.com/seller-register">
+  <meta property="og:image" content="https://www.lungobay.com/assets/images/seller_banner.jpg">
+  <meta property="og:locale" content="en_CM">
+  <meta property="og:locale:alternate" content="fr_CM">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Become a Verified Seller in Cameroon — LUNGOBAY">
+  <meta name="twitter:description" content="Register your Cameroon business on LUNGOBAY with RCCM/NIU verification, get instant Mobile Money payouts via Fapshi, and reach buyers nationwide.">
+  <meta name="twitter:image" content="https://www.lungobay.com/assets/images/seller_banner.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Become a Verified Seller in Cameroon — LUNGOBAY",
+        "url": "https://www.lungobay.com/seller-register",
+        "description": "Register your Cameroon business on LUNGOBAY with RCCM/NIU verification and reach buyers nationwide.",
+        "isPartOf": { "@id": "https://www.lungobay.com/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lungobay.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Seller Registration", "item": "https://www.lungobay.com/seller-register" }
+        ]
+      }
+    ]
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="js/tailwind-config.js"></script>
+  <script src="/js/tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-surface-container-low text-on-surface antialiased">
   <div class="min-h-screen flex flex-col">
     <!-- ONBOARDING HEADER -->
     <header class="bg-primary text-on-primary border-b border-primary-container">
       <div class="max-w-5xl mx-auto px-gutter-md lg:px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
-        <a href="index.html" class="flex items-center gap-gutter-xs">
+        <a href="/" class="flex items-center gap-gutter-xs">
           <span class="material-symbols-outlined text-secondary text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">storefront</span>
           <span class="font-headline text-headline-sm">
             <span class="text-on-primary">LUNGO</span><span class="text-secondary">BAY</span>
@@ -24,7 +65,7 @@
         <div class="flex items-center gap-gutter-md">
           <span data-i18n="reg.subtitle" class="font-label text-label-md text-secondary">Seller Onboarding &amp; Business Verification</span>
           <div id="reg-lang-slot"></div>
-          <a href="seller.html" data-i18n="nav.sellerCentral" class="hidden sm:inline font-label text-label-sm text-on-primary-container hover:text-on-primary">Seller Central</a>
+          <a href="/seller" data-i18n="nav.sellerCentral" class="hidden sm:inline font-label text-label-sm text-on-primary-container hover:text-on-primary">Seller Central</a>
         </div>
       </div>
     </header>
@@ -134,7 +175,7 @@
             <p id="app-status-note" class="font-body text-body-sm text-on-surface-variant text-pretty">
               Possible statuses: Pending verification, Under review, Verified, Rejected, or Suspended.
             </p>
-            <a id="admin-review-link" href="admin.html#verification" class="hidden font-label text-label-sm text-primary hover:underline">
+            <a id="admin-review-link" href="/admin#verification" class="hidden font-label text-label-sm text-primary hover:underline">
               Inspect application in Admin Verification Queue &rarr;
             </a>
           </div>
@@ -145,9 +186,9 @@
     <footer id="app-footer"></footer>
   </div>
 
-  <script src="js/store.js"></script>
-  <script src="js/i18n.js"></script>
-  <script src="js/ui.js"></script>
+  <script src="/js/store.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/ui.js"></script>
   <script>
     (function initSellerRegister() {
       const store = window.LungobayStore;

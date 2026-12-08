@@ -1,0 +1,16 @@
+{
+  "name": "LUNGOBAY Cameroon Marketplace",
+  "short_name": "LUNGOBAY",
+  "description": "Cameroon's trusted multi-vendor online marketplace with Fapshi escrow buyer protection.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101D36",
+  "theme_color": "#101D36",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

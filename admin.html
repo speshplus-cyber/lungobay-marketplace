@@ -4,11 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Administration Dashboard — LUNGOBAY</title>
+  <meta name="description" content="LUNGOBAY Marketplace Control Panel for seller verification, Fapshi escrow ledger oversight, payouts, and dispute moderation.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101D36">
+  <link rel="canonical" href="https://www.lungobay.com/admin">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="js/tailwind-config.js"></script>
+  <script src="/js/tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-surface-container-low text-on-surface antialiased">
   <div class="min-h-screen flex flex-col lg:flex-row">
@@ -16,7 +23,7 @@
     <aside id="admin-sidebar" aria-label="Admin Navigation" class="hidden lg:flex fixed inset-y-0 left-0 z-50 lg:static w-64 bg-primary text-on-primary min-h-screen flex-col justify-between shrink-0 border-r border-primary-container overflow-y-auto shadow-xl lg:shadow-none">
       <div class="flex flex-col gap-gutter-md p-gutter-md">
         <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-primary-container">
-          <a href="index.html" class="flex items-center gap-gutter-xs">
+          <a href="/" class="flex items-center gap-gutter-xs">
             <span class="material-symbols-outlined text-secondary text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shopping_bag</span>
             <span class="font-headline text-headline-sm">
               <span class="text-on-primary">LUNGO</span><span class="text-secondary">BAY</span>
@@ -37,11 +44,11 @@
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
               <span>Overview</span>
             </a>
-            <a href="account.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
+            <a href="/account" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
               <span>Customers</span>
             </a>
-            <a href="seller.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
+            <a href="/seller" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
               <span>Sellers</span>
             </a>
@@ -52,15 +59,15 @@
               </span>
               <span id="sb-pending-badge" class="font-label text-label-sm bg-secondary text-on-secondary px-gutter-xs rounded-full tabular-nums">2</span>
             </a>
-            <a href="catalog.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
+            <a href="/catalog" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
               <span>Products</span>
             </a>
-            <a href="catalog.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
+            <a href="/catalog" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
               <span>Categories</span>
             </a>
-            <a href="tracking.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
+            <a href="/tracking" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_cart</span>
               <span>Orders</span>
             </a>
@@ -80,11 +87,11 @@
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
               <span>Seller Payouts</span>
             </a>
-            <a href="disputes.html?view=admin" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
+            <a href="/disputes?view=admin" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">assignment_return</span>
               <span>Refunds</span>
             </a>
-            <a href="disputes.html?view=admin" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
+            <a href="/disputes?view=admin" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
               <span class="flex items-center gap-gutter-sm">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">gavel</span>
                 <span>Disputes</span>
@@ -99,19 +106,19 @@
 
           <div class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-sm text-on-primary-container px-gutter-sm">OPERATIONS &amp; SYSTEM</span>
-            <a href="tracking.html?view=partner" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
+            <a href="/tracking?view=partner" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
               <span>Delivery Partners</span>
             </a>
-            <a href="index.html#flash-deals" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
+            <a href="/#flash-deals" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
               <span>Promotions</span>
             </a>
-            <a href="product.html#reviews" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
+            <a href="/product#reviews" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">reviews</span>
               <span>Reviews</span>
             </a>
-            <a href="account.html?tab=notifications" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
+            <a href="/account?tab=notifications" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-label text-label-md">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
               <span>Notifications</span>
             </a>
@@ -328,9 +335,9 @@
     </div>
   </div>
 
-  <script src="js/store.js"></script>
-  <script src="js/i18n.js"></script>
-  <script src="js/ui.js"></script>
+  <script src="/js/store.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/ui.js"></script>
   <script>
     (function initAdminDashboard() {
       const store = window.LungobayStore;

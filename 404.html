@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found (404) — LUNGOBAY Cameroon</title>
+  <meta name="description" content="The requested LUNGOBAY marketplace page could not be found. Browse verified Cameroonian products or return to the homepage.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#101D36">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header id="app-header"></header>
+    <main class="flex-1 max-w-3xl w-full mx-auto px-gutter-md py-section flex flex-col items-center justify-center text-center gap-gutter-md">
+      <div class="w-16 h-16 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">search_off</span>
+      </div>
+      <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface">404 — Page Not Found</h1>
+      <p class="font-body text-body-lg text-on-surface-variant max-w-md">
+        The marketplace page you requested may have moved or no longer exists. Explore verified products across Cameroon instead.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
+        <a href="/" class="bg-secondary text-on-secondary font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:brightness-95">Back to Homepage</a>
+        <a href="/catalog" class="bg-primary text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:bg-primary-container">Browse Catalog</a>
+      </div>
+    </main>
+    <footer id="app-footer"></footer>
+  </div>
+  <script src="/js/store.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/ui.js"></script>
+  <script>
+    window.LungobayUI.renderHeader();
+    window.LungobayUI.renderFooter();
+  </script>
+</body>
+</html>

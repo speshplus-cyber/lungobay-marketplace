@@ -4,11 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Customer Account Dashboard — LUNGOBAY</title>
+  <meta name="description" content="Manage your LUNGOBAY customer profile, saved addresses, Mobile Money escrow orders, and delivery confirmations in Cameroon.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101D36">
+  <link rel="canonical" href="https://www.lungobay.com/account">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="js/tailwind-config.js"></script>
+  <script src="/js/tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-surface-container-low text-on-surface antialiased">
   <div class="min-h-screen flex flex-col">
@@ -50,9 +57,9 @@
     <footer id="app-footer"></footer>
   </div>
 
-  <script src="js/store.js"></script>
-  <script src="js/i18n.js"></script>
-  <script src="js/ui.js"></script>
+  <script src="/js/store.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/ui.js"></script>
   <script>
     (function initAccountDashboard() {
       const store = window.LungobayStore;
@@ -103,7 +110,7 @@
             })
             .join('') +
           `<div class="pt-gutter-sm mt-gutter-xs border-t border-outline-variant">
-            <a href="index.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-error hover:bg-error-container font-label text-label-md transition-colors duration-state-change">
+            <a href="/" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-error hover:bg-error-container font-label text-label-md transition-colors duration-state-change">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
               <span>Back to Storefront</span>
             </a>
@@ -166,13 +173,13 @@
                       </button>`
                     : ''
                 }
-                <a href="tracking.html?order=${encodeURIComponent(order.id)}" class="inline-flex items-center justify-center gap-gutter-xs bg-surface border border-outline-variant text-on-surface font-label text-label-md px-gutter-md py-gutter-sm rounded hover:border-primary">
+                <a href="/tracking?order=${encodeURIComponent(order.id)}" class="inline-flex items-center justify-center gap-gutter-xs bg-surface border border-outline-variant text-on-surface font-label text-label-md px-gutter-md py-gutter-sm rounded hover:border-primary">
                   <span class="material-symbols-outlined text-title-sm" aria-hidden="true">local_shipping</span>
                   <span>Track Order</span>
                 </a>
                 ${
                   !isCompleted && !isDisputed
-                    ? `<a href="disputes.html?order=${encodeURIComponent(order.id)}" class="inline-flex items-center justify-center gap-gutter-xs bg-surface-container text-on-surface font-label text-label-sm px-gutter-sm py-gutter-sm rounded hover:border-primary border border-outline-variant">Report Issue</a>`
+                    ? `<a href="/disputes?order=${encodeURIComponent(order.id)}" class="inline-flex items-center justify-center gap-gutter-xs bg-surface-container text-on-surface font-label text-label-sm px-gutter-sm py-gutter-sm rounded hover:border-primary border border-outline-variant">Report Issue</a>`
                     : ''
                 }
               </div>
@@ -248,7 +255,7 @@
             ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">${wishedProducts.map((p) => ui.renderProductCard(p, { compact: true })).join('')}</div>`
             : `<div class="bg-surface border border-outline-variant rounded p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
                 <p class="font-body text-body-md text-on-surface-variant">Your wishlist is currently empty.</p>
-                <a href="catalog.html" class="bg-secondary text-on-secondary font-label text-label-md px-gutter-lg py-gutter-sm rounded">Discover Products</a>
+                <a href="/catalog" class="bg-secondary text-on-secondary font-label text-label-md px-gutter-lg py-gutter-sm rounded">Discover Products</a>
               </div>`;
           ui.bindProductCardEvents(container);
         } else if (activeTab === 'addresses') {
@@ -351,13 +358,13 @@
                   <p class="font-body text-body-sm text-on-surface-variant">${ui.escapeHtml(d.notes)}</p>
                   <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
                     <span class="font-mono text-mono-sm text-tertiary tabular-nums">Escrow Amount: ${store.formatFCFA(d.amount)}</span>
-                    <a href="disputes.html" class="font-label text-label-sm text-primary hover:underline">Open Dispute Thread</a>
+                    <a href="/disputes" class="font-label text-label-sm text-primary hover:underline">Open Dispute Thread</a>
                   </div>
                 </article>
               `
                 )
                 .join('')}
-              <a href="disputes.html" class="self-start bg-secondary text-on-secondary font-label text-label-md px-gutter-lg py-gutter-sm rounded hover:brightness-95">
+              <a href="/disputes" class="self-start bg-secondary text-on-secondary font-label text-label-md px-gutter-lg py-gutter-sm rounded hover:brightness-95">
                 File New Buyer Protection Claim
               </a>
             </div>

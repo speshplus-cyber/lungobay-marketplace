@@ -4,23 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Escrow Checkout &amp; Confirmation — LUNGOBAY</title>
+  <meta name="description" content="Complete your LUNGOBAY Cameroon order safely with MTN MoMo, Orange Money, or Fapshi escrow payment protection.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101D36">
+  <link rel="canonical" href="https://www.lungobay.com/checkout">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="js/tailwind-config.js"></script>
+  <script src="/js/tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-surface-container-low text-on-surface antialiased">
   <div class="min-h-screen flex flex-col">
     <!-- FOCUSED CHECKOUT HEADER -->
     <header class="bg-primary text-on-primary border-b border-primary-container">
       <div class="max-w-6xl mx-auto px-gutter-md lg:px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
-        <a href="catalog.html" class="inline-flex items-center gap-gutter-xs text-on-primary-container hover:text-secondary font-label text-label-md">
+        <a href="/catalog" class="inline-flex items-center gap-gutter-xs text-on-primary-container hover:text-secondary font-label text-label-md">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
           <span data-i18n="chk.backToCatalog">Back to Catalog</span>
         </a>
 
-        <a href="index.html" class="flex items-center gap-gutter-xs">
+        <a href="/" class="flex items-center gap-gutter-xs">
           <span class="material-symbols-outlined text-secondary text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shopping_bag</span>
           <span class="font-headline text-headline-sm">
             <span class="text-on-primary">LUNGO</span><span class="text-secondary">BAY</span>
@@ -38,6 +45,7 @@
     </header>
 
     <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <h1 class="font-headline text-headline-sm text-on-surface">Escrow Checkout &amp; Order Confirmation</h1>
       <!-- Checkout Stepper -->
       <ol aria-label="Checkout Steps" class="bg-surface border border-outline-variant rounded p-gutter-md grid grid-cols-2 sm:grid-cols-5 gap-gutter-sm">
         <li class="flex items-center gap-gutter-xs">
@@ -69,7 +77,7 @@
           <!-- 1. Delivery Address -->
           <article class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
             <div class="flex items-center justify-between">
-              <h1 data-i18n="chk.h1Address" class="font-title text-title-md text-on-surface">1. Delivery Address</h1>
+              <h2 data-i18n="chk.h1Address" class="font-title text-title-md text-on-surface">1. Delivery Address</h2>
               <button type="button" id="toggle-addr-edit" data-i18n="chk.change" class="font-label text-label-sm text-primary hover:underline">Change</button>
             </div>
             <div id="active-address-display">
@@ -233,10 +241,10 @@
           <button type="button" id="check-fapshi-status-btn" class="bg-surface border border-outline-variant text-on-surface font-label text-label-md px-gutter-lg py-gutter-sm rounded hover:border-primary">
             Verify Fapshi Status
           </button>
-          <a id="conf-track-link" href="tracking.html" data-i18n="chk.trackOrder" class="bg-primary text-on-primary font-label text-label-lg px-gutter-xl py-gutter-sm rounded hover:bg-primary-container">
+          <a id="conf-track-link" href="/tracking" data-i18n="chk.trackOrder" class="bg-primary text-on-primary font-label text-label-lg px-gutter-xl py-gutter-sm rounded hover:bg-primary-container">
             Track Order
           </a>
-          <a href="account.html" data-i18n="chk.viewOrders" class="bg-surface border border-outline-variant text-on-surface font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:border-primary">
+          <a href="/account" data-i18n="chk.viewOrders" class="bg-surface border border-outline-variant text-on-surface font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:border-primary">
             View My Orders
           </a>
         </div>
@@ -244,9 +252,9 @@
     </main>
   </div>
 
-  <script src="js/store.js"></script>
-  <script src="js/i18n.js"></script>
-  <script src="js/ui.js"></script>
+  <script src="/js/store.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/ui.js"></script>
   <script>
     (function initCheckout() {
       const store = window.LungobayStore;
@@ -494,7 +502,7 @@
         document.getElementById('conf-fapshi-status').textContent =
           fapshiResp?.status ? `${fapshiResp.status} (${fapshiResp.mode || 'fapshi'})` : 'ESCROW PROTECTED';
         document.getElementById('conf-delivery').textContent = order.expectedDelivery;
-        document.getElementById('conf-track-link').href = `tracking.html?order=${encodeURIComponent(order.id)}`;
+        document.getElementById('conf-track-link').href = `/tracking?order=${encodeURIComponent(order.id)}`;
 
         const linkEl = document.getElementById('conf-fapshi-link');
         if (fapshiResp?.link) {

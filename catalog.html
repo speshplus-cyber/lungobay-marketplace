@@ -3,12 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Search &amp; Product Listings — LUNGOBAY</title>
+  <title>Shop Verified Products Across Cameroon — LUNGOBAY</title>
+  <meta name="description" content="Browse verified electronics, smartphones, laptops, home appliances, and fashion from trusted Cameroon merchants on LUNGOBAY with Mobile Money escrow.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#101D36">
+  <link rel="canonical" href="https://www.lungobay.com/catalog">
+  <link rel="alternate" hreflang="x-default" href="https://www.lungobay.com/catalog">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LUNGOBAY">
+  <meta property="og:title" content="Shop Verified Products Across Cameroon — LUNGOBAY">
+  <meta property="og:description" content="Browse verified electronics, smartphones, laptops, home appliances, and fashion from trusted Cameroon merchants on LUNGOBAY with Mobile Money escrow.">
+  <meta property="og:url" content="https://www.lungobay.com/catalog">
+  <meta property="og:image" content="https://www.lungobay.com/assets/images/hero_marketplace.jpg">
+  <meta property="og:locale" content="en_CM">
+  <meta property="og:locale:alternate" content="fr_CM">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shop Verified Products Across Cameroon — LUNGOBAY">
+  <meta name="twitter:description" content="Browse verified electronics, smartphones, laptops, home appliances, and fashion from trusted Cameroon merchants on LUNGOBAY with Mobile Money escrow.">
+  <meta name="twitter:image" content="https://www.lungobay.com/assets/images/hero_marketplace.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": "Shop Verified Products Across Cameroon",
+        "url": "https://www.lungobay.com/catalog",
+        "description": "Browse verified electronics, smartphones, laptops, home appliances, and fashion from trusted Cameroon merchants on LUNGOBAY with Mobile Money escrow.",
+        "isPartOf": { "@id": "https://www.lungobay.com/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lungobay.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Catalog", "item": "https://www.lungobay.com/catalog" }
+        ]
+      }
+    ]
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="js/tailwind-config.js"></script>
+  <script src="/js/tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-surface-container-low text-on-surface antialiased">
   <div class="min-h-screen flex flex-col">
@@ -18,7 +59,7 @@
       <!-- Breadcrumb & Results Toolbar -->
       <div class="flex flex-col gap-gutter-sm">
         <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs text-on-surface-variant">
-          <a href="index.html" class="font-body text-body-sm hover:text-primary">Home</a>
+          <a href="/" class="font-body text-body-sm hover:text-primary">Home</a>
           <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
           <span id="breadcrumb-scope" class="font-body text-body-sm text-on-surface">All Verified Products</span>
           <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
@@ -215,9 +256,9 @@
     <footer id="app-footer"></footer>
   </div>
 
-  <script src="js/store.js"></script>
-  <script src="js/i18n.js"></script>
-  <script src="js/ui.js"></script>
+  <script src="/js/store.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/ui.js"></script>
   <script>
     (function initCatalog() {
       const store = window.LungobayStore;
@@ -334,7 +375,7 @@
         });
         document.getElementById('min-price').value = '';
         document.getElementById('max-price').value = '';
-        window.history.replaceState({}, '', 'catalog.html');
+        window.history.replaceState({}, '', '/catalog');
         applyFilters();
       }
 

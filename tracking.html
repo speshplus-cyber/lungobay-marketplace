@@ -3,12 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Delivery &amp; Order Tracking — LUNGOBAY</title>
+  <title>Track Delivery &amp; Order Status — LUNGOBAY</title>
+  <meta name="description" content="Track your LUNGOBAY Cameroon shipment across Douala, Yaoundé, Bafoussam, and nationwide courier routes with live Mobile Money escrow status.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#101D36">
+  <link rel="canonical" href="https://www.lungobay.com/tracking">
+  <link rel="alternate" hreflang="x-default" href="https://www.lungobay.com/tracking">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LUNGOBAY">
+  <meta property="og:title" content="Track Delivery &amp; Order Status — LUNGOBAY">
+  <meta property="og:description" content="Track your LUNGOBAY Cameroon shipment across Douala, Yaoundé, Bafoussam, and nationwide courier routes with live Mobile Money escrow status.">
+  <meta property="og:url" content="https://www.lungobay.com/tracking">
+  <meta property="og:image" content="https://www.lungobay.com/assets/images/hero_marketplace.jpg">
+  <meta property="og:locale" content="en_CM">
+  <meta property="og:locale:alternate" content="fr_CM">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Track Delivery &amp; Order Status — LUNGOBAY">
+  <meta name="twitter:description" content="Track your LUNGOBAY Cameroon shipment across Douala, Yaoundé, Bafoussam, and nationwide courier routes with live Mobile Money escrow status.">
+  <meta name="twitter:image" content="https://www.lungobay.com/assets/images/hero_marketplace.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Track Delivery & Order Status — LUNGOBAY",
+        "url": "https://www.lungobay.com/tracking",
+        "description": "Track your LUNGOBAY Cameroon shipment across Douala, Yaoundé, Bafoussam, and nationwide courier routes.",
+        "isPartOf": { "@id": "https://www.lungobay.com/#website" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.lungobay.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Order Tracking", "item": "https://www.lungobay.com/tracking" }
+        ]
+      }
+    ]
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="js/tailwind-config.js"></script>
+  <script src="/js/tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body class="bg-surface-container-low text-on-surface antialiased">
   <div class="min-h-screen flex flex-col">
@@ -16,7 +57,7 @@
     <header class="bg-primary text-on-primary sticky top-0 z-40 border-b border-primary-container">
       <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-md">
-          <a href="index.html" class="flex items-center gap-gutter-xs">
+          <a href="/" class="flex items-center gap-gutter-xs">
             <span class="material-symbols-outlined text-secondary text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">local_shipping</span>
             <span class="font-headline text-headline-sm">
               <span class="text-on-primary">LUNGO</span><span class="text-secondary">BAY</span>
@@ -35,7 +76,7 @@
               Delivery Partner
             </button>
           </div>
-          <a href="account.html" class="hidden sm:inline font-label text-label-sm text-on-primary-container hover:text-secondary">My Account</a>
+          <a href="/account" class="hidden sm:inline font-label text-label-sm text-on-primary-container hover:text-secondary">My Account</a>
         </div>
       </div>
     </header>
@@ -49,7 +90,7 @@
             <label for="order-selector" class="font-label text-label-md text-on-surface">Select Shipment:</label>
             <select id="order-selector" class="rounded-sm border-outline-variant font-mono text-mono-sm text-on-surface"></select>
           </div>
-          <a href="account.html" class="font-label text-label-sm text-primary hover:underline">Manage &amp; Confirm Delivery in Account</a>
+          <a href="/account" class="font-label text-label-sm text-primary hover:underline">Manage &amp; Confirm Delivery in Account</a>
         </div>
 
         <!-- Tracking Summary Header -->
@@ -79,8 +120,8 @@
         <!-- 8-Step Visual Tracking Timeline -->
         <article class="bg-surface border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
           <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-            <h1 id="trk-heading" class="font-headline text-headline-sm text-on-surface"></h1>
-            <span id="trk-destination" class="font-body text-body-sm text-on-surface-variant"></span>
+            <h1 id="trk-heading" class="font-headline text-headline-sm text-on-surface">Shipment Progress — Order #LB-2026-85104</h1>
+            <span id="trk-destination" class="font-body text-body-sm text-on-surface-variant">Destination: Bastos, Yaoundé</span>
           </div>
 
           <ol id="timeline-steps" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-gutter-sm pt-gutter-sm"></ol>
@@ -117,9 +158,9 @@
     <footer id="app-footer"></footer>
   </div>
 
-  <script src="js/store.js"></script>
-  <script src="js/i18n.js"></script>
-  <script src="js/ui.js"></script>
+  <script src="/js/store.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/ui.js"></script>
   <script>
     (function initTracking() {
       const store = window.LungobayStore;

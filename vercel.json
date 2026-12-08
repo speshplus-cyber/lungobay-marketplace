@@ -25,7 +25,7 @@
       ]
     },
     {
-      "source": "/(admin|seller)(.*)",
+      "source": "/(admin|seller|checkout|account)(.*)",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
