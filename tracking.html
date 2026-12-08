@@ -22,15 +22,16 @@
               <span class="text-on-primary">LUNGO</span><span class="text-secondary">BAY</span>
             </span>
           </a>
-          <span class="hidden sm:inline font-label text-label-md text-on-primary-container">Delivery &amp; Order Tracking</span>
+          <span data-i18n="trk.title" class="hidden sm:inline font-label text-label-md text-on-primary-container">Delivery &amp; Order Tracking</span>
         </div>
 
         <div class="flex items-center gap-gutter-md">
+          <div id="trk-lang-slot"></div>
           <div role="tablist" aria-label="Tracking View" class="flex items-center gap-gutter-xs bg-primary-container p-gutter-xs rounded">
-            <button id="tab-tracking" type="button" role="tab" aria-selected="true" class="px-gutter-md py-gutter-xs rounded-sm bg-secondary text-on-secondary font-label text-label-md">
+            <button id="tab-tracking" type="button" role="tab" aria-selected="true" data-i18n="trk.tabPackage" class="px-gutter-md py-gutter-xs rounded-sm bg-secondary text-on-secondary font-label text-label-md">
               Track Package
             </button>
-            <button id="tab-partner" type="button" role="tab" aria-selected="false" class="px-gutter-md py-gutter-xs rounded-sm text-on-primary-container hover:text-on-primary font-label text-label-md">
+            <button id="tab-partner" type="button" role="tab" aria-selected="false" data-i18n="trk.tabPartner" class="px-gutter-md py-gutter-xs rounded-sm text-on-primary-container hover:text-on-primary font-label text-label-md">
               Delivery Partner
             </button>
           </div>
@@ -117,12 +118,20 @@
   </div>
 
   <script src="js/store.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/ui.js"></script>
   <script>
     (function initTracking() {
       const store = window.LungobayStore;
+      const i18n = window.LungobayI18n;
       const ui = window.LungobayUI;
       const params = new URLSearchParams(window.location.search);
+
+      const langSlot = document.getElementById('trk-lang-slot');
+      if (langSlot && i18n) {
+        langSlot.innerHTML = i18n.renderLangToggleHtml();
+        i18n.bindLangToggle(langSlot);
+      }
 
       ui.renderFooter();
 

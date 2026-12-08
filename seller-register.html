@@ -22,8 +22,9 @@
           </span>
         </a>
         <div class="flex items-center gap-gutter-md">
-          <span class="font-label text-label-md text-secondary">Seller Onboarding &amp; Business Verification</span>
-          <a href="seller.html" class="hidden sm:inline font-label text-label-sm text-on-primary-container hover:text-on-primary">Seller Central</a>
+          <span data-i18n="reg.subtitle" class="font-label text-label-md text-secondary">Seller Onboarding &amp; Business Verification</span>
+          <div id="reg-lang-slot"></div>
+          <a href="seller.html" data-i18n="nav.sellerCentral" class="hidden sm:inline font-label text-label-sm text-on-primary-container hover:text-on-primary">Seller Central</a>
         </div>
       </div>
     </header>
@@ -145,11 +146,19 @@
   </div>
 
   <script src="js/store.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/ui.js"></script>
   <script>
     (function initSellerRegister() {
       const store = window.LungobayStore;
+      const i18n = window.LungobayI18n;
       const ui = window.LungobayUI;
+
+      const langSlot = document.getElementById('reg-lang-slot');
+      if (langSlot && i18n) {
+        langSlot.innerHTML = i18n.renderLangToggleHtml();
+        i18n.bindLangToggle(langSlot);
+      }
 
       ui.renderFooter();
 

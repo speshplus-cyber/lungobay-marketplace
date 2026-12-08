@@ -1,0 +1,10 @@
+{
+  "name": "lungobay-marketplace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LUNGOBAY Cameroon multi-vendor marketplace with Fapshi payment & fee processing",
+  "dependencies": {
+    "@vercel/functions": "^3.9.0"
+  }
+}

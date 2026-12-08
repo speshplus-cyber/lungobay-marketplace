@@ -22,22 +22,22 @@
         <div class="relative z-10 max-w-xl p-gutter-xl flex flex-col items-start gap-gutter-md">
           <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
             <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified_user</span>
-            <span>Escrow Buyer Protection Included</span>
+            <span data-i18n="home.heroBadge">Escrow Buyer Protection Included</span>
           </span>
 
-          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
+          <h1 data-i18n="home.heroTitle" class="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
             Everything You Need. One Marketplace.
           </h1>
-          <p class="font-body text-body-lg text-on-primary-container text-pretty max-w-prose">
-            Shop verified Cameroonian businesses with nationwide delivery and safeguarded MTN MoMo, Orange Money, and card payments.
+          <p data-i18n="home.heroSub" class="font-body text-body-lg text-on-primary-container text-pretty max-w-prose">
+            Shop verified Cameroonian businesses with nationwide delivery and safeguarded MTN MoMo, Orange Money, and card payments via Fapshi.
           </p>
 
           <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
             <a href="#flash-deals" class="inline-flex items-center justify-center gap-gutter-sm bg-secondary text-on-secondary font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:brightness-95 transition-colors duration-state-change">
-              <span>Shop Flash Deals</span>
+              <span data-i18n="home.shopDeals">Shop Flash Deals</span>
             </a>
             <a href="seller-register.html" class="inline-flex items-center justify-center gap-gutter-sm bg-primary-container text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded border border-outline hover:bg-primary transition-colors duration-state-change">
-              <span>Sell on LUNGOBAY</span>
+              <span data-i18n="home.sellBtn">Sell on LUNGOBAY</span>
             </a>
           </div>
         </div>
@@ -46,8 +46,8 @@
       <!-- 2. POPULAR PRODUCT CATEGORIES -->
       <section aria-labelledby="categories-heading" class="flex flex-col gap-gutter-md">
         <div class="flex items-baseline justify-between gap-gutter-md">
-          <h2 id="categories-heading" class="font-headline text-headline-md text-on-surface">Popular Categories</h2>
-          <a href="catalog.html" class="font-label text-label-lg text-primary hover:underline">Browse all categories</a>
+          <h2 id="categories-heading" data-i18n="home.popCategories" class="font-headline text-headline-md text-on-surface">Popular Categories</h2>
+          <a href="catalog.html" data-i18n="home.browseAll" class="font-label text-label-lg text-primary hover:underline">Browse all categories</a>
         </div>
 
         <div id="popular-categories-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch"></div>
@@ -59,14 +59,14 @@
           <div class="flex flex-wrap items-center gap-gutter-md">
             <div class="flex items-center gap-gutter-xs">
               <span class="material-symbols-outlined text-secondary text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">bolt</span>
-              <h2 id="flash-deals-heading" class="font-headline text-headline-md text-on-surface">Flash Deals</h2>
+              <h2 id="flash-deals-heading" data-i18n="home.flashDeals" class="font-headline text-headline-md text-on-surface">Flash Deals</h2>
             </div>
             <div class="inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-gutter-xs rounded-sm">
-              <span class="font-label text-label-sm text-on-primary-container">Ends in</span>
+              <span data-i18n="home.endsIn" class="font-label text-label-sm text-on-primary-container">Ends in</span>
               <span id="flash-countdown" class="font-mono text-mono-md text-secondary tabular-nums">04h : 28m : 19s</span>
             </div>
           </div>
-          <a href="catalog.html?deals=1" class="font-label text-label-lg text-primary hover:underline">See all deals</a>
+          <a href="catalog.html?deals=1" data-i18n="home.seeAllDeals" class="font-label text-label-lg text-primary hover:underline">See all deals</a>
         </div>
 
         <div id="flash-deals-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch"></div>
@@ -75,8 +75,8 @@
       <!-- 4. BEST-SELLING & RECOMMENDED PRODUCTS -->
       <section aria-labelledby="bestsellers-heading" class="flex flex-col gap-gutter-md">
         <div class="flex items-baseline justify-between gap-gutter-md">
-          <h2 id="bestsellers-heading" class="font-headline text-headline-md text-on-surface">Best-Selling Across Cameroon</h2>
-          <a href="catalog.html?sort=popularity" class="font-label text-label-lg text-primary hover:underline">View all</a>
+          <h2 id="bestsellers-heading" data-i18n="home.bestSelling" class="font-headline text-headline-md text-on-surface">Best-Selling Across Cameroon</h2>
+          <a href="catalog.html?sort=popularity" data-i18n="home.viewAll" class="font-label text-label-lg text-primary hover:underline">View all</a>
         </div>
 
         <div id="bestsellers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch"></div>
@@ -85,8 +85,8 @@
       <!-- 5. TOP-RATED VERIFIED SELLERS -->
       <section aria-labelledby="sellers-heading" class="flex flex-col gap-gutter-md">
         <div class="flex items-baseline justify-between gap-gutter-md">
-          <h2 id="sellers-heading" class="font-headline text-headline-md text-on-surface">Top-Rated Verified Sellers</h2>
-          <a href="catalog.html" class="font-label text-label-lg text-primary hover:underline">Explore all stores</a>
+          <h2 id="sellers-heading" data-i18n="home.topSellers" class="font-headline text-headline-md text-on-surface">Top-Rated Verified Sellers</h2>
+          <a href="catalog.html" data-i18n="home.exploreStores" class="font-label text-label-lg text-primary hover:underline">Explore all stores</a>
         </div>
 
         <div id="top-sellers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch"></div>
@@ -95,15 +95,15 @@
       <!-- 6. PROMOTIONAL SELLER BANNER -->
       <section id="register-seller" aria-label="Seller Onboarding Promotion" class="relative rounded-md overflow-hidden bg-primary border border-outline-variant grid grid-cols-1 lg:grid-cols-12 items-stretch">
         <div class="lg:col-span-7 p-gutter-xl flex flex-col justify-center items-start gap-gutter-md">
-          <span class="font-label text-label-md text-secondary">FOR CAMEROONIAN BUSINESSES</span>
-          <h2 class="font-headline text-headline-lg text-on-primary text-balance">
+          <span data-i18n="home.forCameroonBiz" class="font-label text-label-md text-secondary">FOR CAMEROONIAN BUSINESSES</span>
+          <h2 data-i18n="home.promoTitle" class="font-headline text-headline-lg text-on-primary text-balance">
             Shop Smarter. Sell Easier. Pay Securely.
           </h2>
-          <p class="font-body text-body-md text-on-primary-container max-w-prose text-pretty">
-            Register your verified business on LUNGOBAY, reach shoppers in all 10 regions, and receive automated payouts via MTN Mobile Money or Orange Money upon delivery confirmation.
+          <p data-i18n="home.promoDesc" class="font-body text-body-md text-on-primary-container max-w-prose text-pretty">
+            Register your verified business on LUNGOBAY, reach shoppers in all 10 regions, and receive automated Fapshi payouts via MTN Mobile Money or Orange Money upon delivery confirmation.
           </p>
           <a href="seller-register.html" class="inline-flex items-center justify-center gap-gutter-sm bg-secondary text-on-secondary font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:brightness-95 transition-colors duration-state-change">
-            <span>Register Your Store</span>
+            <span data-i18n="home.registerStore">Register Your Store</span>
           </a>
         </div>
         <div class="lg:col-span-5 min-h-[220px]">
@@ -118,17 +118,17 @@
             <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shield_lock</span>
           </div>
           <div class="flex flex-col gap-gutter-xs">
-            <h2 id="protection-heading" class="font-headline text-headline-sm text-on-surface">
+            <h2 id="protection-heading" data-i18n="home.protectionTitle" class="font-headline text-headline-sm text-on-surface">
               LUNGOBAY Escrow Buyer Protection
             </h2>
-            <p class="font-body text-body-md text-on-surface-variant text-pretty">
-              Your payment is protected through our buyer-protection process. Sellers receive payouts only after successful delivery confirmation or applicable dispute resolution.
+            <p data-i18n="home.protectionDesc" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Your payment is protected through our buyer-protection process powered by Fapshi. Sellers receive payouts only after successful delivery confirmation or applicable dispute resolution.
             </p>
           </div>
         </div>
 
         <div class="lg:col-span-5 flex flex-col gap-gutter-sm lg:items-end">
-          <span class="font-label text-label-md text-on-surface-variant">Supported Payment Methods</span>
+          <span data-i18n="home.supportedMethods" class="font-label text-label-md text-on-surface-variant">Supported Payment Methods</span>
           <div class="flex flex-wrap items-center gap-gutter-sm">
             <span class="font-label text-label-md bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-xs rounded-sm border border-outline-variant">MTN Mobile Money</span>
             <span class="font-label text-label-md bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-xs rounded-sm border border-outline-variant">Orange Money</span>
@@ -143,10 +143,12 @@
   </div>
 
   <script src="js/store.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/ui.js"></script>
   <script>
     (function initHomepage() {
       const store = window.LungobayStore;
+      const i18n = window.LungobayI18n;
       const ui = window.LungobayUI;
 
       ui.renderHeader();
@@ -162,7 +164,7 @@
               <img src="${ui.escapeHtml(c.image)}" alt="${ui.escapeHtml(c.label)}" class="w-full h-full object-cover">
             </div>
             <div class="flex flex-col gap-gutter-xs">
-              <h3 class="font-title text-title-md text-on-surface">${ui.escapeHtml(c.label)}</h3>
+              <h3 class="font-title text-title-md text-on-surface">${ui.escapeHtml(i18n.t('cat.' + c.id) !== 'cat.' + c.id ? i18n.t('cat.' + c.id) : c.label)}</h3>
               <p class="font-body text-body-sm text-on-surface-variant">${ui.escapeHtml(c.countLabel)}</p>
             </div>
           </a>
@@ -201,7 +203,7 @@
               <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-title-md">${ui.escapeHtml(s.initials)}</div>
               <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
                 <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
-                <span>Verified</span>
+                <span>${ui.escapeHtml(i18n.getLang() === 'fr' ? 'Vérifié' : 'Verified')}</span>
               </span>
             </div>
             <div>
@@ -209,8 +211,8 @@
               <p class="font-body text-body-sm text-on-surface-variant">${ui.escapeHtml(s.location)} &bull; ${ui.escapeHtml(s.specialty)}</p>
             </div>
             <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
-              <span class="font-label text-label-sm text-on-surface tabular-nums">${s.rating.toFixed(1)} &#9733; (${s.reviewsCount.toLocaleString()} reviews)</span>
-              <span class="font-label text-label-sm text-primary">Visit Store</span>
+              <span class="font-label text-label-sm text-on-surface tabular-nums">${s.rating.toFixed(1)} &#9733; (${s.reviewsCount.toLocaleString()})</span>
+              <span class="font-label text-label-sm text-primary">${ui.escapeHtml(i18n.t('home.visitStore'))}</span>
             </div>
           </a>
         `
@@ -220,6 +222,7 @@
 
       renderProductSections();
       renderTopSellers();
+      i18n.applyTranslations();
 
       let secondsLeft = 4 * 3600 + 28 * 60 + 19;
       const countdownEl = document.getElementById('flash-countdown');

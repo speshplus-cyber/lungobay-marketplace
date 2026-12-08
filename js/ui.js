@@ -8,22 +8,27 @@
       .replace(/'/g, '&#39;');
   }
 
+  function t(key, vars) {
+    return window.LungobayI18n ? window.LungobayI18n.t(key, vars) : key;
+  }
+
   function renderHeader({ activeCategory = '', searchValue = '', activeAccount = false } = {}) {
     const store = window.LungobayStore;
+    const i18n = window.LungobayI18n;
     const state = store.getState();
     const cartCount = store.getCartCount();
 
     const navCats = [
-      { id: 'Electronics', label: 'Electronics' },
-      { id: 'Phones & Tablets', label: 'Phones & Tablets' },
-      { id: 'Fashion', label: 'Fashion' },
-      { id: 'Beauty & Personal Care', label: 'Beauty & Personal Care' },
-      { id: 'Home & Furniture', label: 'Home & Furniture' },
-      { id: 'Groceries', label: 'Groceries' },
-      { id: 'Computers', label: 'Computers' },
-      { id: 'Appliances', label: 'Appliances' },
-      { id: 'Sports & Outdoors', label: 'Sports & Outdoors' },
-      { id: 'Automotive', label: 'Automotive' }
+      { id: 'Electronics', label: t('cat.Electronics') },
+      { id: 'Phones & Tablets', label: t('cat.Phones & Tablets') },
+      { id: 'Fashion', label: t('cat.Fashion') },
+      { id: 'Beauty & Personal Care', label: t('cat.Beauty & Personal Care') },
+      { id: 'Home & Furniture', label: t('cat.Home & Furniture') },
+      { id: 'Groceries', label: t('cat.Groceries') },
+      { id: 'Computers', label: t('cat.Computers') },
+      { id: 'Appliances', label: t('cat.Appliances') },
+      { id: 'Sports & Outdoors', label: t('cat.Sports & Outdoors') },
+      { id: 'Automotive', label: t('cat.Automotive') }
     ];
 
     const headerEl = document.getElementById('app-header');
@@ -43,9 +48,9 @@
           <div class="hidden sm:flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm hover:bg-primary-container transition-colors duration-state-change">
             <span class="material-symbols-outlined text-secondary text-headline-sm" aria-hidden="true">location_on</span>
             <div class="flex flex-col">
-              <span class="font-label text-label-sm text-on-primary-container">Deliver to</span>
+              <span class="font-label text-label-sm text-on-primary-container">${escapeHtml(t('nav.deliverTo'))}</span>
               <button type="button" id="city-picker-btn" class="text-left font-label text-label-md text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded-sm hover:text-secondary transition-colors">
-                ${escapeHtml(state.selectedCity)}, Cameroon
+                ${escapeHtml(state.selectedCity)}, ${escapeHtml(t('nav.cameroon'))}
               </button>
             </div>
           </div>
@@ -53,7 +58,7 @@
 
         <div class="order-3 lg:order-2 w-full lg:flex-1 lg:max-w-2xl">
           <form id="global-search-form" role="search" class="flex items-stretch w-full bg-surface rounded overflow-hidden border border-outline-variant focus-within:ring-2 focus-within:ring-secondary">
-            <input id="global-search-input" type="search" value="${escapeHtml(searchValue)}" aria-label="Search for products, brands and stores" placeholder="Search for products, brands and stores..." class="flex-1 border-0 bg-surface text-on-surface placeholder:text-on-surface-variant font-body text-body-md px-gutter-md py-gutter-sm focus:ring-0">
+            <input id="global-search-input" type="search" value="${escapeHtml(searchValue)}" aria-label="${escapeHtml(t('nav.searchPlaceholder'))}" placeholder="${escapeHtml(t('nav.searchPlaceholder'))}" class="flex-1 border-0 bg-surface text-on-surface placeholder:text-on-surface-variant font-body text-body-md px-gutter-md py-gutter-sm focus:ring-0">
             <button type="submit" aria-label="Submit search" class="inline-flex items-center justify-center bg-secondary text-on-secondary px-gutter-lg hover:brightness-95 transition-colors duration-state-change">
               <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">search</span>
             </button>
@@ -61,17 +66,19 @@
         </div>
 
         <div class="order-2 lg:order-3 flex items-center gap-gutter-sm md:gap-gutter-md shrink-0">
+          ${i18n ? i18n.renderLangToggleHtml() : ''}
+
           <a href="account.html" class="hidden md:flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm ${activeAccount ? 'bg-primary-container' : 'hover:bg-primary-container'} transition-colors duration-state-change">
             <span class="material-symbols-outlined ${activeAccount ? 'text-secondary' : 'text-on-primary-container'} text-headline-sm" ${activeAccount ? 'style="font-variation-settings: \'FILL\' 1;"' : ''} aria-hidden="true">person</span>
             <div class="flex flex-col">
               <span class="font-label text-label-sm text-on-primary-container">${escapeHtml(state.customer.shortName)}</span>
-              <span class="font-label text-label-md ${activeAccount ? 'text-secondary' : 'text-on-primary'}">Account &amp; Lists</span>
+              <span class="font-label text-label-md ${activeAccount ? 'text-secondary' : 'text-on-primary'}">${escapeHtml(t('nav.accountLists'))}</span>
             </div>
           </a>
 
           <a href="tracking.html" class="hidden md:flex flex-col px-gutter-sm py-gutter-xs rounded-sm hover:bg-primary-container transition-colors duration-state-change">
-            <span class="font-label text-label-sm text-on-primary-container">Escrow Protected</span>
-            <span class="font-label text-label-md text-on-primary">Orders &amp; Returns</span>
+            <span class="font-label text-label-sm text-on-primary-container">${escapeHtml(t('nav.escrowProtected'))}</span>
+            <span class="font-label text-label-md text-on-primary">${escapeHtml(t('nav.ordersReturns'))}</span>
           </a>
 
           <button type="button" id="open-cart-btn" aria-label="Shopping cart with ${cartCount} items" class="relative flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm hover:bg-primary-container transition-colors duration-state-change">
@@ -79,7 +86,7 @@
             <span id="cart-count-badge" role="status" class="inline-flex items-center justify-center min-w-[20px] h-5 px-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm tabular-nums">
               <span>${cartCount}</span>
             </span>
-            <span class="hidden sm:inline font-label text-label-md text-on-primary">Cart</span>
+            <span class="hidden sm:inline font-label text-label-md text-on-primary">${escapeHtml(t('nav.cart'))}</span>
           </button>
         </div>
       </div>
@@ -89,7 +96,7 @@
           <div class="flex items-center gap-gutter-md overflow-x-auto no-scrollbar">
             <a href="catalog.html" class="inline-flex items-center gap-gutter-xs shrink-0 px-gutter-sm py-gutter-xs rounded-sm bg-primary text-on-primary hover:text-secondary transition-colors duration-state-change">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
-              <span class="font-label text-label-md">All Categories</span>
+              <span class="font-label text-label-md">${escapeHtml(t('nav.allCategories'))}</span>
             </a>
             ${navCats
               .map((cat) => {
@@ -97,15 +104,20 @@
                 return `<a href="catalog.html?category=${encodeURIComponent(cat.id)}" class="shrink-0 font-label text-label-md ${isActive ? 'text-secondary' : 'text-on-primary-container hover:text-secondary'} px-gutter-xs py-gutter-xs transition-colors duration-state-change">${escapeHtml(cat.label)}</a>`;
               })
               .join('')}
-            <a href="catalog.html?deals=1" class="shrink-0 font-label text-label-md text-secondary hover:underline px-gutter-xs py-gutter-xs">Deals</a>
+            <a href="catalog.html?deals=1" class="shrink-0 font-label text-label-md text-secondary hover:underline px-gutter-xs py-gutter-xs">${escapeHtml(t('nav.deals'))}</a>
           </div>
           <div class="hidden xl:flex items-center gap-gutter-md shrink-0 border-l border-primary pl-gutter-md">
-            <a href="seller.html" class="font-label text-label-sm text-on-primary-container hover:text-secondary transition-colors">Seller Central</a>
-            <a href="admin.html" class="font-label text-label-sm text-on-primary-container hover:text-secondary transition-colors">Admin Panel</a>
+            <a href="seller.html" class="font-label text-label-sm text-on-primary-container hover:text-secondary transition-colors">${escapeHtml(t('nav.sellerCentral'))}</a>
+            <a href="admin.html" class="font-label text-label-sm text-on-primary-container hover:text-secondary transition-colors">${escapeHtml(t('nav.adminPanel'))}</a>
           </div>
         </div>
       </nav>
     `;
+
+    if (i18n) {
+      i18n.bindLangToggle(headerEl);
+      i18n.applyTranslations();
+    }
 
     const cityBtn = document.getElementById('city-picker-btn');
     if (cityBtn) cityBtn.addEventListener('click', openCityModal);
@@ -139,50 +151,50 @@
             <span class="text-on-primary">LUNGO</span><span class="text-secondary">BAY</span>
           </span>
           <p class="font-body text-body-sm text-on-primary-container text-pretty">
-            Cameroon's trusted multi-vendor marketplace connecting verified local businesses with shoppers nationwide.
+            ${escapeHtml(t('footer.tagline'))}
           </p>
-          <div class="pt-gutter-xs">
+          <div class="pt-gutter-xs flex flex-wrap items-center gap-gutter-md">
             <button type="button" id="reset-demo-btn" class="font-label text-label-sm text-secondary hover:underline">
-              Reset Demo Marketplace Data
+              ${escapeHtml(t('footer.resetDemo'))}
             </button>
           </div>
         </div>
 
         <div class="flex flex-col gap-gutter-sm">
-          <h3 class="font-title text-title-sm text-on-primary">Customer Support</h3>
+          <h3 class="font-title text-title-sm text-on-primary">${escapeHtml(t('footer.customerSupport'))}</h3>
           <ul class="flex flex-col gap-gutter-xs">
-            <li><a href="account.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">Customer Account</a></li>
-            <li><a href="tracking.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">Track Your Order</a></li>
-            <li><a href="disputes.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">Dispute &amp; Refund Centre</a></li>
-            <li><a href="tracking.html?view=partner" class="font-body text-body-sm text-on-primary-container hover:text-secondary">Delivery Partners (CamPost)</a></li>
+            <li><a href="account.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.customerAccount'))}</a></li>
+            <li><a href="tracking.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.trackOrder'))}</a></li>
+            <li><a href="disputes.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.disputeCentre'))}</a></li>
+            <li><a href="tracking.html?view=partner" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.deliveryPartners'))}</a></li>
           </ul>
         </div>
 
         <div class="flex flex-col gap-gutter-sm">
-          <h3 class="font-title text-title-sm text-on-primary">Sell on LUNGOBAY</h3>
+          <h3 class="font-title text-title-sm text-on-primary">${escapeHtml(t('footer.sellOn'))}</h3>
           <ul class="flex flex-col gap-gutter-xs">
-            <li><a href="seller-register.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">Register a Business</a></li>
-            <li><a href="seller-register.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">Business Verification</a></li>
-            <li><a href="seller.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">Seller Central</a></li>
-            <li><a href="seller.html#escrow-wallet" class="font-body text-body-sm text-on-primary-container hover:text-secondary">Escrow &amp; Payouts</a></li>
+            <li><a href="seller-register.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.registerBusiness'))}</a></li>
+            <li><a href="seller-register.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.bizVerification'))}</a></li>
+            <li><a href="seller.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('nav.sellerCentral'))}</a></li>
+            <li><a href="seller.html#escrow-wallet" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.escrowPayouts'))}</a></li>
           </ul>
         </div>
 
         <div class="flex flex-col gap-gutter-sm">
-          <h3 class="font-title text-title-sm text-on-primary">Governance &amp; Trust</h3>
+          <h3 class="font-title text-title-sm text-on-primary">${escapeHtml(t('footer.governance'))}</h3>
           <ul class="flex flex-col gap-gutter-xs">
-            <li><a href="checkout.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">Escrow Checkout</a></li>
-            <li><a href="disputes.html?view=admin" class="font-body text-body-sm text-on-primary-container hover:text-secondary">Admin Dispute Mediation</a></li>
-            <li><a href="admin.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">Administration Dashboard</a></li>
-            <li><a href="catalog.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">Verified Product Catalog</a></li>
+            <li><a href="checkout.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.escrowCheckout'))}</a></li>
+            <li><a href="disputes.html?view=admin" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.adminMediation'))}</a></li>
+            <li><a href="admin.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.adminDashboard'))}</a></li>
+            <li><a href="catalog.html" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.verifiedCatalog'))}</a></li>
           </ul>
         </div>
       </div>
 
       <div class="border-t border-primary-container">
         <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
-          <span class="font-body text-body-sm text-on-primary-container">&copy; 2026 LUNGOBAY Cameroon. All rights reserved.</span>
-          <span class="font-label text-label-sm text-secondary">Everything You Need. One Marketplace.</span>
+          <span class="font-body text-body-sm text-on-primary-container">${escapeHtml(t('footer.copyright'))}</span>
+          <span class="font-label text-label-sm text-secondary">${escapeHtml(t('footer.slogan'))}</span>
         </div>
       </div>
     `;
@@ -191,9 +203,13 @@
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
         window.LungobayStore.resetDemoData();
-        showToast('Marketplace demo data restored to defaults.');
+        showToast('Marketplace demo data restored.');
         setTimeout(() => window.location.reload(), 500);
       });
+    }
+
+    if (window.LungobayI18n) {
+      window.LungobayI18n.applyTranslations();
     }
   }
 
@@ -206,13 +222,13 @@
     const badgeTopLeft = product.discountPct > 0
       ? `<span class="font-label text-label-sm bg-error text-on-error px-gutter-sm py-gutter-xs rounded-sm absolute top-2 left-2 tabular-nums">-${product.discountPct}%</span>`
       : product.freeDelivery
-        ? `<span class="font-label text-label-sm bg-tertiary-container text-on-tertiary-container px-gutter-sm py-gutter-xs rounded-sm absolute top-2 left-2">Free Delivery</span>`
+        ? `<span class="font-label text-label-sm bg-tertiary-container text-on-tertiary-container px-gutter-sm py-gutter-xs rounded-sm absolute top-2 left-2">${escapeHtml(t('card.freeDelivery'))}</span>`
         : '';
 
     const deliveryMeta = compact
       ? (product.freeDelivery
-          ? `<span class="font-label text-label-sm text-tertiary">Free Delivery</span>`
-          : `<span class="font-body text-body-sm text-on-surface-variant tabular-nums">Delivery: ${store.formatFCFA(product.deliveryFee)}</span>`)
+          ? `<span class="font-label text-label-sm text-tertiary">${escapeHtml(t('card.freeDelivery'))}</span>`
+          : `<span class="font-body text-body-sm text-on-surface-variant tabular-nums">${escapeHtml(t('card.deliveryFee', { fee: store.formatFCFA(product.deliveryFee) }))}</span>`)
       : '';
 
     return `
@@ -250,7 +266,7 @@
           </div>
           <button type="button" data-add-cart-id="${escapeHtml(product.id)}" class="add-to-cart-btn w-full inline-flex items-center justify-center gap-gutter-xs bg-secondary text-on-secondary font-label text-label-md py-gutter-sm px-gutter-md rounded hover:brightness-95 transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_cart</span>
-            <span>Add to Cart</span>
+            <span>${escapeHtml(t('card.addToCart'))}</span>
           </button>
         </div>
       </article>
@@ -266,7 +282,7 @@
         const prod = window.LungobayStore.getProduct(id);
         window.LungobayStore.addToCart(id, 1);
         updateCartBadges();
-        showToast(`Added "${prod.shortTitle}" to cart`, 'success', 'View Cart', () => openCartDrawer());
+        showToast(`${prod.shortTitle}`, 'success', t('nav.cart'), () => openCartDrawer());
       });
     });
 
@@ -281,12 +297,12 @@
           btn.classList.remove('text-on-surface-variant');
           btn.classList.add('text-error');
           if (icon) icon.style.fontVariationSettings = "'FILL' 1";
-          showToast('Saved to your wishlist');
+          showToast(t('prod.savedWishlist'));
         } else {
           btn.classList.add('text-on-surface-variant');
           btn.classList.remove('text-error');
           if (icon) icon.style.fontVariationSettings = "'FILL' 0";
-          showToast('Removed from wishlist', 'info');
+          showToast('Removed', 'info');
         }
       });
     });
@@ -364,7 +380,7 @@
           <div class="bg-primary text-on-primary px-gutter-lg py-gutter-md flex items-center justify-between border-b border-primary-container">
             <div class="flex items-center gap-gutter-sm">
               <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">shopping_cart</span>
-              <h2 class="font-headline text-headline-sm">Your Cart (${store.getCartCount()})</h2>
+              <h2 class="font-headline text-headline-sm">${escapeHtml(t('cart.title', { count: store.getCartCount() }))}</h2>
             </div>
             <button type="button" id="close-cart-btn" aria-label="Close cart" class="p-gutter-xs rounded-sm hover:bg-primary-container text-on-primary">
               <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">close</span>
@@ -376,8 +392,8 @@
               items.length === 0
                 ? `<div class="flex flex-col items-center justify-center text-center py-section gap-gutter-md">
                     <span class="material-symbols-outlined text-outline text-display-lg" aria-hidden="true">remove_shopping_cart</span>
-                    <p class="font-body text-body-md text-on-surface-variant">Your cart is empty. Explore verified deals across Cameroon.</p>
-                    <a href="catalog.html" class="bg-secondary text-on-secondary font-label text-label-md px-gutter-lg py-gutter-sm rounded">Browse Catalog</a>
+                    <p class="font-body text-body-md text-on-surface-variant">${escapeHtml(t('cart.empty'))}</p>
+                    <a href="catalog.html" class="bg-secondary text-on-secondary font-label text-label-md px-gutter-lg py-gutter-sm rounded">${escapeHtml(t('cart.browseCatalog'))}</a>
                   </div>`
                 : items
                     .map(
@@ -408,15 +424,15 @@
 
           <div class="border-t border-outline-variant p-gutter-md bg-surface flex flex-col gap-gutter-sm">
             <div class="flex items-center justify-between">
-              <span class="font-body text-body-md text-on-surface-variant">Escrow Subtotal</span>
+              <span class="font-body text-body-md text-on-surface-variant">${escapeHtml(t('cart.subtotal'))}</span>
               <span class="font-mono text-mono-md text-on-surface tabular-nums">${store.formatFCFA(subtotal)}</span>
             </div>
             <div class="flex items-center gap-gutter-xs text-tertiary">
               <span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shield_lock</span>
-              <span class="font-body text-body-sm">Protected by LUNGOBAY Buyer Escrow</span>
+              <span class="font-body text-body-sm">${escapeHtml(t('cart.escrowNote'))}</span>
             </div>
             <a href="checkout.html" class="w-full text-center bg-secondary text-on-secondary font-label text-label-lg py-gutter-sm px-gutter-md rounded hover:brightness-95 ${items.length === 0 ? 'pointer-events-none opacity-50' : ''}">
-              Proceed to Escrow Checkout
+              ${escapeHtml(t('cart.checkoutBtn'))}
             </a>
           </div>
         </aside>
@@ -470,14 +486,12 @@
       <div class="fixed inset-0 z-50 flex items-center justify-center bg-primary/50 p-gutter-md" id="city-backdrop">
         <div role="dialog" aria-modal="true" aria-labelledby="city-modal-title" class="bg-surface border border-outline-variant rounded-md max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
           <div class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
-            <h2 id="city-modal-title" class="font-headline text-headline-sm text-on-surface">Choose Delivery City</h2>
+            <h2 id="city-modal-title" class="font-headline text-headline-sm text-on-surface">${escapeHtml(t('city.modalTitle'))}</h2>
             <button type="button" id="close-city-btn" aria-label="Close city selector" class="text-on-surface-variant hover:text-on-surface">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
             </button>
           </div>
-          <p class="font-body text-body-sm text-on-surface-variant">
-            Select your Cameroonian city to see accurate CamPost Express &amp; local courier delivery estimates.
-          </p>
+          <p class="font-body text-body-sm text-on-surface-variant">${escapeHtml(t('city.modalDesc'))}</p>
           <div class="flex flex-col gap-gutter-xs max-h-80 overflow-y-auto">
             ${store.CITIES.map(
               (c) => `
@@ -505,9 +519,9 @@
         const city = btn.getAttribute('data-select-city');
         store.setCity(city);
         const label = document.getElementById('city-picker-btn');
-        if (label) label.textContent = `${city}, Cameroon`;
+        if (label) label.textContent = `${city}, ${t('nav.cameroon')}`;
         closeCityModal();
-        showToast(`Delivery location updated to ${city}, Cameroon`);
+        showToast(`${city}, ${t('nav.cameroon')}`);
       });
     });
   }

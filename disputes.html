@@ -24,16 +24,17 @@
           </a>
           <span class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
             <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shield_lock</span>
-            <span>Buyer Protection &amp; Dispute Centre</span>
+            <span data-i18n="dsp.title">Buyer Protection &amp; Dispute Centre</span>
           </span>
         </div>
 
         <div class="flex items-center gap-gutter-md">
+          <div id="dsp-lang-slot"></div>
           <div role="tablist" aria-label="Dispute Centre View" class="flex items-center gap-gutter-xs bg-primary-container p-gutter-xs rounded">
-            <button id="tab-customer" type="button" role="tab" aria-selected="true" class="px-gutter-md py-gutter-xs rounded-sm bg-secondary text-on-secondary font-label text-label-md transition-colors duration-state-change">
+            <button id="tab-customer" type="button" role="tab" aria-selected="true" data-i18n="dsp.tabCustomer" class="px-gutter-md py-gutter-xs rounded-sm bg-secondary text-on-secondary font-label text-label-md transition-colors duration-state-change">
               Customer Claim
             </button>
-            <button id="tab-admin" type="button" role="tab" aria-selected="false" class="px-gutter-md py-gutter-xs rounded-sm text-on-primary-container hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+            <button id="tab-admin" type="button" role="tab" aria-selected="false" data-i18n="dsp.tabAdmin" class="px-gutter-md py-gutter-xs rounded-sm text-on-primary-container hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
               Admin Resolution
             </button>
           </div>
@@ -219,12 +220,20 @@
   </div>
 
   <script src="js/store.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/ui.js"></script>
   <script>
     (function initDisputes() {
       const store = window.LungobayStore;
+      const i18n = window.LungobayI18n;
       const ui = window.LungobayUI;
       const params = new URLSearchParams(window.location.search);
+
+      const langSlot = document.getElementById('dsp-lang-slot');
+      if (langSlot && i18n) {
+        langSlot.innerHTML = i18n.renderLangToggleHtml();
+        i18n.bindLangToggle(langSlot);
+      }
 
       ui.renderFooter();
 

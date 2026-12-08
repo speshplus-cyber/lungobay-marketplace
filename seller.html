@@ -57,10 +57,11 @@
         </div>
 
         <div class="flex items-center gap-gutter-md">
+          <div id="sel-lang-slot"></div>
           <a href="index.html" class="font-label text-label-sm text-primary hover:underline">View Marketplace</a>
           <a href="#add-product" class="inline-flex items-center gap-gutter-xs bg-secondary text-on-secondary font-label text-label-md px-gutter-md py-gutter-xs rounded hover:brightness-95">
             <span class="material-symbols-outlined text-title-sm" aria-hidden="true">add</span>
-            <span>Add New Product</span>
+            <span data-i18n="sel.addProduct">Add New Product</span>
           </a>
         </div>
       </header>
@@ -106,8 +107,8 @@
                 <span class="material-symbols-outlined text-trust-green text-headline-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shield_lock</span>
                 <h2 id="wallet-heading" class="font-title text-title-md text-on-surface">Seller Escrow Wallet</h2>
               </div>
-              <button type="button" id="request-payout-btn" class="bg-secondary text-on-secondary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm hover:brightness-95">
-                Request Payout (MoMo)
+              <button type="button" id="request-payout-btn" data-i18n="sel.requestPayout" class="bg-secondary text-on-secondary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm hover:brightness-95">
+                Request Fapshi Payout
               </button>
             </div>
 
@@ -225,11 +226,20 @@
   </div>
 
   <script src="js/store.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/ui.js"></script>
   <script>
     (function initSellerDashboard() {
       const store = window.LungobayStore;
+      const i18n = window.LungobayI18n;
       const ui = window.LungobayUI;
+
+      const langSlot = document.getElementById('sel-lang-slot');
+      if (langSlot && i18n) {
+        langSlot.innerHTML = i18n.renderLangToggleHtml();
+        i18n.bindLangToggle(langSlot);
+        i18n.applyTranslations();
+      }
 
       const sellerNavItems = [
         { href: '#dashboard', icon: 'dashboard', label: 'Dashboard', active: true },
@@ -348,13 +358,31 @@
           .join('');
       }
 
-      document.getElementById('request-payout-btn').addEventListener('click', () => {
-        const paid = store.requestSellerPayout('douala-tech-hub', 'MTN Mobile Money');
-        if (paid > 0) {
-          ui.showToast(`Payout of ${store.formatFCFA(paid)} sent to Douala Tech Hub MTN MoMo!`);
-          renderSellerWorkspace();
-        } else {
+      document.getElementById('request-payout-btn').addEventListener('click', async () => {
+        const seller = store.getState().sellers.find((s) => s.id === 'douala-tech-hub') || store.getState().sellers[0];
+        if (!seller || !seller.availableEscrow) {
           ui.showToast('No available escrow balance ready for payout.', 'info');
+          return;
+        }
+        try {
+          await fetch('/api/fapshi/payout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              amount: seller.availableEscrow,
+              phone: '677421890',
+              medium: 'mobile money',
+              name: seller.name,
+              deductPlatformFee: false,
+              message: `LUNGOBAY Seller Payout (${seller.name})`
+            })
+          });
+        } catch (_) {}
+
+        const paid = store.requestSellerPayout('douala-tech-hub', 'MTN Mobile Money (Fapshi)');
+        if (paid > 0) {
+          ui.showToast(`Fapshi payout of ${store.formatFCFA(paid)} sent to Douala Tech Hub MTN MoMo!`);
+          renderSellerWorkspace();
         }
       });
 

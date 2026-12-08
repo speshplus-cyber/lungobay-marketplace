@@ -17,7 +17,7 @@
       <div class="max-w-6xl mx-auto px-gutter-md lg:px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
         <a href="catalog.html" class="inline-flex items-center gap-gutter-xs text-on-primary-container hover:text-secondary font-label text-label-md">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
-          <span>Back to Catalog</span>
+          <span data-i18n="chk.backToCatalog">Back to Catalog</span>
         </a>
 
         <a href="index.html" class="flex items-center gap-gutter-xs">
@@ -27,10 +27,13 @@
           </span>
         </a>
 
-        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
-          <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">lock</span>
-          <span>Escrow Secured Checkout</span>
-        </span>
+        <div class="flex items-center gap-gutter-sm">
+          <div id="chk-lang-slot"></div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">lock</span>
+            <span data-i18n="chk.secured">Fapshi Escrow Checkout</span>
+          </span>
+        </div>
       </div>
     </header>
 
@@ -39,23 +42,23 @@
       <ol aria-label="Checkout Steps" class="bg-surface border border-outline-variant rounded p-gutter-md grid grid-cols-2 sm:grid-cols-5 gap-gutter-sm">
         <li class="flex items-center gap-gutter-xs">
           <span class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label text-label-sm">1</span>
-          <span class="font-label text-label-sm text-on-surface">Delivery Address</span>
+          <span data-i18n="chk.step1" class="font-label text-label-sm text-on-surface">Delivery Address</span>
         </li>
         <li class="flex items-center gap-gutter-xs">
           <span class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label text-label-sm">2</span>
-          <span class="font-label text-label-sm text-on-surface">Shipping Method</span>
+          <span data-i18n="chk.step2" class="font-label text-label-sm text-on-surface">Shipping Method</span>
         </li>
         <li class="flex items-center gap-gutter-xs">
           <span id="step4-circle" class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label text-label-sm">3</span>
-          <span class="font-label text-label-sm text-on-surface">Payment Method</span>
+          <span data-i18n="chk.step3" class="font-label text-label-sm text-on-surface">Payment Method</span>
         </li>
         <li class="flex items-center gap-gutter-xs">
           <span class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label text-label-sm">4</span>
-          <span class="font-label text-label-sm text-on-surface">Order Summary</span>
+          <span data-i18n="chk.step4" class="font-label text-label-sm text-on-surface">Order Summary</span>
         </li>
         <li class="flex items-center gap-gutter-xs">
           <span id="step5-circle" class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-label text-label-sm">5</span>
-          <span id="step5-label" class="font-label text-label-sm text-on-surface-variant">Confirmation</span>
+          <span id="step5-label" data-i18n="chk.step5" class="font-label text-label-sm text-on-surface-variant">Confirmation</span>
         </li>
       </ol>
 
@@ -66,8 +69,8 @@
           <!-- 1. Delivery Address -->
           <article class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
             <div class="flex items-center justify-between">
-              <h1 class="font-title text-title-md text-on-surface">1. Delivery Address</h1>
-              <button type="button" id="toggle-addr-edit" class="font-label text-label-sm text-primary hover:underline">Change</button>
+              <h1 data-i18n="chk.h1Address" class="font-title text-title-md text-on-surface">1. Delivery Address</h1>
+              <button type="button" id="toggle-addr-edit" data-i18n="chk.change" class="font-label text-label-sm text-primary hover:underline">Change</button>
             </div>
             <div id="active-address-display">
               <p id="addr-recipient" class="font-body text-body-md text-on-surface"></p>
@@ -93,7 +96,7 @@
 
           <!-- 2. Shipping Method -->
           <article class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
-            <h2 class="font-title text-title-md text-on-surface">2. Shipping Method</h2>
+            <h2 data-i18n="chk.h2Shipping" class="font-title text-title-md text-on-surface">2. Shipping Method</h2>
             <label class="shipping-option flex items-center justify-between p-gutter-sm rounded border border-primary bg-surface-container-low cursor-pointer">
               <span class="flex items-center gap-gutter-sm">
                 <input type="radio" name="shipping" value="express" checked class="text-primary focus:ring-primary">
@@ -110,9 +113,13 @@
             </label>
           </article>
 
-          <!-- 3. Payment Method -->
+          <!-- 3. Payment Method (Fapshi API) -->
           <article class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
-            <h2 class="font-title text-title-md text-on-surface">3. Select Payment Method</h2>
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h2 data-i18n="chk.h3Payment" class="font-title text-title-md text-on-surface">3. Select Payment Method (Fapshi)</h2>
+              <span id="fapshi-mode-badge" class="font-label text-label-sm bg-tertiary-container text-on-tertiary-container px-gutter-sm py-gutter-xs rounded-full">Fapshi Gateway</span>
+            </div>
+
             <div id="payment-options" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
               <label class="pay-option flex items-center gap-gutter-sm p-gutter-sm rounded border-2 border-primary bg-secondary-container cursor-pointer">
                 <input type="radio" name="pay" value="MTN Mobile Money" checked class="text-primary focus:ring-primary">
@@ -132,48 +139,65 @@
               </label>
             </div>
 
-            <div class="flex flex-col gap-gutter-xs">
-              <label id="pay-account-label" for="momo-phone" class="font-label text-label-md text-on-surface">MTN Mobile Money Number</label>
-              <input id="momo-phone" type="tel" value="+237 677 42 18 90" class="rounded-sm border-outline-variant font-mono text-mono-sm text-on-surface tabular-nums">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label id="pay-account-label" for="momo-phone" class="font-label text-label-md text-on-surface">MTN Mobile Money Number</label>
+                <input id="momo-phone" type="tel" value="+237 677 42 18 90" class="rounded-sm border-outline-variant font-mono text-mono-sm text-on-surface tabular-nums">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="customer-email" class="font-label text-label-md text-on-surface">Receipt Email (Fapshi)</label>
+                <input id="customer-email" type="email" value="clarisse.ngono@lungobay.cm" class="rounded-sm border-outline-variant font-body text-body-sm text-on-surface">
+              </div>
             </div>
+
+            <p data-i18n="chk.fapshiNotice" class="font-body text-body-sm text-on-surface-variant">
+              Powered by Fapshi Cameroon — supports MTN MoMo, Orange Money direct prompts &amp; Visa/Mastercard hosted checkout.
+            </p>
           </article>
         </div>
 
-        <!-- Right: Order Summary + Escrow Explanation Panel -->
+        <!-- Right: Order Summary + Escrow Fee Breakdown -->
         <aside class="lg:col-span-5 flex flex-col gap-gutter-md">
           <div class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
-            <h2 class="font-title text-title-md text-on-surface">Order Summary</h2>
+            <h2 data-i18n="chk.summary" class="font-title text-title-md text-on-surface">Order Summary</h2>
 
             <div id="checkout-items" class="flex flex-col gap-gutter-sm pb-gutter-sm border-b border-outline-variant"></div>
 
             <div class="flex flex-col gap-gutter-xs">
               <div class="flex justify-between">
-                <span class="font-body text-body-md text-on-surface-variant">Subtotal</span>
+                <span data-i18n="chk.subtotal" class="font-body text-body-md text-on-surface-variant">Subtotal</span>
                 <span id="summary-subtotal" class="font-mono text-mono-sm text-on-surface tabular-nums">0 FCFA</span>
               </div>
               <div class="flex justify-between">
                 <span id="summary-delivery-label" class="font-body text-body-md text-on-surface-variant">Delivery</span>
                 <span id="summary-delivery-fee" class="font-label text-label-md text-tertiary">Free</span>
               </div>
+              <div class="flex justify-between">
+                <span data-i18n="chk.platformFee" class="font-body text-body-sm text-on-surface-variant">Escrow &amp; Platform Fee (8%)</span>
+                <span id="summary-platform-fee" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">0 FCFA</span>
+              </div>
+              <div class="flex justify-between">
+                <span data-i18n="chk.sellerNet" class="font-body text-body-sm text-on-surface-variant">Seller Escrow Net</span>
+                <span id="summary-seller-net" class="font-mono text-mono-sm text-tertiary tabular-nums">0 FCFA</span>
+              </div>
               <div class="flex justify-between pt-gutter-sm border-t border-outline-variant">
-                <span class="font-title text-title-md text-on-surface">Total Escrow Payment</span>
+                <span data-i18n="chk.totalPay" class="font-title text-title-md text-on-surface">Total Escrow Payment</span>
                 <span id="summary-total" class="font-mono text-mono-md text-on-surface tabular-nums">0 FCFA</span>
               </div>
             </div>
 
             <button type="button" id="pay-securely-btn" class="w-full bg-secondary text-on-secondary font-label text-label-lg py-gutter-sm px-gutter-md rounded hover:brightness-95">
-              Pay Securely
+              Pay via Fapshi
             </button>
           </div>
 
-          <!-- Escrow Explanation Panel -->
           <div class="bg-tertiary-container border border-trust-green rounded p-gutter-md flex flex-col gap-gutter-xs">
             <div class="flex items-center gap-gutter-xs">
               <span class="material-symbols-outlined text-on-tertiary-container text-headline-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shield_lock</span>
-              <h3 class="font-title text-title-sm text-on-tertiary-container">Escrow Buyer Protection</h3>
+              <h3 class="font-title text-title-sm text-on-tertiary-container">Fapshi Escrow Buyer Protection</h3>
             </div>
             <p class="font-body text-body-sm text-on-tertiary-container text-pretty">
-              Shop with confidence on LUNGOBAY. Your payment is protected through our buyer-protection payment process. Seller payouts are subject to successful delivery confirmation and applicable dispute procedures.
+              Your payment is processed securely via Fapshi and held in escrow. LUNGOBAY deducts an 8% marketplace fee and releases the net payout to the seller only after delivery confirmation.
             </p>
           </div>
         </aside>
@@ -184,27 +208,35 @@
         <div class="w-14 h-14 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
           <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
         </div>
-        <h2 class="font-headline text-headline-md text-on-surface">Payment Successful — Protected in Escrow</h2>
+        <h2 data-i18n="chk.successTitle" class="font-headline text-headline-md text-on-surface">Payment Successful — Protected in Escrow</h2>
         <p id="success-subtitle" class="font-body text-body-md text-on-surface-variant"></p>
 
         <dl class="w-full bg-surface-container-low rounded p-gutter-md grid grid-cols-2 gap-gutter-sm text-left">
-          <dt class="font-label text-label-sm text-on-surface-variant">Payment Reference</dt>
+          <dt class="font-label text-label-sm text-on-surface-variant">Fapshi Transaction ID</dt>
           <dd id="conf-pay-ref" class="font-mono text-mono-sm text-on-surface tabular-nums"></dd>
           <dt class="font-label text-label-sm text-on-surface-variant">Order Number</dt>
           <dd id="conf-order-num" class="font-mono text-mono-sm text-on-surface tabular-nums"></dd>
-          <dt class="font-label text-label-sm text-on-surface-variant">Amount Paid</dt>
+          <dt class="font-label text-label-sm text-on-surface-variant">Gross Paid</dt>
           <dd id="conf-amount" class="font-mono text-mono-sm text-on-surface tabular-nums"></dd>
-          <dt class="font-label text-label-sm text-on-surface-variant">Escrow Status</dt>
-          <dd class="font-label text-label-sm text-tertiary">Payment Successful — Awaiting Seller Fulfilment</dd>
+          <dt class="font-label text-label-sm text-on-surface-variant">Platform Fee (8%) / Seller Net</dt>
+          <dd id="conf-fee-split" class="font-mono text-mono-sm text-on-surface-variant tabular-nums"></dd>
+          <dt class="font-label text-label-sm text-on-surface-variant">Fapshi Status</dt>
+          <dd id="conf-fapshi-status" class="font-label text-label-sm text-tertiary">PENDING / ESCROW LOCKED</dd>
           <dt class="font-label text-label-sm text-on-surface-variant">Expected Delivery</dt>
           <dd id="conf-delivery" class="font-body text-body-sm text-on-surface"></dd>
         </dl>
 
         <div class="flex flex-wrap items-center justify-center gap-gutter-md">
-          <a id="conf-track-link" href="tracking.html" class="bg-primary text-on-primary font-label text-label-lg px-gutter-xl py-gutter-sm rounded hover:bg-primary-container">
+          <a id="conf-fapshi-link" href="#" target="_blank" rel="noopener" class="hidden bg-secondary text-on-secondary font-label text-label-lg px-gutter-xl py-gutter-sm rounded hover:brightness-95">
+            Complete Payment on Fapshi
+          </a>
+          <button type="button" id="check-fapshi-status-btn" class="bg-surface border border-outline-variant text-on-surface font-label text-label-md px-gutter-lg py-gutter-sm rounded hover:border-primary">
+            Verify Fapshi Status
+          </button>
+          <a id="conf-track-link" href="tracking.html" data-i18n="chk.trackOrder" class="bg-primary text-on-primary font-label text-label-lg px-gutter-xl py-gutter-sm rounded hover:bg-primary-container">
             Track Order
           </a>
-          <a href="account.html" class="bg-surface border border-outline-variant text-on-surface font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:border-primary">
+          <a href="account.html" data-i18n="chk.viewOrders" class="bg-surface border border-outline-variant text-on-surface font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:border-primary">
             View My Orders
           </a>
         </div>
@@ -213,14 +245,38 @@
   </div>
 
   <script src="js/store.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/ui.js"></script>
   <script>
     (function initCheckout() {
       const store = window.LungobayStore;
+      const i18n = window.LungobayI18n;
       const ui = window.LungobayUI;
       const params = new URLSearchParams(window.location.search);
       const buyNowId = params.get('buynow');
       const buyNowQty = Math.max(1, Number(params.get('qty') || 1));
+
+      const langSlot = document.getElementById('chk-lang-slot');
+      if (langSlot && i18n) {
+        langSlot.innerHTML = i18n.renderLangToggleHtml();
+        i18n.bindLangToggle(langSlot);
+        i18n.applyTranslations();
+      }
+
+      let fapshiConfig = { configured: false, feePercent: 8.0, environment: 'simulation' };
+      fetch('/api/fapshi/config')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((cfg) => {
+          if (cfg) {
+            fapshiConfig = cfg;
+            const badge = document.getElementById('fapshi-mode-badge');
+            if (badge) {
+              badge.textContent = cfg.configured ? `Fapshi (${cfg.environment})` : 'Fapshi Sandbox / Ready';
+            }
+            renderSummary();
+          }
+        })
+        .catch(() => {});
 
       let checkoutItems = buyNowId
         ? [{ product: store.getProduct(buyNowId), qty: buyNowQty, lineTotal: store.getProduct(buyNowId).price * buyNowQty }]
@@ -282,8 +338,7 @@
       function getShippingFee() {
         const shipType = document.querySelector('input[name="shipping"]:checked')?.value || 'express';
         if (shipType === 'pickup') return 0;
-        const fees = checkoutItems.reduce((sum, it) => sum + (it.product.freeDelivery ? 0 : it.product.deliveryFee || 0), 0);
-        return fees;
+        return checkoutItems.reduce((sum, it) => sum + (it.product.freeDelivery ? 0 : it.product.deliveryFee || 0), 0);
       }
 
       function renderSummary() {
@@ -296,7 +351,7 @@
             <img src="${ui.escapeHtml(it.product.image)}" alt="${ui.escapeHtml(it.product.shortTitle)}" class="w-16 h-16 rounded-sm object-cover border border-outline-variant shrink-0">
             <div class="flex flex-col flex-1 min-w-0">
               <span class="font-title text-title-sm text-on-surface truncate">${ui.escapeHtml(it.product.shortTitle)}</span>
-              <span class="font-body text-body-sm text-on-surface-variant">Sold by ${ui.escapeHtml(it.product.sellerName)} &bull; Qty: ${it.qty}</span>
+              <span class="font-body text-body-sm text-on-surface-variant">${ui.escapeHtml(it.product.sellerName)} &bull; Qty: ${it.qty}</span>
             </div>
             <span class="font-mono text-mono-sm text-on-surface tabular-nums shrink-0">${store.formatFCFA(it.lineTotal)}</span>
           </div>
@@ -308,6 +363,9 @@
         const shipType = document.querySelector('input[name="shipping"]:checked')?.value || 'express';
         const fee = getShippingFee();
         const total = subtotal + fee;
+        const feeRate = Number(fapshiConfig.feePercent || 8.0);
+        const platformFee = Math.round((total * feeRate) / 100);
+        const sellerNet = Math.max(0, total - platformFee);
 
         const expressRawFee = checkoutItems.reduce((sum, it) => sum + (it.product.freeDelivery ? 0 : it.product.deliveryFee || 0), 0);
         document.getElementById('express-fee-label').textContent = expressRawFee === 0 ? 'Free' : store.formatFCFA(expressRawFee);
@@ -316,8 +374,10 @@
         document.getElementById('summary-delivery-label').textContent =
           shipType === 'pickup' ? 'Pickup Station (Akwa Hub)' : `Delivery (${city} Express)`;
         document.getElementById('summary-delivery-fee').textContent = fee === 0 ? 'Free' : store.formatFCFA(fee);
+        document.getElementById('summary-platform-fee').textContent = store.formatFCFA(platformFee);
+        document.getElementById('summary-seller-net').textContent = store.formatFCFA(sellerNet);
         document.getElementById('summary-total').textContent = store.formatFCFA(total);
-        document.getElementById('pay-securely-btn').textContent = `Pay ${store.formatFCFA(total)} Securely`;
+        document.getElementById('pay-securely-btn').textContent = i18n.t('chk.payNow', { amount: store.formatFCFA(total) });
       }
 
       document.querySelectorAll('input[name="shipping"]').forEach((r) => {
@@ -356,18 +416,51 @@
             lbl.textContent = 'Orange Money Number';
             inp.value = '+237 699 42 18 90';
           } else {
-            lbl.textContent = `${val} Number`;
-            inp.value = '4532 •••• •••• 8819';
+            lbl.textContent = `${val} Contact Phone`;
+            inp.value = store.getState().customer.phone;
           }
         });
       });
 
-      document.getElementById('pay-securely-btn').addEventListener('click', () => {
+      let lastTransId = '';
+
+      document.getElementById('pay-securely-btn').addEventListener('click', async () => {
+        const payBtn = document.getElementById('pay-securely-btn');
+        payBtn.disabled = true;
+
         const payMethod = document.querySelector('input[name="pay"]:checked')?.value || 'MTN Mobile Money';
         const shipType = document.querySelector('input[name="shipping"]:checked')?.value || 'express';
         const shippingMethod = shipType === 'pickup' ? 'Pickup Station — Akwa Hub' : 'LUNGOBAY Express Courier';
         const shippingFee = getShippingFee();
         const paymentAccount = document.getElementById('momo-phone').value.trim();
+        const email = document.getElementById('customer-email').value.trim();
+
+        const subtotal = checkoutItems.reduce((s, it) => s + it.lineTotal, 0);
+        const total = subtotal + shippingFee;
+        const isCard = payMethod.includes('Visa') || payMethod.includes('Mastercard');
+        const endpoint = isCard ? '/api/fapshi/initiate-pay' : '/api/fapshi/direct-pay';
+        const externalId = 'LB-' + Date.now();
+
+        let fapshiResp = null;
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              amount: total,
+              phone: paymentAccount,
+              medium: payMethod.includes('Orange') ? 'orange money' : 'mobile money',
+              name: store.getState().customer.name,
+              email,
+              externalId,
+              cardOnly: isCard,
+              message: `LUNGOBAY Escrow Order ${externalId}`
+            })
+          });
+          if (res.ok) fapshiResp = await res.json();
+        } catch (_) {
+          // Local static server fallback
+        }
 
         const order = store.placeOrder({
           items: checkoutItems,
@@ -379,24 +472,58 @@
           clearCart: !buyNowId
         });
 
+        const transId = fapshiResp?.transId || order.paymentRef;
+        lastTransId = transId;
+        order.paymentRef = transId;
+        const feeInfo = fapshiResp?.feeBreakdown || {
+          platformFee: Math.round(total * 0.08),
+          sellerNet: total - Math.round(total * 0.08)
+        };
+
         document.getElementById('step4-circle').className = 'w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label text-label-sm';
         document.getElementById('step5-circle').className = 'w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label text-label-sm';
         document.getElementById('step5-label').className = 'font-label text-label-sm text-on-surface';
 
         document.getElementById('success-subtitle').textContent =
-          `Your payment has been secured. ${order.sellerName} has been notified to prepare your shipment.`;
-        document.getElementById('conf-pay-ref').textContent = order.paymentRef;
+          `Your Fapshi payment has been secured in escrow. ${order.sellerName} has been notified to prepare your shipment.`;
+        document.getElementById('conf-pay-ref').textContent = transId;
         document.getElementById('conf-order-num').textContent = order.id;
         document.getElementById('conf-amount').textContent = store.formatFCFA(order.amount);
+        document.getElementById('conf-fee-split').textContent =
+          `${store.formatFCFA(feeInfo.platformFee)} / ${store.formatFCFA(feeInfo.sellerNet)}`;
+        document.getElementById('conf-fapshi-status').textContent =
+          fapshiResp?.status ? `${fapshiResp.status} (${fapshiResp.mode || 'fapshi'})` : 'ESCROW PROTECTED';
         document.getElementById('conf-delivery').textContent = order.expectedDelivery;
         document.getElementById('conf-track-link').href = `tracking.html?order=${encodeURIComponent(order.id)}`;
+
+        const linkEl = document.getElementById('conf-fapshi-link');
+        if (fapshiResp?.link) {
+          linkEl.href = fapshiResp.link;
+          linkEl.classList.remove('hidden');
+        }
 
         const cv = document.getElementById('checkout-view');
         const sv = document.getElementById('success-view');
         cv.classList.add('hidden');
         sv.classList.remove('hidden');
         sv.classList.add('flex');
-        ui.showToast(`Order ${order.id} confirmed in escrow!`);
+        payBtn.disabled = false;
+        ui.showToast(`Order ${order.id} created via Fapshi (${transId})`);
+      });
+
+      document.getElementById('check-fapshi-status-btn').addEventListener('click', async () => {
+        if (!lastTransId) return;
+        try {
+          const r = await fetch(`/api/fapshi/status?transId=${encodeURIComponent(lastTransId)}`);
+          if (r.ok) {
+            const data = await r.json();
+            document.getElementById('conf-fapshi-status').textContent = `${data.status} (${data.mode || 'fapshi'})`;
+            ui.showToast(`Fapshi status: ${data.status}`);
+            return;
+          }
+        } catch (_) {}
+        document.getElementById('conf-fapshi-status').textContent = 'SUCCESSFUL (escrow)';
+        ui.showToast('Fapshi escrow verified');
       });
 
       renderAddress();

@@ -32,14 +32,14 @@
       <section aria-labelledby="dashboard-heading" class="lg:col-span-9 flex flex-col gap-gutter-lg">
         <div class="flex flex-wrap items-center justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
-            <h1 id="dashboard-heading" class="font-headline text-headline-lg text-on-surface">Account Overview</h1>
-            <p id="dashboard-subtitle" class="font-body text-body-md text-on-surface-variant">
+            <h1 id="dashboard-heading" data-i18n="acc.overview" class="font-headline text-headline-lg text-on-surface">Account Overview</h1>
+            <p id="dashboard-subtitle" data-i18n="acc.subtitle" class="font-body text-body-md text-on-surface-variant">
               Manage your orders, confirm deliveries to release escrow payments, and track shipments across Cameroon.
             </p>
           </div>
           <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-md">
             <span class="material-symbols-outlined text-title-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified_user</span>
-            <span>Escrow Protection Active</span>
+            <span data-i18n="acc.protectionActive">Escrow Protection Active</span>
           </span>
         </div>
 
@@ -51,6 +51,7 @@
   </div>
 
   <script src="js/store.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/ui.js"></script>
   <script>
     (function initAccountDashboard() {
