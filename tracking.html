@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery &amp; Order Tracking — LUNGOBAY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- TRACKING & LOGISTICS HEADER -->
+    <header class="bg-primary text-on-primary sticky top-0 z-40 border-b border-primary-container">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="index.html" class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-secondary text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">local_shipping</span>
+            <span class="font-headline text-headline-sm">
+              <span class="text-on-primary">LUNGO</span><span class="text-secondary">BAY</span>
+            </span>
+          </a>
+          <span class="hidden sm:inline font-label text-label-md text-on-primary-container">Delivery &amp; Order Tracking</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div role="tablist" aria-label="Tracking View" class="flex items-center gap-gutter-xs bg-primary-container p-gutter-xs rounded">
+            <button id="tab-tracking" type="button" role="tab" aria-selected="true" class="px-gutter-md py-gutter-xs rounded-sm bg-secondary text-on-secondary font-label text-label-md">
+              Track Package
+            </button>
+            <button id="tab-partner" type="button" role="tab" aria-selected="false" class="px-gutter-md py-gutter-xs rounded-sm text-on-primary-container hover:text-on-primary font-label text-label-md">
+              Delivery Partner
+            </button>
+          </div>
+          <a href="account.html" class="hidden sm:inline font-label text-label-sm text-on-primary-container hover:text-secondary">My Account</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- VIEW 1: CUSTOMER ORDER TRACKING TIMELINE -->
+      <section id="panel-tracking" class="flex flex-col gap-gutter-lg">
+        <!-- Order Selector -->
+        <div class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <label for="order-selector" class="font-label text-label-md text-on-surface">Select Shipment:</label>
+            <select id="order-selector" class="rounded-sm border-outline-variant font-mono text-mono-sm text-on-surface"></select>
+          </div>
+          <a href="account.html" class="font-label text-label-sm text-primary hover:underline">Manage &amp; Confirm Delivery in Account</a>
+        </div>
+
+        <!-- Tracking Summary Header -->
+        <div class="bg-surface border border-outline-variant rounded p-gutter-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Tracking Number</span>
+            <span id="trk-number" class="font-mono text-mono-md text-on-surface tabular-nums"></span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Delivery Company</span>
+            <span id="trk-company" class="font-title text-title-sm text-on-surface"></span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Courier Details</span>
+            <span id="trk-courier" class="font-body text-body-sm text-on-surface"></span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Expected Delivery</span>
+            <span id="trk-eta" class="font-title text-title-sm text-tertiary"></span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Package Status</span>
+            <span id="trk-status" class="font-label text-label-sm bg-primary text-on-primary px-gutter-sm py-gutter-xs rounded-full self-start"></span>
+          </div>
+        </div>
+
+        <!-- 8-Step Visual Tracking Timeline -->
+        <article class="bg-surface border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h1 id="trk-heading" class="font-headline text-headline-sm text-on-surface"></h1>
+            <span id="trk-destination" class="font-body text-body-sm text-on-surface-variant"></span>
+          </div>
+
+          <ol id="timeline-steps" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-gutter-sm pt-gutter-sm"></ol>
+        </article>
+      </section>
+
+      <!-- VIEW 2: DELIVERY PARTNER DASHBOARD -->
+      <section id="panel-partner" class="hidden bg-surface border border-outline-variant rounded p-gutter-lg flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-sm border-b border-outline-variant">
+          <div>
+            <h2 class="font-headline text-headline-sm text-on-surface">CamPost Express — Logistics Partner Portal</h2>
+            <span id="partner-subtitle" class="font-body text-body-sm text-on-surface-variant">Douala &amp; Yaoundé Corridor • Active assigned parcels</span>
+          </div>
+          <span class="font-label text-label-sm bg-tertiary-container text-on-tertiary-container px-gutter-md py-gutter-xs rounded-full">Approved Logistics Partner</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[820px] text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline-variant text-on-surface-variant">
+                <th class="py-gutter-sm pr-gutter-md font-label text-label-sm">Tracking ID</th>
+                <th class="py-gutter-sm pr-gutter-md font-label text-label-sm">Pickup Seller</th>
+                <th class="py-gutter-sm pr-gutter-md font-label text-label-sm">Destination</th>
+                <th class="py-gutter-sm pr-gutter-md font-label text-label-sm">Status</th>
+                <th class="py-gutter-sm font-label text-label-sm text-right">Courier Action</th>
+              </tr>
+            </thead>
+            <tbody id="partner-table-body" class="divide-y divide-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer id="app-footer"></footer>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function initTracking() {
+      const store = window.LungobayStore;
+      const ui = window.LungobayUI;
+      const params = new URLSearchParams(window.location.search);
+
+      ui.renderFooter();
+
+      const STAGES = [
+        { num: 1, icon: 'check_circle', label: '1. Order Placed' },
+        { num: 2, icon: 'lock', label: '2. Payment Secured' },
+        { num: 3, icon: 'inventory', label: '3. Seller Processing' },
+        { num: 4, icon: 'package_2', label: '4. Dispatched' },
+        { num: 5, icon: 'route', label: '5. In Transit' },
+        { num: 6, icon: 'local_shipping', label: '6. Out for Delivery' },
+        { num: 7, icon: 'home', label: '7. Delivered' },
+        { num: 8, icon: 'verified_user', label: '8. Confirmed' }
+      ];
+
+      let selectedOrderId = params.get('order') || '#LB-2026-85104';
+
+      function populateOrderSelector() {
+        const orders = store.getState().orders;
+        const sel = document.getElementById('order-selector');
+        if (!orders.some((o) => o.id === selectedOrderId)) {
+          selectedOrderId = orders[0]?.id || '#LB-2026-85104';
+        }
+        sel.innerHTML = orders
+          .map((o) => `<option value="${ui.escapeHtml(o.id)}">${ui.escapeHtml(o.id)} — ${ui.escapeHtml(o.productTitle)}</option>`)
+          .join('');
+        sel.value = selectedOrderId;
+      }
+
+      function renderTrackingTimeline() {
+        const order = store.getState().orders.find((o) => o.id === selectedOrderId) || store.getState().orders[0];
+        if (!order) return;
+
+        document.getElementById('trk-number').textContent = order.trackingId;
+        document.getElementById('trk-company').textContent = order.courierCompany;
+        document.getElementById('trk-courier').textContent = order.courierAgent;
+        document.getElementById('trk-eta').textContent = order.expectedDelivery;
+        document.getElementById('trk-status').textContent = order.status;
+        document.getElementById('trk-heading').textContent = `Shipment Progress — Order ${order.id}`;
+        document.getElementById('trk-destination').textContent = `Destination: ${order.customerLocation}`;
+
+        const stage = order.trackingStage || 6;
+        const stepsEl = document.getElementById('timeline-steps');
+        stepsEl.innerHTML = STAGES.map((s) => {
+          const isDone = s.num < stage || (stage === 8 && s.num === 8);
+          const isCurrent = s.num === stage && stage < 8;
+          const cardClass = isDone
+            ? 'bg-tertiary-container text-on-tertiary-container'
+            : isCurrent
+              ? 'bg-secondary text-on-secondary'
+              : 'bg-surface-container text-on-surface-variant';
+          const fillAttr = isDone || isCurrent ? 'style="font-variation-settings: \'FILL\' 1;"' : '';
+          return `
+            <li class="${cardClass} rounded p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md" ${fillAttr} aria-hidden="true">${s.icon}</span>
+              <span class="font-label text-label-sm">${s.label}</span>
+            </li>
+          `;
+        }).join('');
+      }
+
+      function renderPartnerTable() {
+        const parcels = store.getState().partnerParcels;
+        document.getElementById('partner-subtitle').textContent = `Douala & Yaoundé Corridor • ${parcels.length} assigned parcels`;
+        const tbody = document.getElementById('partner-table-body');
+        tbody.innerHTML = parcels
+          .map((p) => {
+            const isDelivered = p.stage >= 7;
+            const badgeClass = isDelivered
+              ? 'bg-tertiary-container text-on-tertiary-container'
+              : p.stage === 6
+                ? 'bg-secondary-container text-on-secondary-container'
+                : 'bg-surface-container text-on-surface';
+
+            const actionBtn = isDelivered
+              ? `<span class="font-label text-label-sm text-tertiary">Delivered</span>`
+              : p.stage === 6
+                ? `<button type="button" data-parcel-act="deliver" data-trk="${ui.escapeHtml(p.trackingId)}" class="bg-tertiary text-on-tertiary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm hover:brightness-95">Mark Delivered</button>`
+                : `<button type="button" data-parcel-act="dispatch" data-trk="${ui.escapeHtml(p.trackingId)}" class="bg-primary text-on-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm hover:bg-primary-container">Dispatch Courier</button>`;
+
+            return `
+              <tr>
+                <td class="py-gutter-sm pr-gutter-md font-mono text-mono-sm text-on-surface tabular-nums">${ui.escapeHtml(p.trackingId)}</td>
+                <td class="py-gutter-sm pr-gutter-md font-body text-body-sm text-on-surface">${ui.escapeHtml(p.seller)}</td>
+                <td class="py-gutter-sm pr-gutter-md font-body text-body-sm text-on-surface">${ui.escapeHtml(p.destination)}</td>
+                <td class="py-gutter-sm pr-gutter-md"><span class="font-label text-label-sm ${badgeClass} px-gutter-sm py-gutter-xs rounded-full">${ui.escapeHtml(p.status)}</span></td>
+                <td class="py-gutter-sm text-right">${actionBtn}</td>
+              </tr>
+            `;
+          })
+          .join('');
+
+        tbody.querySelectorAll('[data-parcel-act]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const trk = btn.getAttribute('data-trk');
+            const act = btn.getAttribute('data-parcel-act');
+            if (act === 'dispatch') {
+              store.advanceOrderTracking(trk, 6, 'Out for Delivery');
+              ui.showToast(`Parcel ${trk} is now Out for Delivery`);
+            } else {
+              store.advanceOrderTracking(trk, 7, 'Delivered — Awaiting Confirmation');
+              ui.showToast(`Parcel ${trk} marked Delivered`);
+            }
+            renderPartnerTable();
+            renderTrackingTimeline();
+          });
+        });
+      }
+
+      function switchTrackingView(view) {
+        const pt = document.getElementById('panel-tracking');
+        const pp = document.getElementById('panel-partner');
+        const tt = document.getElementById('tab-tracking');
+        const tp = document.getElementById('tab-partner');
+        if (view === 'customer') {
+          pt.classList.remove('hidden');
+          pt.classList.add('flex');
+          pp.classList.add('hidden');
+          pp.classList.remove('flex');
+          tt.setAttribute('aria-selected', 'true');
+          tp.setAttribute('aria-selected', 'false');
+          tt.className = 'px-gutter-md py-gutter-xs rounded-sm bg-secondary text-on-secondary font-label text-label-md';
+          tp.className = 'px-gutter-md py-gutter-xs rounded-sm text-on-primary-container hover:text-on-primary font-label text-label-md';
+        } else {
+          pp.classList.remove('hidden');
+          pp.classList.add('flex');
+          pt.classList.add('hidden');
+          pt.classList.remove('flex');
+          tp.setAttribute('aria-selected', 'true');
+          tt.setAttribute('aria-selected', 'false');
+          tp.className = 'px-gutter-md py-gutter-xs rounded-sm bg-secondary text-on-secondary font-label text-label-md';
+          tt.className = 'px-gutter-md py-gutter-xs rounded-sm text-on-primary-container hover:text-on-primary font-label text-label-md';
+        }
+      }
+
+      document.getElementById('tab-tracking').addEventListener('click', () => switchTrackingView('customer'));
+      document.getElementById('tab-partner').addEventListener('click', () => switchTrackingView('partner'));
+      document.getElementById('order-selector').addEventListener('change', (e) => {
+        selectedOrderId = e.target.value;
+        renderTrackingTimeline();
+      });
+
+      populateOrderSelector();
+      renderTrackingTimeline();
+      renderPartnerTable();
+      if (params.get('view') === 'partner') switchTrackingView('partner');
+    })();
+  </script>
+</body>
+</html>

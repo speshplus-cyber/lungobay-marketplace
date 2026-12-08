@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escrow Checkout &amp; Confirmation — LUNGOBAY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- FOCUSED CHECKOUT HEADER -->
+    <header class="bg-primary text-on-primary border-b border-primary-container">
+      <div class="max-w-6xl mx-auto px-gutter-md lg:px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="catalog.html" class="inline-flex items-center gap-gutter-xs text-on-primary-container hover:text-secondary font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Back to Catalog</span>
+        </a>
+
+        <a href="index.html" class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-secondary text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shopping_bag</span>
+          <span class="font-headline text-headline-sm">
+            <span class="text-on-primary">LUNGO</span><span class="text-secondary">BAY</span>
+          </span>
+        </a>
+
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">lock</span>
+          <span>Escrow Secured Checkout</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Checkout Stepper -->
+      <ol aria-label="Checkout Steps" class="bg-surface border border-outline-variant rounded p-gutter-md grid grid-cols-2 sm:grid-cols-5 gap-gutter-sm">
+        <li class="flex items-center gap-gutter-xs">
+          <span class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label text-label-sm">1</span>
+          <span class="font-label text-label-sm text-on-surface">Delivery Address</span>
+        </li>
+        <li class="flex items-center gap-gutter-xs">
+          <span class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label text-label-sm">2</span>
+          <span class="font-label text-label-sm text-on-surface">Shipping Method</span>
+        </li>
+        <li class="flex items-center gap-gutter-xs">
+          <span id="step4-circle" class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label text-label-sm">3</span>
+          <span class="font-label text-label-sm text-on-surface">Payment Method</span>
+        </li>
+        <li class="flex items-center gap-gutter-xs">
+          <span class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label text-label-sm">4</span>
+          <span class="font-label text-label-sm text-on-surface">Order Summary</span>
+        </li>
+        <li class="flex items-center gap-gutter-xs">
+          <span id="step5-circle" class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-label text-label-sm">5</span>
+          <span id="step5-label" class="font-label text-label-sm text-on-surface-variant">Confirmation</span>
+        </li>
+      </ol>
+
+      <!-- CHECKOUT FORM + SUMMARY -->
+      <section id="checkout-view" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left: Address, Shipping, Payment Method -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <!-- 1. Delivery Address -->
+          <article class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h1 class="font-title text-title-md text-on-surface">1. Delivery Address</h1>
+              <button type="button" id="toggle-addr-edit" class="font-label text-label-sm text-primary hover:underline">Change</button>
+            </div>
+            <div id="active-address-display">
+              <p id="addr-recipient" class="font-body text-body-md text-on-surface"></p>
+              <p id="addr-line" class="font-body text-body-sm text-on-surface-variant"></p>
+            </div>
+            <div id="addr-editor" class="hidden pt-gutter-sm border-t border-outline-variant flex-col gap-gutter-sm">
+              <div id="saved-addr-list" class="flex flex-col gap-gutter-xs"></div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm pt-gutter-xs">
+                <input id="new-addr-line" type="text" placeholder="Street / Quarter (e.g. Bonamoussadi)" class="rounded-sm border-outline-variant font-body text-body-sm text-on-surface">
+                <select id="new-addr-city" class="rounded-sm border-outline-variant font-body text-body-sm text-on-surface">
+                  <option value="Douala">Douala (Littoral)</option>
+                  <option value="Yaoundé">Yaoundé (Centre)</option>
+                  <option value="Bafoussam">Bafoussam (West)</option>
+                  <option value="Bamenda">Bamenda (North-West)</option>
+                  <option value="Limbe">Limbe (South-West)</option>
+                  <option value="Kribi">Kribi (South)</option>
+                  <option value="Garoua">Garoua (North)</option>
+                </select>
+              </div>
+              <button type="button" id="save-new-addr-btn" class="self-start bg-primary text-on-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm">Use This Address</button>
+            </div>
+          </article>
+
+          <!-- 2. Shipping Method -->
+          <article class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <h2 class="font-title text-title-md text-on-surface">2. Shipping Method</h2>
+            <label class="shipping-option flex items-center justify-between p-gutter-sm rounded border border-primary bg-surface-container-low cursor-pointer">
+              <span class="flex items-center gap-gutter-sm">
+                <input type="radio" name="shipping" value="express" checked class="text-primary focus:ring-primary">
+                <span class="font-title text-title-sm text-on-surface">LUNGOBAY Express Courier (1–2 Days)</span>
+              </span>
+              <span id="express-fee-label" class="font-label text-label-md text-tertiary">Free</span>
+            </label>
+            <label class="shipping-option flex items-center justify-between p-gutter-sm rounded border border-outline-variant cursor-pointer">
+              <span class="flex items-center gap-gutter-sm">
+                <input type="radio" name="shipping" value="pickup" class="text-primary focus:ring-primary">
+                <span class="font-title text-title-sm text-on-surface">Pickup Station — Akwa Hub</span>
+              </span>
+              <span class="font-label text-label-md text-tertiary">Free</span>
+            </label>
+          </article>
+
+          <!-- 3. Payment Method -->
+          <article class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-md text-on-surface">3. Select Payment Method</h2>
+            <div id="payment-options" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <label class="pay-option flex items-center gap-gutter-sm p-gutter-sm rounded border-2 border-primary bg-secondary-container cursor-pointer">
+                <input type="radio" name="pay" value="MTN Mobile Money" checked class="text-primary focus:ring-primary">
+                <span class="font-title text-title-sm text-on-secondary-container">MTN Mobile Money</span>
+              </label>
+              <label class="pay-option flex items-center gap-gutter-sm p-gutter-sm rounded border border-outline-variant cursor-pointer">
+                <input type="radio" name="pay" value="Orange Money" class="text-primary focus:ring-primary">
+                <span class="font-title text-title-sm text-on-surface">Orange Money</span>
+              </label>
+              <label class="pay-option flex items-center gap-gutter-sm p-gutter-sm rounded border border-outline-variant cursor-pointer">
+                <input type="radio" name="pay" value="Visa Card" class="text-primary focus:ring-primary">
+                <span class="font-title text-title-sm text-on-surface">Visa Card</span>
+              </label>
+              <label class="pay-option flex items-center gap-gutter-sm p-gutter-sm rounded border border-outline-variant cursor-pointer">
+                <input type="radio" name="pay" value="Mastercard" class="text-primary focus:ring-primary">
+                <span class="font-title text-title-sm text-on-surface">Mastercard</span>
+              </label>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label id="pay-account-label" for="momo-phone" class="font-label text-label-md text-on-surface">MTN Mobile Money Number</label>
+              <input id="momo-phone" type="tel" value="+237 677 42 18 90" class="rounded-sm border-outline-variant font-mono text-mono-sm text-on-surface tabular-nums">
+            </div>
+          </article>
+        </div>
+
+        <!-- Right: Order Summary + Escrow Explanation Panel -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-md text-on-surface">Order Summary</h2>
+
+            <div id="checkout-items" class="flex flex-col gap-gutter-sm pb-gutter-sm border-b border-outline-variant"></div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex justify-between">
+                <span class="font-body text-body-md text-on-surface-variant">Subtotal</span>
+                <span id="summary-subtotal" class="font-mono text-mono-sm text-on-surface tabular-nums">0 FCFA</span>
+              </div>
+              <div class="flex justify-between">
+                <span id="summary-delivery-label" class="font-body text-body-md text-on-surface-variant">Delivery</span>
+                <span id="summary-delivery-fee" class="font-label text-label-md text-tertiary">Free</span>
+              </div>
+              <div class="flex justify-between pt-gutter-sm border-t border-outline-variant">
+                <span class="font-title text-title-md text-on-surface">Total Escrow Payment</span>
+                <span id="summary-total" class="font-mono text-mono-md text-on-surface tabular-nums">0 FCFA</span>
+              </div>
+            </div>
+
+            <button type="button" id="pay-securely-btn" class="w-full bg-secondary text-on-secondary font-label text-label-lg py-gutter-sm px-gutter-md rounded hover:brightness-95">
+              Pay Securely
+            </button>
+          </div>
+
+          <!-- Escrow Explanation Panel -->
+          <div class="bg-tertiary-container border border-trust-green rounded p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-on-tertiary-container text-headline-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shield_lock</span>
+              <h3 class="font-title text-title-sm text-on-tertiary-container">Escrow Buyer Protection</h3>
+            </div>
+            <p class="font-body text-body-sm text-on-tertiary-container text-pretty">
+              Shop with confidence on LUNGOBAY. Your payment is protected through our buyer-protection payment process. Seller payouts are subject to successful delivery confirmation and applicable dispute procedures.
+            </p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ORDER SUCCESS STATE (TOGGLED ON PAYMENT) -->
+      <section id="success-view" class="hidden bg-surface border border-outline-variant rounded p-gutter-xl flex-col items-center text-center gap-gutter-md max-w-2xl mx-auto w-full">
+        <div class="w-14 h-14 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-on-surface">Payment Successful — Protected in Escrow</h2>
+        <p id="success-subtitle" class="font-body text-body-md text-on-surface-variant"></p>
+
+        <dl class="w-full bg-surface-container-low rounded p-gutter-md grid grid-cols-2 gap-gutter-sm text-left">
+          <dt class="font-label text-label-sm text-on-surface-variant">Payment Reference</dt>
+          <dd id="conf-pay-ref" class="font-mono text-mono-sm text-on-surface tabular-nums"></dd>
+          <dt class="font-label text-label-sm text-on-surface-variant">Order Number</dt>
+          <dd id="conf-order-num" class="font-mono text-mono-sm text-on-surface tabular-nums"></dd>
+          <dt class="font-label text-label-sm text-on-surface-variant">Amount Paid</dt>
+          <dd id="conf-amount" class="font-mono text-mono-sm text-on-surface tabular-nums"></dd>
+          <dt class="font-label text-label-sm text-on-surface-variant">Escrow Status</dt>
+          <dd class="font-label text-label-sm text-tertiary">Payment Successful — Awaiting Seller Fulfilment</dd>
+          <dt class="font-label text-label-sm text-on-surface-variant">Expected Delivery</dt>
+          <dd id="conf-delivery" class="font-body text-body-sm text-on-surface"></dd>
+        </dl>
+
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+          <a id="conf-track-link" href="tracking.html" class="bg-primary text-on-primary font-label text-label-lg px-gutter-xl py-gutter-sm rounded hover:bg-primary-container">
+            Track Order
+          </a>
+          <a href="account.html" class="bg-surface border border-outline-variant text-on-surface font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:border-primary">
+            View My Orders
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function initCheckout() {
+      const store = window.LungobayStore;
+      const ui = window.LungobayUI;
+      const params = new URLSearchParams(window.location.search);
+      const buyNowId = params.get('buynow');
+      const buyNowQty = Math.max(1, Number(params.get('qty') || 1));
+
+      let checkoutItems = buyNowId
+        ? [{ product: store.getProduct(buyNowId), qty: buyNowQty, lineTotal: store.getProduct(buyNowId).price * buyNowQty }]
+        : store.getCartDetailed();
+
+      if (!checkoutItems.length) {
+        const fallback = store.getProduct('probook-14');
+        checkoutItems = [{ product: fallback, qty: 1, lineTotal: fallback.price }];
+      }
+
+      function renderAddress() {
+        const c = store.getState().customer;
+        document.getElementById('addr-recipient').textContent = `${c.name} • ${c.phone}`;
+        document.getElementById('addr-line').textContent = c.address;
+
+        const listEl = document.getElementById('saved-addr-list');
+        listEl.innerHTML = c.savedAddresses
+          .map(
+            (a) => `
+          <button type="button" data-pick-addr="${ui.escapeHtml(a.id)}" class="text-left p-gutter-xs rounded border ${a.isDefault ? 'border-primary bg-surface-container-low' : 'border-outline-variant'}">
+            <div class="font-title text-title-sm text-on-surface">${ui.escapeHtml(a.label)}</div>
+            <div class="font-body text-body-sm text-on-surface-variant">${ui.escapeHtml(a.line)}</div>
+          </button>
+        `
+          )
+          .join('');
+        listEl.querySelectorAll('[data-pick-addr]').forEach((b) => {
+          b.addEventListener('click', () => {
+            store.setDefaultAddress(b.getAttribute('data-pick-addr'));
+            renderAddress();
+            renderSummary();
+            document.getElementById('addr-editor').classList.add('hidden');
+            document.getElementById('addr-editor').classList.remove('flex');
+          });
+        });
+      }
+
+      document.getElementById('toggle-addr-edit').addEventListener('click', () => {
+        const ed = document.getElementById('addr-editor');
+        ed.classList.toggle('hidden');
+        ed.classList.toggle('flex');
+      });
+
+      document.getElementById('save-new-addr-btn').addEventListener('click', () => {
+        const line = document.getElementById('new-addr-line').value.trim();
+        const city = document.getElementById('new-addr-city').value;
+        if (!line) {
+          ui.showToast('Please enter a street or quarter address.', 'error');
+          return;
+        }
+        store.addAddress({ label: `${city} Delivery`, line: `${line}, ${city}, Cameroon`, city });
+        renderAddress();
+        renderSummary();
+        document.getElementById('addr-editor').classList.add('hidden');
+        document.getElementById('addr-editor').classList.remove('flex');
+        ui.showToast(`Delivery address updated to ${city}`);
+      });
+
+      function getShippingFee() {
+        const shipType = document.querySelector('input[name="shipping"]:checked')?.value || 'express';
+        if (shipType === 'pickup') return 0;
+        const fees = checkoutItems.reduce((sum, it) => sum + (it.product.freeDelivery ? 0 : it.product.deliveryFee || 0), 0);
+        return fees;
+      }
+
+      function renderSummary() {
+        const city = store.getState().selectedCity;
+        const itemsEl = document.getElementById('checkout-items');
+        itemsEl.innerHTML = checkoutItems
+          .map(
+            (it) => `
+          <div class="flex items-center gap-gutter-md">
+            <img src="${ui.escapeHtml(it.product.image)}" alt="${ui.escapeHtml(it.product.shortTitle)}" class="w-16 h-16 rounded-sm object-cover border border-outline-variant shrink-0">
+            <div class="flex flex-col flex-1 min-w-0">
+              <span class="font-title text-title-sm text-on-surface truncate">${ui.escapeHtml(it.product.shortTitle)}</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Sold by ${ui.escapeHtml(it.product.sellerName)} &bull; Qty: ${it.qty}</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums shrink-0">${store.formatFCFA(it.lineTotal)}</span>
+          </div>
+        `
+          )
+          .join('');
+
+        const subtotal = checkoutItems.reduce((s, it) => s + it.lineTotal, 0);
+        const shipType = document.querySelector('input[name="shipping"]:checked')?.value || 'express';
+        const fee = getShippingFee();
+        const total = subtotal + fee;
+
+        const expressRawFee = checkoutItems.reduce((sum, it) => sum + (it.product.freeDelivery ? 0 : it.product.deliveryFee || 0), 0);
+        document.getElementById('express-fee-label').textContent = expressRawFee === 0 ? 'Free' : store.formatFCFA(expressRawFee);
+
+        document.getElementById('summary-subtotal').textContent = store.formatFCFA(subtotal);
+        document.getElementById('summary-delivery-label').textContent =
+          shipType === 'pickup' ? 'Pickup Station (Akwa Hub)' : `Delivery (${city} Express)`;
+        document.getElementById('summary-delivery-fee').textContent = fee === 0 ? 'Free' : store.formatFCFA(fee);
+        document.getElementById('summary-total').textContent = store.formatFCFA(total);
+        document.getElementById('pay-securely-btn').textContent = `Pay ${store.formatFCFA(total)} Securely`;
+      }
+
+      document.querySelectorAll('input[name="shipping"]').forEach((r) => {
+        r.addEventListener('change', () => {
+          document.querySelectorAll('.shipping-option').forEach((lbl) => {
+            const checked = lbl.querySelector('input').checked;
+            lbl.className = checked
+              ? 'shipping-option flex items-center justify-between p-gutter-sm rounded border border-primary bg-surface-container-low cursor-pointer'
+              : 'shipping-option flex items-center justify-between p-gutter-sm rounded border border-outline-variant cursor-pointer';
+          });
+          renderSummary();
+        });
+      });
+
+      document.querySelectorAll('input[name="pay"]').forEach((r) => {
+        r.addEventListener('change', () => {
+          const val = r.value;
+          document.querySelectorAll('.pay-option').forEach((lbl) => {
+            const checked = lbl.querySelector('input').checked;
+            const span = lbl.querySelector('span');
+            if (checked) {
+              lbl.className = 'pay-option flex items-center gap-gutter-sm p-gutter-sm rounded border-2 border-primary bg-secondary-container cursor-pointer';
+              span.className = 'font-title text-title-sm text-on-secondary-container';
+            } else {
+              lbl.className = 'pay-option flex items-center gap-gutter-sm p-gutter-sm rounded border border-outline-variant cursor-pointer';
+              span.className = 'font-title text-title-sm text-on-surface';
+            }
+          });
+
+          const lbl = document.getElementById('pay-account-label');
+          const inp = document.getElementById('momo-phone');
+          if (val === 'MTN Mobile Money') {
+            lbl.textContent = 'MTN Mobile Money Number';
+            inp.value = store.getState().customer.phone;
+          } else if (val === 'Orange Money') {
+            lbl.textContent = 'Orange Money Number';
+            inp.value = '+237 699 42 18 90';
+          } else {
+            lbl.textContent = `${val} Number`;
+            inp.value = '4532 •••• •••• 8819';
+          }
+        });
+      });
+
+      document.getElementById('pay-securely-btn').addEventListener('click', () => {
+        const payMethod = document.querySelector('input[name="pay"]:checked')?.value || 'MTN Mobile Money';
+        const shipType = document.querySelector('input[name="shipping"]:checked')?.value || 'express';
+        const shippingMethod = shipType === 'pickup' ? 'Pickup Station — Akwa Hub' : 'LUNGOBAY Express Courier';
+        const shippingFee = getShippingFee();
+        const paymentAccount = document.getElementById('momo-phone').value.trim();
+
+        const order = store.placeOrder({
+          items: checkoutItems,
+          shippingMethod,
+          shippingFee,
+          paymentMethod: payMethod,
+          paymentAccount,
+          addressLine: store.getState().customer.address,
+          clearCart: !buyNowId
+        });
+
+        document.getElementById('step4-circle').className = 'w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label text-label-sm';
+        document.getElementById('step5-circle').className = 'w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label text-label-sm';
+        document.getElementById('step5-label').className = 'font-label text-label-sm text-on-surface';
+
+        document.getElementById('success-subtitle').textContent =
+          `Your payment has been secured. ${order.sellerName} has been notified to prepare your shipment.`;
+        document.getElementById('conf-pay-ref').textContent = order.paymentRef;
+        document.getElementById('conf-order-num').textContent = order.id;
+        document.getElementById('conf-amount').textContent = store.formatFCFA(order.amount);
+        document.getElementById('conf-delivery').textContent = order.expectedDelivery;
+        document.getElementById('conf-track-link').href = `tracking.html?order=${encodeURIComponent(order.id)}`;
+
+        const cv = document.getElementById('checkout-view');
+        const sv = document.getElementById('success-view');
+        cv.classList.add('hidden');
+        sv.classList.remove('hidden');
+        sv.classList.add('flex');
+        ui.showToast(`Order ${order.id} confirmed in escrow!`);
+      });
+
+      renderAddress();
+      renderSummary();
+    })();
+  </script>
+</body>
+</html>

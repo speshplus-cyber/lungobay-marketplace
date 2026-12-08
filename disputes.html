@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dispute &amp; Refund Centre — LUNGOBAY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- TOP NAVIGATION SHELL -->
+    <header class="bg-primary text-on-primary sticky top-0 z-40 border-b border-primary-container">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="index.html" class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-secondary text-headline-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shopping_bag</span>
+            <span class="font-headline text-headline-md tracking-tight">
+              <span class="text-on-primary">LUNGO</span><span class="text-secondary">BAY</span>
+            </span>
+          </a>
+          <span class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shield_lock</span>
+            <span>Buyer Protection &amp; Dispute Centre</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div role="tablist" aria-label="Dispute Centre View" class="flex items-center gap-gutter-xs bg-primary-container p-gutter-xs rounded">
+            <button id="tab-customer" type="button" role="tab" aria-selected="true" class="px-gutter-md py-gutter-xs rounded-sm bg-secondary text-on-secondary font-label text-label-md transition-colors duration-state-change">
+              Customer Claim
+            </button>
+            <button id="tab-admin" type="button" role="tab" aria-selected="false" class="px-gutter-md py-gutter-xs rounded-sm text-on-primary-container hover:text-on-primary font-label text-label-md transition-colors duration-state-change">
+              Admin Resolution
+            </button>
+          </div>
+          <a href="account.html" class="hidden sm:inline font-label text-label-sm text-on-primary-container hover:text-secondary">My Account</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- VIEW 1: CUSTOMER PROTECTION & DISPUTE FILING -->
+      <section id="panel-customer" aria-labelledby="customer-dispute-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left: Report Issue Form -->
+        <div class="lg:col-span-7 bg-surface border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline-variant">
+            <h1 id="customer-dispute-heading" class="font-headline text-headline-md text-on-surface">Open a Buyer Protection Dispute</h1>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Your payment remains safeguarded in escrow while LUNGOBAY reviews your claim and evidence.
+            </p>
+          </div>
+
+          <form id="dispute-form" class="flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="dispute-order" class="font-label text-label-md text-on-surface">Order Number</label>
+                <select id="dispute-order" class="rounded-sm border-outline-variant font-mono text-mono-sm text-on-surface tabular-nums"></select>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="dispute-reason" class="font-label text-label-md text-on-surface">Issue Category</label>
+                <select id="dispute-reason" class="rounded-sm border-outline-variant font-body text-body-md text-on-surface">
+                  <option>Damaged Product Received</option>
+                  <option>Missing Package / Never Delivered</option>
+                  <option>Incorrect Product or Missing Parts</option>
+                  <option>Request Full or Partial Refund</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="dispute-notes" class="font-label text-label-md text-on-surface">Describe What Happened</label>
+              <textarea id="dispute-notes" rows="3" class="rounded-sm border-outline-variant font-body text-body-md text-on-surface">Received the parcel in Bonapriso, Douala, but the blender glass jar arrived cracked inside the box.</textarea>
+            </div>
+
+            <!-- Evidence Upload Box -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Upload Evidence Photos or Video</span>
+              <div class="border-2 border-dashed border-outline-variant rounded p-gutter-md bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">add_a_photo</span>
+                  <div class="flex flex-col">
+                    <span id="evidence-file-label" class="font-label text-label-md text-on-surface">2 photos attached (package_damage_01.jpg, label.jpg)</span>
+                    <span class="font-body text-body-sm text-on-surface-variant">JPG, PNG, or MP4 up to 15 MB</span>
+                  </div>
+                </div>
+                <label class="cursor-pointer bg-surface border border-outline-variant text-on-surface font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm hover:border-primary">
+                  <span>Add Files</span>
+                  <input id="evidence-file-input" type="file" multiple accept="image/*,video/*" class="hidden">
+                </label>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+              <span id="escrow-hold-notice" class="font-label text-label-sm text-tertiary">Escrow Hold: 34 500 FCFA frozen until resolved</span>
+              <button type="submit" class="bg-secondary text-on-secondary font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:brightness-95">
+                Submit Dispute Claim
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Active Dispute Progress & Support Chat -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <article class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span id="active-case-id" class="font-mono text-mono-sm text-on-surface tabular-nums"></span>
+              <span id="active-case-status" class="font-label text-label-sm bg-secondary-container text-on-secondary-container px-gutter-sm py-gutter-xs rounded-full"></span>
+            </div>
+
+            <ol class="flex flex-col gap-gutter-sm border-l-2 border-trust-green pl-gutter-md">
+              <li class="flex flex-col">
+                <span class="font-label text-label-md text-on-surface">1. Claim &amp; Evidence Submitted</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Escrow funds safely locked</span>
+              </li>
+              <li class="flex flex-col">
+                <span class="font-label text-label-md text-on-surface">2. Seller &amp; Courier Review</span>
+                <span id="case-seller-review" class="font-body text-body-sm text-on-surface-variant"></span>
+              </li>
+              <li class="flex flex-col">
+                <span class="font-label text-label-md text-on-surface-variant">3. LUNGOBAY Resolution &amp; Refund</span>
+                <span id="case-mediator-status" class="font-body text-body-sm text-on-surface-variant"></span>
+              </li>
+            </ol>
+          </article>
+
+          <!-- Support Communication -->
+          <article class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <h2 class="font-title text-title-sm text-on-surface">Customer Support Thread</h2>
+            <div id="support-messages" class="flex flex-col gap-gutter-sm max-h-60 overflow-y-auto"></div>
+            <form id="support-reply-form" class="flex gap-gutter-sm">
+              <input id="support-reply-input" type="text" placeholder="Reply to support..." aria-label="Reply to support" class="flex-1 rounded-sm border-outline-variant font-body text-body-sm text-on-surface">
+              <button type="submit" class="bg-primary text-on-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm">Send</button>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <!-- VIEW 2: ADMIN DISPUTE-RESOLUTION INTERFACE -->
+      <section id="panel-admin" aria-labelledby="admin-dispute-heading" class="hidden grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <div class="lg:col-span-8 bg-surface border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+            <div>
+              <h2 id="admin-dispute-heading" class="font-headline text-headline-sm text-on-surface"></h2>
+              <span id="admin-dispute-subtitle" class="font-body text-body-sm text-on-surface-variant"></span>
+            </div>
+            <span id="admin-resolution-badge" class="font-label text-label-sm bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-xs rounded-full"></span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div class="bg-surface-container-low rounded p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Customer Details</span>
+              <span id="adm-cust-name" class="font-title text-title-sm text-on-surface"></span>
+              <span id="adm-cust-meta" class="font-body text-body-sm text-on-surface-variant"></span>
+            </div>
+            <div class="bg-surface-container-low rounded p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Seller Details</span>
+              <span id="adm-sell-name" class="font-title text-title-sm text-on-surface"></span>
+              <span id="adm-sell-meta" class="font-body text-body-sm text-tertiary"></span>
+            </div>
+            <div class="bg-surface-container-low rounded p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Payment &amp; Escrow Record</span>
+              <span id="adm-amount" class="font-mono text-mono-sm text-on-surface tabular-nums"></span>
+              <span id="adm-pay-method" class="font-body text-body-sm text-on-surface-variant"></span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Delivery Evidence</span>
+              <span id="adm-courier" class="font-body text-body-sm text-on-surface-variant"></span>
+              <span id="adm-delivery-note" class="font-body text-body-sm text-on-surface-variant"></span>
+            </div>
+            <div class="border border-outline-variant rounded p-gutter-sm flex items-center gap-gutter-sm">
+              <img id="adm-evidence-img" src="assets/images/dispute_and_refund_centre.png" alt="Uploaded evidence" class="w-16 h-16 rounded-sm object-cover border border-outline-variant shrink-0">
+              <div class="flex flex-col">
+                <span id="adm-photo-count" class="font-label text-label-md text-on-surface"></span>
+                <span class="font-body text-body-sm text-on-surface-variant">Verified against order SKU</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Dispute History</span>
+            <p id="adm-history" class="font-body text-body-sm text-on-surface-variant"></p>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-4 bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+          <h3 class="font-title text-title-md text-on-surface">Resolution Decision</h3>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="admin-notes" class="font-label text-label-md text-on-surface">Admin Investigation Notes</label>
+            <textarea id="admin-notes" rows="3" class="rounded-sm border-outline-variant font-body text-body-sm text-on-surface" placeholder="Record rationale for audit log..."></textarea>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" id="btn-full-refund" class="w-full bg-secondary text-on-secondary font-label text-label-md py-gutter-sm px-gutter-md rounded hover:brightness-95">
+              Full Refund
+            </button>
+            <button type="button" id="btn-partial-refund" class="w-full bg-surface border border-outline-variant text-on-surface font-label text-label-md py-gutter-sm px-gutter-md rounded hover:border-primary">
+              Partial Refund (50%)
+            </button>
+            <button type="button" id="btn-release-seller" class="w-full bg-tertiary text-on-tertiary font-label text-label-md py-gutter-sm px-gutter-md rounded hover:brightness-95">
+              Release Seller Payout
+            </button>
+            <button type="button" id="btn-request-evidence" class="w-full bg-surface-container text-on-surface font-label text-label-md py-gutter-sm px-gutter-md rounded border border-outline-variant">
+              Request Additional Evidence
+            </button>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer id="app-footer"></footer>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function initDisputes() {
+      const store = window.LungobayStore;
+      const ui = window.LungobayUI;
+      const params = new URLSearchParams(window.location.search);
+
+      ui.renderFooter();
+
+      let currentCaseId = store.getState().disputes[0]?.id || '#DSP-2026-0914';
+      let attachedFiles = ['package_damage_01.jpg', 'label.jpg'];
+
+      function populateOrderSelect() {
+        const orders = store.getState().orders.filter((o) => o.belongsToCurrentUser);
+        const sel = document.getElementById('dispute-order');
+        sel.innerHTML = orders
+          .map((o) => `<option value="${ui.escapeHtml(o.id)}">${ui.escapeHtml(o.id)} — ${ui.escapeHtml(o.productTitle)} (${store.formatFCFA(o.amount)})</option>`)
+          .join('');
+        const requested = params.get('order');
+        if (requested && orders.some((o) => o.id === requested)) {
+          sel.value = requested;
+        } else if (orders.some((o) => o.id === '#LB-2026-84605')) {
+          sel.value = '#LB-2026-84605';
+        }
+        updateEscrowHoldLabel();
+      }
+
+      function updateEscrowHoldLabel() {
+        const orderId = document.getElementById('dispute-order').value;
+        const order = store.getState().orders.find((o) => o.id === orderId);
+        document.getElementById('escrow-hold-notice').textContent =
+          `Escrow Hold: ${store.formatFCFA(order ? order.amount : 34500)} frozen until resolved`;
+      }
+
+      function renderActiveDispute() {
+        const d = store.getState().disputes.find((x) => x.id === currentCaseId) || store.getState().disputes[0];
+        if (!d) return;
+        currentCaseId = d.id;
+
+        document.getElementById('active-case-id').textContent = `Case ${d.id}`;
+        document.getElementById('active-case-status').textContent = d.status;
+        document.getElementById('case-seller-review').textContent = `${d.sellerName} notified • 24h response window`;
+        document.getElementById('case-mediator-status').textContent =
+          d.adminStatus === 'Awaiting Admin Decision' ? 'Pending mediator decision' : d.adminStatus;
+
+        const msgBox = document.getElementById('support-messages');
+        msgBox.innerHTML = d.messages
+          .map(
+            (m) => `
+          <div class="bg-surface-container-low rounded p-gutter-sm flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-primary">${ui.escapeHtml(m.sender)} &bull; ${ui.escapeHtml(m.time)}</span>
+            <p class="font-body text-body-sm text-on-surface">${ui.escapeHtml(m.text)}</p>
+          </div>
+        `
+          )
+          .join('');
+
+        // Admin panel sync
+        document.getElementById('admin-dispute-heading').textContent = `Admin Dispute Resolution — ${d.id}`;
+        document.getElementById('admin-dispute-subtitle').textContent = `Order ${d.orderId} • ${d.reason}`;
+        const admBadge = document.getElementById('admin-resolution-badge');
+        admBadge.textContent = d.adminStatus;
+        admBadge.className = d.adminStatus === 'Awaiting Admin Decision'
+          ? 'font-label text-label-sm bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-xs rounded-full'
+          : 'font-label text-label-sm bg-tertiary-container text-on-tertiary-container px-gutter-md py-gutter-xs rounded-full';
+
+        document.getElementById('adm-cust-name').textContent = d.customerName;
+        document.getElementById('adm-cust-meta').textContent = d.customerMeta;
+        document.getElementById('adm-sell-name').textContent = d.sellerName;
+        document.getElementById('adm-sell-meta').textContent = d.sellerMeta;
+        document.getElementById('adm-amount').textContent = store.formatFCFA(d.amount);
+        document.getElementById('adm-pay-method').textContent = `${d.paymentMethod} • Escrow Locked`;
+        document.getElementById('adm-courier').textContent = d.courierMeta;
+        document.getElementById('adm-delivery-note').textContent = d.deliveryNote;
+        document.getElementById('adm-evidence-img').src = d.evidenceImage;
+        document.getElementById('adm-photo-count').textContent = `Uploaded Photographs (${d.evidenceFiles.length})`;
+        document.getElementById('adm-history').textContent = d.history;
+        document.getElementById('admin-notes').value = d.adminNotes;
+        document.getElementById('btn-full-refund').textContent = `Full Refund (${store.formatFCFA(d.amount)})`;
+      }
+
+      function switchDisputeView(view) {
+        const pCust = document.getElementById('panel-customer');
+        const pAdmin = document.getElementById('panel-admin');
+        const tCust = document.getElementById('tab-customer');
+        const tAdmin = document.getElementById('tab-admin');
+        if (view === 'customer') {
+          pCust.classList.remove('hidden');
+          pCust.classList.add('grid');
+          pAdmin.classList.add('hidden');
+          pAdmin.classList.remove('grid');
+          tCust.setAttribute('aria-selected', 'true');
+          tAdmin.setAttribute('aria-selected', 'false');
+          tCust.className = 'px-gutter-md py-gutter-xs rounded-sm bg-secondary text-on-secondary font-label text-label-md';
+          tAdmin.className = 'px-gutter-md py-gutter-xs rounded-sm text-on-primary-container hover:text-on-primary font-label text-label-md';
+        } else {
+          pAdmin.classList.remove('hidden');
+          pAdmin.classList.add('grid');
+          pCust.classList.add('hidden');
+          pCust.classList.remove('grid');
+          tAdmin.setAttribute('aria-selected', 'true');
+          tCust.setAttribute('aria-selected', 'false');
+          tAdmin.className = 'px-gutter-md py-gutter-xs rounded-sm bg-secondary text-on-secondary font-label text-label-md';
+          tCust.className = 'px-gutter-md py-gutter-xs rounded-sm text-on-primary-container hover:text-on-primary font-label text-label-md';
+        }
+      }
+
+      document.getElementById('tab-customer').addEventListener('click', () => switchDisputeView('customer'));
+      document.getElementById('tab-admin').addEventListener('click', () => switchDisputeView('admin'));
+      document.getElementById('dispute-order').addEventListener('change', updateEscrowHoldLabel);
+
+      document.getElementById('evidence-file-input').addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []).map((f) => f.name);
+        if (files.length) {
+          attachedFiles = files;
+          document.getElementById('evidence-file-label').textContent = `${files.length} file(s) attached (${files.join(', ')})`;
+        }
+      });
+
+      document.getElementById('dispute-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const orderId = document.getElementById('dispute-order').value;
+        const reason = document.getElementById('dispute-reason').value;
+        const notes = document.getElementById('dispute-notes').value.trim();
+        const created = store.submitDispute({ orderId, reason, notes, files: attachedFiles });
+        currentCaseId = created.id;
+        renderActiveDispute();
+        ui.showToast(`Dispute ${created.id} submitted. Escrow funds frozen.`);
+      });
+
+      document.getElementById('support-reply-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('support-reply-input');
+        if (!inp.value.trim()) return;
+        store.addDisputeMessage(currentCaseId, 'Clarisse Ngono (Buyer)', inp.value);
+        inp.value = '';
+        renderActiveDispute();
+      });
+
+      function handleAdminResolve(outcome) {
+        const notes = document.getElementById('admin-notes').value.trim();
+        store.resolveDispute(currentCaseId, outcome, notes);
+        renderActiveDispute();
+        ui.showToast(`Dispute ${currentCaseId}: ${outcome}`);
+      }
+
+      document.getElementById('btn-full-refund').addEventListener('click', () => handleAdminResolve('Full Refund Approved'));
+      document.getElementById('btn-partial-refund').addEventListener('click', () => handleAdminResolve('Partial Refund Approved'));
+      document.getElementById('btn-release-seller').addEventListener('click', () => handleAdminResolve('Seller Payout Released'));
+      document.getElementById('btn-request-evidence').addEventListener('click', () => handleAdminResolve('Additional Evidence Requested'));
+
+      populateOrderSelect();
+      renderActiveDispute();
+      if (params.get('view') === 'admin') switchDisputeView('admin');
+    })();
+  </script>
+</body>
+</html>

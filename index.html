@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUNGOBAY — Everything You Need. One Marketplace.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header id="app-header"></header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col gap-section">
+      <!-- 1. HERO PROMOTIONAL BANNER -->
+      <section aria-label="Featured Marketplace Promotion" class="relative rounded-md overflow-hidden bg-primary border border-outline-variant min-h-[340px] lg:min-h-[380px] flex items-center">
+        <img src="assets/images/hero-marketplace.jpg" alt="Curated electronics, smartphones, and leather goods on LUNGOBAY" class="absolute inset-0 w-full h-full object-cover object-right">
+        <div class="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary/20"></div>
+        <div class="relative z-10 max-w-xl p-gutter-xl flex flex-col items-start gap-gutter-md">
+          <span role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified_user</span>
+            <span>Escrow Buyer Protection Included</span>
+          </span>
+
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
+            Everything You Need. One Marketplace.
+          </h1>
+          <p class="font-body text-body-lg text-on-primary-container text-pretty max-w-prose">
+            Shop verified Cameroonian businesses with nationwide delivery and safeguarded MTN MoMo, Orange Money, and card payments.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#flash-deals" class="inline-flex items-center justify-center gap-gutter-sm bg-secondary text-on-secondary font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:brightness-95 transition-colors duration-state-change">
+              <span>Shop Flash Deals</span>
+            </a>
+            <a href="seller-register.html" class="inline-flex items-center justify-center gap-gutter-sm bg-primary-container text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded border border-outline hover:bg-primary transition-colors duration-state-change">
+              <span>Sell on LUNGOBAY</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. POPULAR PRODUCT CATEGORIES -->
+      <section aria-labelledby="categories-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-md">
+          <h2 id="categories-heading" class="font-headline text-headline-md text-on-surface">Popular Categories</h2>
+          <a href="catalog.html" class="font-label text-label-lg text-primary hover:underline">Browse all categories</a>
+        </div>
+
+        <div id="popular-categories-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch"></div>
+      </section>
+
+      <!-- 3. FLASH DEALS WITH COUNTDOWN -->
+      <section id="flash-deals" aria-labelledby="flash-deals-heading" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-sm border-b border-outline-variant">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-secondary text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">bolt</span>
+              <h2 id="flash-deals-heading" class="font-headline text-headline-md text-on-surface">Flash Deals</h2>
+            </div>
+            <div class="inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-gutter-xs rounded-sm">
+              <span class="font-label text-label-sm text-on-primary-container">Ends in</span>
+              <span id="flash-countdown" class="font-mono text-mono-md text-secondary tabular-nums">04h : 28m : 19s</span>
+            </div>
+          </div>
+          <a href="catalog.html?deals=1" class="font-label text-label-lg text-primary hover:underline">See all deals</a>
+        </div>
+
+        <div id="flash-deals-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch"></div>
+      </section>
+
+      <!-- 4. BEST-SELLING & RECOMMENDED PRODUCTS -->
+      <section aria-labelledby="bestsellers-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-md">
+          <h2 id="bestsellers-heading" class="font-headline text-headline-md text-on-surface">Best-Selling Across Cameroon</h2>
+          <a href="catalog.html?sort=popularity" class="font-label text-label-lg text-primary hover:underline">View all</a>
+        </div>
+
+        <div id="bestsellers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch"></div>
+      </section>
+
+      <!-- 5. TOP-RATED VERIFIED SELLERS -->
+      <section aria-labelledby="sellers-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-md">
+          <h2 id="sellers-heading" class="font-headline text-headline-md text-on-surface">Top-Rated Verified Sellers</h2>
+          <a href="catalog.html" class="font-label text-label-lg text-primary hover:underline">Explore all stores</a>
+        </div>
+
+        <div id="top-sellers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch"></div>
+      </section>
+
+      <!-- 6. PROMOTIONAL SELLER BANNER -->
+      <section id="register-seller" aria-label="Seller Onboarding Promotion" class="relative rounded-md overflow-hidden bg-primary border border-outline-variant grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <div class="lg:col-span-7 p-gutter-xl flex flex-col justify-center items-start gap-gutter-md">
+          <span class="font-label text-label-md text-secondary">FOR CAMEROONIAN BUSINESSES</span>
+          <h2 class="font-headline text-headline-lg text-on-primary text-balance">
+            Shop Smarter. Sell Easier. Pay Securely.
+          </h2>
+          <p class="font-body text-body-md text-on-primary-container max-w-prose text-pretty">
+            Register your verified business on LUNGOBAY, reach shoppers in all 10 regions, and receive automated payouts via MTN Mobile Money or Orange Money upon delivery confirmation.
+          </p>
+          <a href="seller-register.html" class="inline-flex items-center justify-center gap-gutter-sm bg-secondary text-on-secondary font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:brightness-95 transition-colors duration-state-change">
+            <span>Register Your Store</span>
+          </a>
+        </div>
+        <div class="lg:col-span-5 min-h-[220px]">
+          <img src="assets/images/seller-banner.jpg" alt="Verified LUNGOBAY business owner preparing a customer order" class="w-full h-full object-cover">
+        </div>
+      </section>
+
+      <!-- 7. CUSTOMER PROTECTION & SECURE PAYMENT SECTION -->
+      <section aria-labelledby="protection-heading" class="bg-surface border border-outline-variant rounded-md p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+        <div class="lg:col-span-7 flex items-start gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shield_lock</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="protection-heading" class="font-headline text-headline-sm text-on-surface">
+              LUNGOBAY Escrow Buyer Protection
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              Your payment is protected through our buyer-protection process. Sellers receive payouts only after successful delivery confirmation or applicable dispute resolution.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-gutter-sm lg:items-end">
+          <span class="font-label text-label-md text-on-surface-variant">Supported Payment Methods</span>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="font-label text-label-md bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-xs rounded-sm border border-outline-variant">MTN Mobile Money</span>
+            <span class="font-label text-label-md bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-xs rounded-sm border border-outline-variant">Orange Money</span>
+            <span class="font-label text-label-md bg-surface-container text-on-surface px-gutter-md py-gutter-xs rounded-sm border border-outline-variant">Visa</span>
+            <span class="font-label text-label-md bg-surface-container text-on-surface px-gutter-md py-gutter-xs rounded-sm border border-outline-variant">Mastercard</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="app-footer"></footer>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function initHomepage() {
+      const store = window.LungobayStore;
+      const ui = window.LungobayUI;
+
+      ui.renderHeader();
+      ui.renderFooter();
+
+      const catGrid = document.getElementById('popular-categories-grid');
+      if (catGrid) {
+        catGrid.innerHTML = store.CATEGORIES.slice(0, 4)
+          .map(
+            (c) => `
+          <a href="catalog.html?category=${encodeURIComponent(c.id)}" class="card-lift bg-surface border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-sm hover:border-primary h-full">
+            <div class="bg-surface-container-low rounded-sm h-36 overflow-hidden">
+              <img src="${ui.escapeHtml(c.image)}" alt="${ui.escapeHtml(c.label)}" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface">${ui.escapeHtml(c.label)}</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">${ui.escapeHtml(c.countLabel)}</p>
+            </div>
+          </a>
+        `
+          )
+          .join('');
+      }
+
+      function renderProductSections() {
+        const products = store.getState().products;
+        const flashProducts = products.filter((p) => p.isFlashDeal).slice(0, 4);
+        const bestSellers = products.filter((p) => p.isBestSeller).slice(0, 4);
+
+        const flashGrid = document.getElementById('flash-deals-grid');
+        if (flashGrid) {
+          flashGrid.innerHTML = flashProducts.map((p) => ui.renderProductCard(p)).join('');
+          ui.bindProductCardEvents(flashGrid);
+        }
+
+        const bestGrid = document.getElementById('bestsellers-grid');
+        if (bestGrid) {
+          bestGrid.innerHTML = bestSellers.map((p) => ui.renderProductCard(p)).join('');
+          ui.bindProductCardEvents(bestGrid);
+        }
+      }
+
+      function renderTopSellers() {
+        const sellers = store.getState().sellers.slice(0, 4);
+        const sellersGrid = document.getElementById('top-sellers-grid');
+        if (!sellersGrid) return;
+        sellersGrid.innerHTML = sellers
+          .map(
+            (s) => `
+          <a href="catalog.html?seller=${encodeURIComponent(s.name)}" class="card-lift bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm hover:border-primary h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-title-md">${ui.escapeHtml(s.initials)}</div>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+                <span>Verified</span>
+              </span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-md text-on-surface">${ui.escapeHtml(s.name)}</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">${ui.escapeHtml(s.location)} &bull; ${ui.escapeHtml(s.specialty)}</p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+              <span class="font-label text-label-sm text-on-surface tabular-nums">${s.rating.toFixed(1)} &#9733; (${s.reviewsCount.toLocaleString()} reviews)</span>
+              <span class="font-label text-label-sm text-primary">Visit Store</span>
+            </div>
+          </a>
+        `
+          )
+          .join('');
+      }
+
+      renderProductSections();
+      renderTopSellers();
+
+      let secondsLeft = 4 * 3600 + 28 * 60 + 19;
+      const countdownEl = document.getElementById('flash-countdown');
+      if (countdownEl) {
+        setInterval(() => {
+          if (secondsLeft <= 0) return;
+          secondsLeft -= 1;
+          const h = String(Math.floor(secondsLeft / 3600)).padStart(2, '0');
+          const m = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, '0');
+          const s = String(secondsLeft % 60).padStart(2, '0');
+          countdownEl.textContent = `${h}h : ${m}m : ${s}s`;
+        }, 1000);
+      }
+    })();
+  </script>
+</body>
+</html>

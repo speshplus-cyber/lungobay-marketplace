@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — LUNGOBAY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header id="app-header"></header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col gap-gutter-xl">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs text-on-surface-variant">
+        <a href="index.html" class="font-body text-body-sm hover:text-primary">Home</a>
+        <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+        <a id="bc-category" href="catalog.html" class="font-body text-body-sm hover:text-primary">Category</a>
+        <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+        <span id="bc-title" class="font-label text-label-sm text-on-surface">Product</span>
+      </nav>
+
+      <!-- PRODUCT HERO: GALLERY + DETAILS + BUY BOX -->
+      <section class="bg-surface border border-outline-variant rounded p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left: Image Gallery (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div class="relative bg-surface-container-low rounded border border-outline-variant overflow-hidden h-80 lg:h-96 flex items-center justify-center">
+            <img id="main-product-img" src="assets/images/product_details.png" alt="Product photo" class="w-full h-full object-cover">
+            <span id="discount-badge" class="font-label text-label-sm bg-error text-on-error px-gutter-sm py-gutter-xs rounded-sm absolute top-3 left-3 tabular-nums"></span>
+          </div>
+          <div id="gallery-thumbs" class="grid grid-cols-4 gap-gutter-sm"></div>
+        </div>
+
+        <!-- Middle: Product Details & Specifications (4 cols) -->
+        <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+                <span>Verified Seller</span>
+              </span>
+              <span id="stock-label" class="font-label text-label-sm text-tertiary"></span>
+            </div>
+
+            <h1 id="prod-title" class="font-headline text-headline-md text-on-surface text-balance"></h1>
+
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-secondary text-body-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+              <span id="prod-rating" class="font-label text-label-md text-on-surface tabular-nums"></span>
+              <a href="#reviews" id="prod-review-link" class="font-body text-body-sm text-primary hover:underline tabular-nums"></a>
+            </div>
+          </div>
+
+          <!-- Price Block -->
+          <div class="py-gutter-sm border-y border-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-baseline gap-gutter-sm flex-wrap">
+              <span id="prod-price" class="font-mono text-headline-lg text-on-surface tabular-nums"></span>
+              <span id="prod-original-price" class="font-body text-body-md text-on-surface-variant line-through tabular-nums"></span>
+            </div>
+            <span id="prod-savings-line" class="font-body text-body-sm text-tertiary"></span>
+          </div>
+
+          <!-- Description -->
+          <p id="prod-description" class="font-body text-body-md text-on-surface-variant text-pretty"></p>
+
+          <!-- Key Specifications -->
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-sm text-on-surface">Key Specifications</h2>
+            <dl id="prod-specs" class="grid grid-cols-2 gap-y-gutter-xs gap-x-gutter-md bg-surface-container-low p-gutter-sm rounded"></dl>
+          </div>
+        </div>
+
+        <!-- Right: Buy Box, Seller Profile & LUNGOBAY Buyer Protection (3 cols) -->
+        <aside class="lg:col-span-3 flex flex-col gap-gutter-md">
+          <div class="border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md bg-surface-container-low">
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="delivery-city-label" class="font-label text-label-md text-on-surface">Delivery to Douala</span>
+              <span id="delivery-eta-label" class="font-body text-body-sm text-on-surface-variant">Estimated arrival: Tomorrow, 10 Dec (Free)</span>
+            </div>
+
+            <!-- Quantity Selector -->
+            <div class="flex items-center justify-between">
+              <label for="qty-select" class="font-label text-label-md text-on-surface">Quantity</label>
+              <select id="qty-select" class="rounded-sm border-outline-variant font-mono text-mono-sm text-on-surface py-gutter-xs px-gutter-sm">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col gap-gutter-sm">
+              <button type="button" id="add-cart-btn" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-secondary text-on-secondary font-label text-label-lg py-gutter-sm px-gutter-md rounded hover:brightness-95">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_cart</span>
+                <span>Add to Cart</span>
+              </button>
+              <button type="button" id="buy-now-btn" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary font-label text-label-lg py-gutter-sm px-gutter-md rounded hover:bg-primary-container">
+                <span>Buy Now</span>
+              </button>
+              <button type="button" id="wishlist-btn" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-surface border border-outline-variant text-on-surface font-label text-label-md py-gutter-xs px-gutter-md rounded hover:border-primary">
+                <span id="wishlist-icon" class="material-symbols-outlined text-title-sm" aria-hidden="true">favorite</span>
+                <span id="wishlist-btn-label">Add to Wishlist</span>
+              </button>
+            </div>
+
+            <!-- Seller Profile -->
+            <div class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Sold &amp; Fulfilled by</span>
+              <div class="flex items-center justify-between">
+                <a id="seller-link" href="catalog.html" class="font-title text-title-sm text-on-surface hover:text-primary hover:underline"></a>
+                <span id="seller-rating-badge" class="font-label text-label-sm text-tertiary">4.9 &#9733;</span>
+              </div>
+              <span id="seller-meta" class="font-body text-body-sm text-on-surface-variant"></span>
+            </div>
+          </div>
+
+          <!-- LUNGOBAY BUYER PROTECTION PANEL -->
+          <div class="bg-tertiary-container border border-trust-green rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-on-tertiary-container text-headline-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shield_lock</span>
+              <h2 class="font-label text-label-md text-on-tertiary-container">LUNGOBAY BUYER PROTECTION</h2>
+            </div>
+            <p class="font-body text-body-sm text-on-tertiary-container text-pretty">
+              Your payment is protected. The seller receives payment after successful delivery confirmation or the applicable dispute-resolution process.
+            </p>
+            <div class="flex flex-wrap gap-gutter-xs pt-gutter-xs">
+              <span class="font-label text-label-sm bg-surface text-on-surface px-gutter-sm py-gutter-xs rounded-sm">MTN MoMo</span>
+              <span class="font-label text-label-sm bg-surface text-on-surface px-gutter-sm py-gutter-xs rounded-sm">Orange Money</span>
+              <span class="font-label text-label-sm bg-surface text-on-surface px-gutter-sm py-gutter-xs rounded-sm">Visa</span>
+              <span class="font-label text-label-sm bg-surface text-on-surface px-gutter-sm py-gutter-xs rounded-sm">Mastercard</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- CUSTOMER REVIEWS & Q&A -->
+      <section id="reviews" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <div class="lg:col-span-7 bg-surface border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 id="reviews-heading" class="font-headline text-headline-sm text-on-surface">Customer Reviews</h2>
+            <span class="font-label text-label-sm text-tertiary">Escrow Verified Buyers</span>
+          </div>
+          <div id="reviews-list" class="flex flex-col gap-gutter-md"></div>
+
+          <form id="review-form" class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-sm text-on-surface">Write a Customer Review</h3>
+            <div class="flex flex-col sm:flex-row gap-gutter-sm">
+              <select id="review-rating" aria-label="Rating" class="rounded-sm border-outline-variant font-label text-label-md text-on-surface">
+                <option value="5">5.0 &#9733; — Excellent</option>
+                <option value="4">4.0 &#9733; — Very Good</option>
+                <option value="3">3.0 &#9733; — Average</option>
+              </select>
+              <input id="review-text" type="text" required placeholder="Share your delivery &amp; product experience..." class="flex-1 rounded-sm border-outline-variant font-body text-body-sm text-on-surface">
+              <button type="submit" class="bg-primary text-on-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm hover:bg-primary-container">Post Review</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="lg:col-span-5 bg-surface border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-on-surface">Questions &amp; Answers</h2>
+          <div id="qa-list" class="flex flex-col gap-gutter-sm"></div>
+
+          <form id="qa-form" class="pt-gutter-sm border-t border-outline-variant flex gap-gutter-sm">
+            <input id="qa-input" type="text" required placeholder="Ask the verified seller a question..." class="flex-1 rounded-sm border-outline-variant font-body text-body-sm text-on-surface">
+            <button type="submit" class="bg-secondary text-on-secondary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm hover:brightness-95">Ask</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer id="app-footer"></footer>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function initProductPage() {
+      const store = window.LungobayStore;
+      const ui = window.LungobayUI;
+      const params = new URLSearchParams(window.location.search);
+      const prodId = params.get('id') || 'probook-14';
+      const product = store.getProduct(prodId);
+
+      document.title = `${product.shortTitle} — LUNGOBAY`;
+      ui.renderHeader({ activeCategory: product.category });
+      ui.renderFooter();
+
+      const bcCat = document.getElementById('bc-category');
+      bcCat.textContent = product.category;
+      bcCat.href = `catalog.html?category=${encodeURIComponent(product.category)}`;
+      document.getElementById('bc-title').textContent = product.shortTitle;
+
+      const mainImg = document.getElementById('main-product-img');
+      mainImg.src = product.image;
+      mainImg.alt = product.title;
+
+      const badge = document.getElementById('discount-badge');
+      if (product.discountPct > 0) {
+        badge.textContent = `-${product.discountPct}% Flash Deal`;
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const galleryEl = document.getElementById('gallery-thumbs');
+      const images = product.gallery && product.gallery.length ? product.gallery : [product.image];
+      galleryEl.innerHTML = images
+        .map(
+          (src, idx) => `
+        <button type="button" data-gallery-src="${ui.escapeHtml(src)}" class="gallery-thumb ${idx === 0 ? 'border-2 border-primary' : 'border border-outline-variant hover:border-primary'} rounded-sm overflow-hidden h-16 bg-surface-container-low">
+          <img src="${ui.escapeHtml(src)}" alt="View ${idx + 1}" class="w-full h-full object-cover">
+        </button>
+      `
+        )
+        .join('');
+
+      galleryEl.querySelectorAll('.gallery-thumb').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          mainImg.src = btn.getAttribute('data-gallery-src');
+          galleryEl.querySelectorAll('.gallery-thumb').forEach((b) => {
+            b.className = 'gallery-thumb border border-outline-variant hover:border-primary rounded-sm overflow-hidden h-16 bg-surface-container-low';
+          });
+          btn.className = 'gallery-thumb border-2 border-primary rounded-sm overflow-hidden h-16 bg-surface-container-low';
+        });
+      });
+
+      document.getElementById('stock-label').textContent = `In Stock (${product.stockCount} left)`;
+      document.getElementById('prod-title').textContent = product.title;
+      document.getElementById('prod-rating').textContent = product.rating.toFixed(1);
+      document.getElementById('prod-review-link').textContent = `(${product.reviewsCount} verified reviews)`;
+      document.getElementById('prod-price').textContent = store.formatFCFA(product.price);
+
+      const origEl = document.getElementById('prod-original-price');
+      if (product.originalPrice && product.originalPrice > product.price) {
+        origEl.textContent = store.formatFCFA(product.originalPrice);
+      } else {
+        origEl.classList.add('hidden');
+      }
+
+      const savings = product.originalPrice && product.originalPrice > product.price ? product.originalPrice - product.price : 0;
+      document.getElementById('prod-savings-line').textContent =
+        (savings ? `You save ${store.formatFCFA(savings)} • ` : '') +
+        (product.freeDelivery ? 'Free Delivery in Douala & Yaoundé' : `Delivery fee: ${store.formatFCFA(product.deliveryFee)}`);
+
+      document.getElementById('prod-description').textContent = product.description;
+
+      const specsEl = document.getElementById('prod-specs');
+      specsEl.innerHTML = Object.entries(product.specs || {})
+        .map(
+          ([k, v]) => `
+        <dt class="font-label text-label-sm text-on-surface-variant">${ui.escapeHtml(k)}</dt>
+        <dd class="font-body text-body-sm text-on-surface">${ui.escapeHtml(v)}</dd>
+      `
+        )
+        .join('');
+
+      const city = store.getState().selectedCity;
+      document.getElementById('delivery-city-label').textContent = `Delivery to ${city}`;
+      document.getElementById('delivery-eta-label').textContent = `Estimated arrival: 10 Dec 2026 (${product.freeDelivery ? 'Free' : store.formatFCFA(product.deliveryFee)})`;
+
+      const sellerLink = document.getElementById('seller-link');
+      sellerLink.textContent = product.sellerName;
+      sellerLink.href = `catalog.html?seller=${encodeURIComponent(product.sellerName)}`;
+      document.getElementById('seller-meta').textContent = product.sellerAddress;
+
+      function syncWishlistBtn() {
+        const wished = store.getState().wishlist.includes(product.id);
+        const icon = document.getElementById('wishlist-icon');
+        const label = document.getElementById('wishlist-btn-label');
+        if (wished) {
+          icon.classList.add('text-error');
+          icon.style.fontVariationSettings = "'FILL' 1";
+          label.textContent = 'Saved in Wishlist';
+        } else {
+          icon.classList.remove('text-error');
+          icon.style.fontVariationSettings = "'FILL' 0";
+          label.textContent = 'Add to Wishlist';
+        }
+      }
+      syncWishlistBtn();
+
+      document.getElementById('wishlist-btn').addEventListener('click', () => {
+        const added = store.toggleWishlist(product.id);
+        syncWishlistBtn();
+        ui.showToast(added ? 'Added to your wishlist' : 'Removed from wishlist', added ? 'success' : 'info');
+      });
+
+      document.getElementById('add-cart-btn').addEventListener('click', () => {
+        const qty = Number(document.getElementById('qty-select').value || 1);
+        store.addToCart(product.id, qty);
+        ui.updateCartBadges();
+        ui.showToast(`Added ${qty} × ${product.shortTitle} to cart`, 'success', 'View Cart', () => ui.openCartDrawer());
+      });
+
+      document.getElementById('buy-now-btn').addEventListener('click', () => {
+        const qty = Number(document.getElementById('qty-select').value || 1);
+        window.location.href = `checkout.html?buynow=${encodeURIComponent(product.id)}&qty=${qty}`;
+      });
+
+      function renderReviewsAndQA() {
+        const latest = store.getProduct(product.id);
+        document.getElementById('reviews-heading').textContent = `Customer Reviews (${latest.reviewsCount})`;
+        document.getElementById('prod-review-link').textContent = `(${latest.reviewsCount} verified reviews)`;
+
+        const revList = document.getElementById('reviews-list');
+        if (!latest.reviews.length) {
+          revList.innerHTML = `<p class="font-body text-body-sm text-on-surface-variant">No written reviews yet. Be the first verified buyer to review this item.</p>`;
+        } else {
+          revList.innerHTML = latest.reviews
+            .map(
+              (r, idx) => `
+            <article class="${idx < latest.reviews.length - 1 ? 'pb-gutter-md border-b border-outline-variant' : ''} flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-sm text-on-surface">${ui.escapeHtml(r.author)}</span>
+                <span class="font-label text-label-sm text-tertiary">Verified Purchase</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-secondary text-body-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+                <span class="font-label text-label-sm text-on-surface tabular-nums">${Number(r.rating).toFixed(1)}</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant">${ui.escapeHtml(r.text)}</p>
+            </article>
+          `
+            )
+            .join('');
+        }
+
+        const qaList = document.getElementById('qa-list');
+        if (!latest.qa.length) {
+          qaList.innerHTML = `<p class="font-body text-body-sm text-on-surface-variant">Ask ${ui.escapeHtml(latest.sellerName)} about sizing, warranty, or delivery timelines.</p>`;
+        } else {
+          qaList.innerHTML = latest.qa
+            .map(
+              (item, idx) => `
+            <div class="flex flex-col gap-gutter-xs ${idx < latest.qa.length - 1 ? 'pb-gutter-sm border-b border-outline-variant' : ''}">
+              <span class="font-title text-title-sm text-on-surface">Q: ${ui.escapeHtml(item.q)}</span>
+              <span class="font-body text-body-sm text-on-surface-variant">A: ${ui.escapeHtml(item.a)}</span>
+            </div>
+          `
+            )
+            .join('');
+        }
+      }
+
+      renderReviewsAndQA();
+
+      document.getElementById('review-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const rating = document.getElementById('review-rating').value;
+        const text = document.getElementById('review-text').value;
+        store.addProductReview(product.id, null, rating, text);
+        document.getElementById('review-text').value = '';
+        renderReviewsAndQA();
+        ui.showToast('Thank you! Your verified review has been published.');
+      });
+
+      document.getElementById('qa-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = document.getElementById('qa-input').value;
+        store.addProductQuestion(product.id, q);
+        document.getElementById('qa-input').value = '';
+        renderReviewsAndQA();
+        ui.showToast(`Question sent to ${product.sellerName}`);
+      });
+    })();
+  </script>
+</body>
+</html>

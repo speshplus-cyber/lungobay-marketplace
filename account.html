@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Account Dashboard — LUNGOBAY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header id="app-header"></header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- CUSTOMER ACCOUNT SIDEBAR -->
+      <aside aria-label="Customer Account Navigation" class="lg:col-span-3 bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+          <div id="profile-initials" class="w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-title-md shrink-0">CN</div>
+          <div class="flex flex-col">
+            <span id="profile-name" class="font-title text-title-sm text-on-surface">Clarisse Ngono</span>
+            <span id="profile-city" class="font-body text-body-sm text-on-surface-variant">Bonapriso, Douala</span>
+          </div>
+        </div>
+
+        <nav id="account-nav" class="flex flex-col gap-gutter-xs"></nav>
+      </aside>
+
+      <!-- DASHBOARD MAIN PANEL -->
+      <section aria-labelledby="dashboard-heading" class="lg:col-span-9 flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 id="dashboard-heading" class="font-headline text-headline-lg text-on-surface">Account Overview</h1>
+            <p id="dashboard-subtitle" class="font-body text-body-md text-on-surface-variant">
+              Manage your orders, confirm deliveries to release escrow payments, and track shipments across Cameroon.
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-title-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified_user</span>
+            <span>Escrow Protection Active</span>
+          </span>
+        </div>
+
+        <div id="account-main-content" class="flex flex-col gap-gutter-lg"></div>
+      </section>
+    </main>
+
+    <footer id="app-footer"></footer>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function initAccountDashboard() {
+      const store = window.LungobayStore;
+      const ui = window.LungobayUI;
+      const params = new URLSearchParams(window.location.search);
+      let activeTab = params.get('tab') || 'overview';
+
+      ui.renderHeader({ activeAccount: true });
+      ui.renderFooter();
+
+      function renderSidebar() {
+        const state = store.getState();
+        const userOrders = state.orders.filter((o) => o.belongsToCurrentUser);
+        const activeDisputes = state.disputes.filter((d) => !d.adminStatus.includes('Refund') && !d.adminStatus.includes('Payout')).length;
+        const unreadNotifs = state.customer.notifications.filter((n) => n.unread).length;
+
+        document.getElementById('profile-initials').textContent = state.customer.initials;
+        document.getElementById('profile-name').textContent = state.customer.name;
+        document.getElementById('profile-city').textContent = state.selectedCity + ', Cameroon';
+
+        const navItems = [
+          { id: 'overview', icon: 'dashboard', label: 'Overview' },
+          { id: 'orders', icon: 'inventory_2', label: 'My Orders', count: userOrders.length },
+          { id: 'tracking', icon: 'local_shipping', label: 'Track Packages' },
+          { id: 'wishlist', icon: 'favorite', label: 'My Wishlist', count: state.wishlist.length },
+          { id: 'addresses', icon: 'home_pin', label: 'Saved Addresses' },
+          { id: 'payments', icon: 'receipt_long', label: 'Payment History' },
+          { id: 'returns', icon: 'assignment_return', label: 'Returns and Refunds' },
+          { id: 'disputes', icon: 'shield_lock', label: 'Disputes & Protection', count: activeDisputes, greenIcon: true },
+          { id: 'notifications', icon: 'notifications', label: 'Notifications', count: unreadNotifs || undefined },
+          { id: 'settings', icon: 'settings', label: 'Account Settings' }
+        ];
+
+        const navEl = document.getElementById('account-nav');
+        navEl.innerHTML =
+          navItems
+            .map((it) => {
+              const active = activeTab === it.id;
+              return `
+            <button type="button" data-acc-tab="${it.id}" class="w-full flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded ${active ? 'bg-primary text-on-primary' : 'text-on-surface hover:bg-surface-container-low'} font-label text-label-md transition-colors duration-state-change text-left">
+              <span class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined ${active ? 'text-secondary' : it.greenIcon ? 'text-trust-green' : 'text-on-surface-variant'} text-title-md" aria-hidden="true">${it.icon}</span>
+                <span>${ui.escapeHtml(it.label)}</span>
+              </span>
+              ${it.count !== undefined ? `<span class="font-label text-label-sm ${active ? 'bg-secondary text-on-secondary' : 'bg-surface-container text-on-surface'} px-gutter-sm py-gutter-xs rounded-full tabular-nums">${it.count}</span>` : ''}
+            </button>
+          `;
+            })
+            .join('') +
+          `<div class="pt-gutter-sm mt-gutter-xs border-t border-outline-variant">
+            <a href="index.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-error hover:bg-error-container font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+              <span>Back to Storefront</span>
+            </a>
+          </div>`;
+
+        navEl.querySelectorAll('[data-acc-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeTab = btn.getAttribute('data-acc-tab');
+            renderSidebar();
+            renderContent();
+          });
+        });
+      }
+
+      function renderOrderCard(order) {
+        const isCompleted = order.status === 'Completed';
+        const isAwaitingConfirm = order.status === 'Delivered — Awaiting Confirmation';
+        const isDisputed = order.status.includes('Disputed') || order.status === 'Refunded';
+
+        const statusClass = isCompleted
+          ? 'bg-tertiary-container text-on-tertiary-container'
+          : isAwaitingConfirm
+            ? 'bg-secondary-container text-on-secondary-container'
+            : isDisputed
+              ? 'bg-error-container text-on-error-container'
+              : 'bg-primary text-on-primary';
+
+        return `
+          <article class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums">Order ${ui.escapeHtml(order.id)}</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Placed ${ui.escapeHtml(order.placedDate)} &bull; ${ui.escapeHtml(order.sellerName)}</span>
+              </div>
+              <span class="font-label text-label-sm ${statusClass} px-gutter-sm py-gutter-xs rounded-full">${ui.escapeHtml(order.status)}</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <img src="${ui.escapeHtml(order.image)}" alt="${ui.escapeHtml(order.productTitle)}" class="w-20 h-20 rounded-sm object-cover bg-surface-container-low border border-outline-variant shrink-0">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-on-surface">${ui.escapeHtml(order.productTitle)}</h3>
+                  <span class="font-mono text-mono-md text-on-surface tabular-nums">${store.formatFCFA(order.amount)}</span>
+                  <div class="flex flex-wrap items-center gap-gutter-sm">
+                    <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm ${isCompleted ? 'text-on-surface-variant' : 'text-tertiary'}">
+                      <span class="material-symbols-outlined text-body-sm ${isCompleted ? 'text-trust-green' : ''}" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">${isCompleted ? 'check_circle' : 'lock'}</span>
+                      ${ui.escapeHtml(order.escrowState)}
+                    </span>
+                    <span class="font-body text-body-sm text-on-surface-variant">&bull; ${order.deliveredDate ? 'Delivered ' + ui.escapeHtml(order.deliveredDate) : 'Est. ' + ui.escapeHtml(order.expectedDelivery)}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+                ${
+                  isAwaitingConfirm
+                    ? `<button type="button" data-confirm-order="${ui.escapeHtml(order.id)}" class="inline-flex items-center justify-center gap-gutter-xs bg-secondary text-on-secondary font-label text-label-md px-gutter-md py-gutter-sm rounded hover:brightness-95">
+                        <span class="material-symbols-outlined text-title-sm" aria-hidden="true">check_circle</span>
+                        <span>Confirm Delivery</span>
+                      </button>`
+                    : ''
+                }
+                <a href="tracking.html?order=${encodeURIComponent(order.id)}" class="inline-flex items-center justify-center gap-gutter-xs bg-surface border border-outline-variant text-on-surface font-label text-label-md px-gutter-md py-gutter-sm rounded hover:border-primary">
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">local_shipping</span>
+                  <span>Track Order</span>
+                </a>
+                ${
+                  !isCompleted && !isDisputed
+                    ? `<a href="disputes.html?order=${encodeURIComponent(order.id)}" class="inline-flex items-center justify-center gap-gutter-xs bg-surface-container text-on-surface font-label text-label-sm px-gutter-sm py-gutter-sm rounded hover:border-primary border border-outline-variant">Report Issue</a>`
+                    : ''
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderContent() {
+        const state = store.getState();
+        const userOrders = state.orders.filter((o) => o.belongsToCurrentUser);
+        const pendingCount = userOrders.filter((o) => !['Completed', 'Refunded'].includes(o.status)).length;
+        const deliveredCount = userOrders.filter((o) => o.status === 'Completed' || o.status.includes('Delivered')).length;
+        const activeDisputesCount = state.disputes.filter((d) => !d.adminStatus.includes('Refund') && !d.adminStatus.includes('Payout')).length;
+
+        const heading = document.getElementById('dashboard-heading');
+        const container = document.getElementById('account-main-content');
+
+        if (activeTab === 'overview') {
+          heading.textContent = 'Account Overview';
+          container.innerHTML = `
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+              <article class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface-variant">Total Orders</span>
+                  <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">shopping_bag</span>
+                </div>
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums">${userOrders.length}</span>
+              </article>
+              <article class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface-variant">Active Escrow Orders</span>
+                  <span class="material-symbols-outlined text-warning text-headline-sm" aria-hidden="true">local_shipping</span>
+                </div>
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums">${pendingCount}</span>
+              </article>
+              <article class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface-variant">Delivered Orders</span>
+                  <span class="material-symbols-outlined text-trust-green text-headline-sm" aria-hidden="true">check_circle</span>
+                </div>
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums">${deliveredCount}</span>
+              </article>
+              <article class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface-variant">Active Disputes</span>
+                  <span class="material-symbols-outlined text-error text-headline-sm" aria-hidden="true">gavel</span>
+                </div>
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums">${activeDisputesCount}</span>
+              </article>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-baseline justify-between gap-gutter-md">
+                <h2 class="font-headline text-headline-sm text-on-surface">Recent Orders</h2>
+                <button type="button" id="view-all-orders-link" class="font-label text-label-lg text-primary hover:underline">View all ${userOrders.length} orders</button>
+              </div>
+              ${userOrders.slice(0, 4).map(renderOrderCard).join('')}
+            </div>
+          `;
+          document.getElementById('view-all-orders-link')?.addEventListener('click', () => {
+            activeTab = 'orders';
+            renderSidebar();
+            renderContent();
+          });
+        } else if (activeTab === 'orders' || activeTab === 'tracking') {
+          heading.textContent = activeTab === 'tracking' ? 'Track Packages' : 'My Orders';
+          container.innerHTML = `<div class="flex flex-col gap-gutter-md">${userOrders.map(renderOrderCard).join('')}</div>`;
+        } else if (activeTab === 'wishlist') {
+          heading.textContent = 'My Wishlist';
+          const wishedProducts = state.wishlist.map((id) => store.getProduct(id)).filter(Boolean);
+          container.innerHTML = wishedProducts.length
+            ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">${wishedProducts.map((p) => ui.renderProductCard(p, { compact: true })).join('')}</div>`
+            : `<div class="bg-surface border border-outline-variant rounded p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+                <p class="font-body text-body-md text-on-surface-variant">Your wishlist is currently empty.</p>
+                <a href="catalog.html" class="bg-secondary text-on-secondary font-label text-label-md px-gutter-lg py-gutter-sm rounded">Discover Products</a>
+              </div>`;
+          ui.bindProductCardEvents(container);
+        } else if (activeTab === 'addresses') {
+          heading.textContent = 'Saved Addresses';
+          container.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              ${state.customer.savedAddresses
+                .map(
+                  (a) => `
+                <article class="bg-surface border ${a.isDefault ? 'border-primary' : 'border-outline-variant'} rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+                  <div>
+                    <div class="flex items-center justify-between gap-gutter-sm">
+                      <h3 class="font-title text-title-sm text-on-surface">${ui.escapeHtml(a.label)}</h3>
+                      ${a.isDefault ? '<span class="font-label text-label-sm bg-tertiary-container text-on-tertiary-container px-gutter-sm py-gutter-xs rounded-full">Default</span>' : ''}
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface mt-gutter-xs">${ui.escapeHtml(a.recipient)} &bull; ${ui.escapeHtml(a.phone)}</p>
+                    <p class="font-body text-body-sm text-on-surface-variant">${ui.escapeHtml(a.line)}</p>
+                  </div>
+                  ${!a.isDefault ? `<button type="button" data-default-addr="${ui.escapeHtml(a.id)}" class="self-start font-label text-label-sm text-primary hover:underline">Set as Default</button>` : ''}
+                </article>
+              `
+                )
+                .join('')}
+            </div>
+            <form id="add-addr-form" class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+              <h2 class="font-title text-title-md text-on-surface">Add New Delivery Address</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <input id="addr-lbl" type="text" required placeholder="Label (e.g. Family Home)" class="rounded-sm border-outline-variant font-body text-body-sm">
+                <input id="addr-str" type="text" required placeholder="Street / Quarter" class="rounded-sm border-outline-variant font-body text-body-sm">
+                <select id="addr-cty" class="rounded-sm border-outline-variant font-body text-body-sm">
+                  ${store.CITIES.map((c) => `<option value="${ui.escapeHtml(c.name)}">${ui.escapeHtml(c.name)}</option>`).join('')}
+                </select>
+              </div>
+              <button type="submit" class="self-start bg-secondary text-on-secondary font-label text-label-md px-gutter-lg py-gutter-sm rounded">Save Address</button>
+            </form>
+          `;
+          container.querySelectorAll('[data-default-addr]').forEach((b) => {
+            b.addEventListener('click', () => {
+              store.setDefaultAddress(b.getAttribute('data-default-addr'));
+              ui.showToast('Default delivery address updated');
+              renderSidebar();
+              renderContent();
+            });
+          });
+          document.getElementById('add-addr-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const label = document.getElementById('addr-lbl').value.trim();
+            const str = document.getElementById('addr-str').value.trim();
+            const city = document.getElementById('addr-cty').value;
+            store.addAddress({ label, line: `${str}, ${city}, Cameroon`, city });
+            ui.showToast(`Address "${label}" saved`);
+            renderSidebar();
+            renderContent();
+          });
+        } else if (activeTab === 'payments') {
+          heading.textContent = 'Payment History';
+          container.innerHTML = `
+            <div class="bg-surface border border-outline-variant rounded p-gutter-md overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline-variant text-on-surface-variant">
+                    <th class="py-gutter-sm pr-gutter-md font-label text-label-sm">Order</th>
+                    <th class="py-gutter-sm pr-gutter-md font-label text-label-sm">Reference</th>
+                    <th class="py-gutter-sm pr-gutter-md font-label text-label-sm">Method</th>
+                    <th class="py-gutter-sm pr-gutter-md font-label text-label-sm">Amount</th>
+                    <th class="py-gutter-sm font-label text-label-sm">Escrow State</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant">
+                  ${userOrders
+                    .map(
+                      (o) => `
+                    <tr>
+                      <td class="py-gutter-sm pr-gutter-md font-mono text-mono-sm">${ui.escapeHtml(o.id)}</td>
+                      <td class="py-gutter-sm pr-gutter-md font-mono text-mono-sm text-on-surface-variant">${ui.escapeHtml(o.paymentRef)}</td>
+                      <td class="py-gutter-sm pr-gutter-md font-body text-body-sm">${ui.escapeHtml(o.paymentMethod)}</td>
+                      <td class="py-gutter-sm pr-gutter-md font-mono text-mono-sm tabular-nums">${store.formatFCFA(o.amount)}</td>
+                      <td class="py-gutter-sm font-body text-body-sm text-tertiary">${ui.escapeHtml(o.escrowState)}</td>
+                    </tr>
+                  `
+                    )
+                    .join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        } else if (activeTab === 'returns' || activeTab === 'disputes') {
+          heading.textContent = activeTab === 'returns' ? 'Returns & Refunds' : 'Disputes & Buyer Protection';
+          container.innerHTML = `
+            <div class="flex flex-col gap-gutter-md">
+              ${state.disputes
+                .map(
+                  (d) => `
+                <article class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <span class="font-mono text-mono-sm text-on-surface">${ui.escapeHtml(d.id)} &bull; Order ${ui.escapeHtml(d.orderId)}</span>
+                    <span class="font-label text-label-sm bg-secondary-container text-on-secondary-container px-gutter-sm py-gutter-xs rounded-full">${ui.escapeHtml(d.adminStatus)}</span>
+                  </div>
+                  <p class="font-title text-title-sm text-on-surface">${ui.escapeHtml(d.reason)}</p>
+                  <p class="font-body text-body-sm text-on-surface-variant">${ui.escapeHtml(d.notes)}</p>
+                  <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+                    <span class="font-mono text-mono-sm text-tertiary tabular-nums">Escrow Amount: ${store.formatFCFA(d.amount)}</span>
+                    <a href="disputes.html" class="font-label text-label-sm text-primary hover:underline">Open Dispute Thread</a>
+                  </div>
+                </article>
+              `
+                )
+                .join('')}
+              <a href="disputes.html" class="self-start bg-secondary text-on-secondary font-label text-label-md px-gutter-lg py-gutter-sm rounded hover:brightness-95">
+                File New Buyer Protection Claim
+              </a>
+            </div>
+          `;
+        } else if (activeTab === 'notifications') {
+          heading.textContent = 'Notifications';
+          container.innerHTML = `
+            <div class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-sm text-on-surface">Recent Alerts</span>
+                <button type="button" id="mark-read-btn" class="font-label text-label-sm text-primary hover:underline">Mark all as read</button>
+              </div>
+              <div class="flex flex-col divide-y divide-outline-variant">
+                ${state.customer.notifications
+                  .map(
+                    (n) => `
+                  <div class="py-gutter-sm flex items-start justify-between gap-gutter-md">
+                    <div>
+                      <div class="font-title text-title-sm text-on-surface">${ui.escapeHtml(n.title)} ${n.unread ? '<span class="inline-block w-2 h-2 rounded-full bg-secondary ml-1"></span>' : ''}</div>
+                      <div class="font-body text-body-sm text-on-surface-variant">${ui.escapeHtml(n.text)}</div>
+                    </div>
+                    <span class="font-body text-body-sm text-on-surface-variant shrink-0">${ui.escapeHtml(n.time)}</span>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          `;
+          document.getElementById('mark-read-btn')?.addEventListener('click', () => {
+            store.markNotificationsRead();
+            renderSidebar();
+            renderContent();
+          });
+        } else if (activeTab === 'settings') {
+          heading.textContent = 'Account Settings';
+          container.innerHTML = `
+            <form id="settings-form" class="bg-surface border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md max-w-xl">
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="font-label text-label-md text-on-surface" for="set-name">Full Name</label>
+                <input id="set-name" type="text" value="${ui.escapeHtml(state.customer.name)}" class="rounded-sm border-outline-variant font-body text-body-md">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="font-label text-label-md text-on-surface" for="set-phone">Mobile Money / Contact Phone</label>
+                <input id="set-phone" type="tel" value="${ui.escapeHtml(state.customer.phone)}" class="rounded-sm border-outline-variant font-mono text-mono-sm">
+              </div>
+              <button type="submit" class="self-start bg-secondary text-on-secondary font-label text-label-md px-gutter-lg py-gutter-sm rounded">Save Profile Changes</button>
+            </form>
+          `;
+          document.getElementById('settings-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const c = store.getState().customer;
+            c.name = document.getElementById('set-name').value.trim() || c.name;
+            c.phone = document.getElementById('set-phone').value.trim() || c.phone;
+            localStorage.setItem('lungobay_platform_v2', JSON.stringify(store.getState()));
+            ui.showToast('Profile settings saved');
+            renderSidebar();
+          });
+        }
+
+        container.querySelectorAll('[data-confirm-order]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-confirm-order');
+            const updated = store.confirmDelivery(id);
+            if (updated) {
+              ui.showToast(`Delivery confirmed! Escrow released to ${updated.sellerName}.`);
+              renderSidebar();
+              renderContent();
+            }
+          });
+        });
+      }
+
+      renderSidebar();
+      renderContent();
+    })();
+  </script>
+</body>
+</html>

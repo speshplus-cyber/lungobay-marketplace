@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search &amp; Product Listings — LUNGOBAY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header id="app-header"></header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Breadcrumb & Results Toolbar -->
+      <div class="flex flex-col gap-gutter-sm">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs text-on-surface-variant">
+          <a href="index.html" class="font-body text-body-sm hover:text-primary">Home</a>
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+          <span id="breadcrumb-scope" class="font-body text-body-sm text-on-surface">All Verified Products</span>
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+          <span class="font-label text-label-sm text-on-surface">Search Results</span>
+        </nav>
+
+        <div class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h1 id="catalog-heading" class="font-headline text-headline-sm text-on-surface">
+              Marketplace Catalog
+            </h1>
+            <span id="results-count" class="font-body text-body-md text-on-surface-variant tabular-nums">
+              Showing 0 verified results
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <button type="button" id="mobile-filters-btn" class="lg:hidden inline-flex items-center gap-gutter-xs bg-surface-container text-on-surface font-label text-label-md px-gutter-md py-gutter-xs rounded border border-outline-variant">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">tune</span>
+              <span>Filters</span>
+            </button>
+
+            <div class="flex items-center gap-gutter-sm">
+              <label for="sort-select" class="font-label text-label-md text-on-surface-variant">Sort by</label>
+              <select id="sort-select" class="bg-surface border border-outline-variant rounded-sm font-body text-body-md text-on-surface py-gutter-xs pl-gutter-sm pr-gutter-xl focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="popularity">Popularity</option>
+                <option value="newest">Newest Arrivals</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Highest Rated</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR + 4-COLUMN PRODUCT GRID -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- SIDEBAR FILTERS -->
+        <aside id="filters-sidebar" aria-label="Product Filters" class="hidden lg:flex lg:col-span-3 flex-col gap-gutter-md bg-surface border border-outline-variant rounded p-gutter-md">
+          <div class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
+            <h2 class="font-title text-title-md text-on-surface">Filters</h2>
+            <button type="button" id="reset-filters-btn" class="font-label text-label-sm text-primary hover:underline">Clear all</button>
+          </div>
+
+          <!-- Category -->
+          <div class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline-variant">
+            <h3 class="font-title text-title-sm text-on-surface">Category</h3>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" name="filterGroup" value="Computers & Laptops" class="filter-input rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">Computers &amp; Laptops</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" name="filterGroup" value="Phones & Wearables" class="filter-input rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">Phones &amp; Wearables</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" name="filterGroup" value="TV & Home Audio" class="filter-input rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">TV &amp; Home Audio</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" name="filterGroup" value="Kitchen Appliances" class="filter-input rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">Kitchen Appliances</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" name="filterGroup" value="Fashion" class="filter-input rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">Fashion Collections</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" name="filterGroup" value="Beauty" class="filter-input rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">Beauty &amp; Personal Care</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" name="filterGroup" value="Home & Lifestyle" class="filter-input rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">Home &amp; Lifestyle</span>
+            </label>
+          </div>
+
+          <!-- Price Range (FCFA) -->
+          <div class="flex flex-col gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+            <h3 class="font-title text-title-sm text-on-surface">Price Range (FCFA)</h3>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <input id="min-price" type="number" placeholder="0" aria-label="Minimum price in FCFA" class="w-full rounded-sm border-outline-variant font-mono text-mono-sm text-on-surface px-gutter-sm py-gutter-xs tabular-nums">
+              <input id="max-price" type="number" placeholder="500000" aria-label="Maximum price in FCFA" class="w-full rounded-sm border-outline-variant font-mono text-mono-sm text-on-surface px-gutter-sm py-gutter-xs tabular-nums">
+            </div>
+          </div>
+
+          <!-- Seller Location -->
+          <div class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline-variant">
+            <h3 class="font-title text-title-sm text-on-surface">Seller Location</h3>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" name="location" value="Douala (Littoral)" class="filter-input rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">Douala (Littoral)</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" name="location" value="Yaoundé (Centre)" class="filter-input rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">Yaoundé (Centre)</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" name="location" value="Bafoussam (West)" class="filter-input rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">Bafoussam (West)</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" name="location" value="Limbe & Kribi" class="filter-input rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">Limbe &amp; Kribi</span>
+            </label>
+          </div>
+
+          <!-- Brand -->
+          <div class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline-variant">
+            <h3 class="font-title text-title-sm text-on-surface">Brand</h3>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" name="brand" value="Samsung" class="filter-input rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">Samsung</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" name="brand" value="HP & ProBook" class="filter-input rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">HP &amp; ProBook</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" name="brand" value="Hisense" class="filter-input rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">Hisense</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" name="brand" value="Binatone" class="filter-input rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">Binatone</span>
+            </label>
+          </div>
+
+          <!-- Seller Rating -->
+          <div class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline-variant">
+            <h3 class="font-title text-title-sm text-on-surface">Seller Rating</h3>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="radio" name="ratingMin" value="0" checked class="filter-input border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">All Verified Sellers</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="radio" name="ratingMin" value="4.8" class="filter-input border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">4.8 &#9733; &amp; above</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="radio" name="ratingMin" value="4.5" class="filter-input border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">4.5 &#9733; &amp; above</span>
+            </label>
+          </div>
+
+          <!-- Condition & Availability -->
+          <div class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline-variant">
+            <h3 class="font-title text-title-sm text-on-surface">Condition &amp; Availability</h3>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" name="condition" value="Brand New" class="filter-input rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">Brand New</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" name="condition" value="Certified Refurbished" class="filter-input rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">Certified Refurbished</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input id="filter-instock" type="checkbox" checked class="filter-input rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">In Stock Only</span>
+            </label>
+          </div>
+
+          <!-- Delivery Options -->
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-sm text-on-surface">Delivery Options</h3>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input id="filter-free-delivery" type="checkbox" class="filter-input rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">Free Delivery</span>
+            </label>
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input id="filter-sameday" type="checkbox" class="filter-input rounded-sm border-outline text-primary focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface">Same-Day Douala / Yaoundé</span>
+            </label>
+          </div>
+        </aside>
+
+        <!-- PRODUCT GRID (4 COLUMNS DESKTOP) -->
+        <section aria-label="Search Results Grid" class="lg:col-span-9 flex flex-col gap-gutter-lg">
+          <div id="active-filter-chips" class="hidden flex-wrap items-center gap-gutter-xs"></div>
+
+          <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch"></div>
+
+          <div id="empty-results" class="hidden bg-surface border border-outline-variant rounded p-gutter-xl text-center flex-col items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-outline text-display-lg" aria-hidden="true">search_off</span>
+            <h2 class="font-headline text-headline-sm text-on-surface">No matching products found</h2>
+            <p class="font-body text-body-md text-on-surface-variant max-w-md">Try clearing a few filters or searching for another product, brand, or verified Cameroonian store.</p>
+            <button type="button" id="empty-reset-btn" class="bg-secondary text-on-secondary font-label text-label-md px-gutter-lg py-gutter-sm rounded">Reset All Filters</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="app-footer"></footer>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function initCatalog() {
+      const store = window.LungobayStore;
+      const ui = window.LungobayUI;
+      const params = new URLSearchParams(window.location.search);
+
+      let searchQuery = params.get('q') || '';
+      let categoryParam = params.get('category') || '';
+      let sellerParam = params.get('seller') || '';
+      let dealsOnly = params.get('deals') === '1';
+      let sortBy = params.get('sort') || 'popularity';
+
+      ui.renderHeader({ activeCategory: categoryParam, searchValue: searchQuery });
+      ui.renderFooter();
+
+      const sortSelect = document.getElementById('sort-select');
+      if (sortSelect) sortSelect.value = sortBy;
+
+      window.onCatalogSearch = function (q) {
+        searchQuery = q;
+        applyFilters();
+      };
+
+      function getCheckedValues(name) {
+        return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map((el) => el.value);
+      }
+
+      function applyFilters() {
+        const allProducts = store.getState().products;
+        const selectedGroups = getCheckedValues('filterGroup');
+        const selectedLocations = getCheckedValues('location');
+        const selectedBrands = getCheckedValues('brand');
+        const selectedConditions = getCheckedValues('condition');
+        const minRating = Number(document.querySelector('input[name="ratingMin"]:checked')?.value || 0);
+        const minPrice = Number(document.getElementById('min-price')?.value || 0);
+        const maxPriceRaw = document.getElementById('max-price')?.value;
+        const maxPrice = maxPriceRaw ? Number(maxPriceRaw) : Infinity;
+        const inStockOnly = document.getElementById('filter-instock')?.checked;
+        const freeDeliveryOnly = document.getElementById('filter-free-delivery')?.checked;
+        const sameDayOnly = document.getElementById('filter-sameday')?.checked;
+
+        let filtered = allProducts.filter((p) => {
+          if (dealsOnly && !p.isFlashDeal && !p.discountPct) return false;
+          if (categoryParam && p.category !== categoryParam) return false;
+          if (sellerParam && !p.sellerName.toLowerCase().includes(sellerParam.toLowerCase())) return false;
+          if (searchQuery) {
+            const q = searchQuery.toLowerCase();
+            const hay = `${p.title} ${p.brand} ${p.sellerName} ${p.category} ${p.filterGroup}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          if (selectedGroups.length && !selectedGroups.includes(p.filterGroup)) return false;
+          if (selectedLocations.length && !selectedLocations.includes(p.sellerLocation)) return false;
+          if (selectedBrands.length && !selectedBrands.includes(p.brand)) return false;
+          if (selectedConditions.length && !selectedConditions.includes(p.condition)) return false;
+          if (p.rating < minRating) return false;
+          if (p.price < minPrice || p.price > maxPrice) return false;
+          if (inStockOnly && !p.inStock) return false;
+          if (freeDeliveryOnly && !p.freeDelivery) return false;
+          if (sameDayOnly && !p.sameDayEligible) return false;
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          if (sortBy === 'price-asc') return a.price - b.price;
+          if (sortBy === 'price-desc') return b.price - a.price;
+          if (sortBy === 'rating') return b.rating - a.rating;
+          if (sortBy === 'newest') return b.createdAt.localeCompare(a.createdAt);
+          return b.popularity - a.popularity;
+        });
+
+        const heading = document.getElementById('catalog-heading');
+        const scope = document.getElementById('breadcrumb-scope');
+        const titleText = searchQuery
+          ? `Results for "${searchQuery}"`
+          : sellerParam
+            ? `Store: ${sellerParam}`
+            : dealsOnly
+              ? 'Flash Deals & Savings'
+              : categoryParam || 'All Verified Products';
+        if (heading) heading.textContent = titleText;
+        if (scope) scope.textContent = titleText;
+
+        const countEl = document.getElementById('results-count');
+        if (countEl) {
+          countEl.textContent = `Showing ${filtered.length} of ${allProducts.length} verified products`;
+        }
+
+        const grid = document.getElementById('product-grid');
+        const empty = document.getElementById('empty-results');
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          empty.classList.add('flex');
+        } else {
+          empty.classList.add('hidden');
+          empty.classList.remove('flex');
+          grid.innerHTML = filtered.map((p) => ui.renderProductCard(p, { compact: true })).join('');
+          ui.bindProductCardEvents(grid);
+        }
+      }
+
+      function resetAllFilters() {
+        searchQuery = '';
+        categoryParam = '';
+        sellerParam = '';
+        dealsOnly = false;
+        const searchInput = document.getElementById('global-search-input');
+        if (searchInput) searchInput.value = '';
+        document.querySelectorAll('#filters-sidebar input[type="checkbox"]').forEach((cb) => {
+          cb.checked = cb.id === 'filter-instock';
+        });
+        document.querySelectorAll('input[name="ratingMin"]').forEach((r) => {
+          r.checked = r.value === '0';
+        });
+        document.getElementById('min-price').value = '';
+        document.getElementById('max-price').value = '';
+        window.history.replaceState({}, '', 'catalog.html');
+        applyFilters();
+      }
+
+      document.querySelectorAll('.filter-input').forEach((el) => {
+        el.addEventListener('change', applyFilters);
+        if (el.type === 'number') el.addEventListener('input', applyFilters);
+      });
+      document.getElementById('min-price')?.addEventListener('input', applyFilters);
+      document.getElementById('max-price')?.addEventListener('input', applyFilters);
+
+      sortSelect?.addEventListener('change', (e) => {
+        sortBy = e.target.value;
+        applyFilters();
+      });
+
+      document.getElementById('reset-filters-btn')?.addEventListener('click', resetAllFilters);
+      document.getElementById('empty-reset-btn')?.addEventListener('click', resetAllFilters);
+
+      document.getElementById('mobile-filters-btn')?.addEventListener('click', () => {
+        const sb = document.getElementById('filters-sidebar');
+        sb.classList.toggle('hidden');
+        sb.classList.toggle('flex');
+      });
+
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>

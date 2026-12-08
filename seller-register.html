@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Registration &amp; Business Verification — LUNGOBAY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- ONBOARDING HEADER -->
+    <header class="bg-primary text-on-primary border-b border-primary-container">
+      <div class="max-w-5xl mx-auto px-gutter-md lg:px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="index.html" class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-secondary text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">storefront</span>
+          <span class="font-headline text-headline-sm">
+            <span class="text-on-primary">LUNGO</span><span class="text-secondary">BAY</span>
+          </span>
+        </a>
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-label text-label-md text-secondary">Seller Onboarding &amp; Business Verification</span>
+          <a href="seller.html" class="hidden sm:inline font-label text-label-sm text-on-primary-container hover:text-on-primary">Seller Central</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- 5-Step Progress Bar -->
+      <ol aria-label="Seller Registration Steps" class="bg-surface border border-outline-variant rounded p-gutter-md grid grid-cols-1 sm:grid-cols-5 gap-gutter-sm">
+        <li class="flex items-center gap-gutter-xs">
+          <span class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label text-label-sm">1</span>
+          <span class="font-label text-label-sm text-on-surface">Account &amp; OTP</span>
+        </li>
+        <li class="flex items-center gap-gutter-xs">
+          <span class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label text-label-sm">2</span>
+          <span class="font-label text-label-sm text-on-surface">Business Info</span>
+        </li>
+        <li class="flex items-center gap-gutter-xs">
+          <span id="reg-step-3" class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label text-label-sm">3</span>
+          <span class="font-label text-label-sm text-on-surface">Verification Docs</span>
+        </li>
+        <li class="flex items-center gap-gutter-xs">
+          <span id="reg-step-4" class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-label text-label-sm">4</span>
+          <span id="reg-step-4-lbl" class="font-label text-label-sm text-on-surface-variant">Payout Setup</span>
+        </li>
+        <li class="flex items-center gap-gutter-xs">
+          <span id="reg-step-5" class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-label text-label-sm">5</span>
+          <span id="reg-step-5-lbl" class="font-label text-label-sm text-on-surface-variant">Submission</span>
+        </li>
+      </ol>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left: Multi-Step Registration Form -->
+        <section class="lg:col-span-8 bg-surface border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-outline-variant">
+            <h1 class="font-headline text-headline-md text-on-surface">Register Your Verified Business</h1>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Complete all verification steps to earn the LUNGOBAY Verified Seller badge and sell across Cameroon.
+            </p>
+          </div>
+
+          <form id="seller-reg-form" class="flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="biz-name" class="font-label text-label-md text-on-surface">Registered Business Name</label>
+                <input id="biz-name" type="text" required value="Bafoussam Electro SARL" class="rounded-sm border-outline-variant font-body text-body-md text-on-surface">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="owner-name" class="font-label text-label-md text-on-surface">Business Owner Full Name</label>
+                <input id="owner-name" type="text" required value="Victorine Fotso" class="rounded-sm border-outline-variant font-body text-body-md text-on-surface">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="biz-city" class="font-label text-label-md text-on-surface">City &amp; Region</label>
+                <input id="biz-city" type="text" required value="Bafoussam, West Region" class="rounded-sm border-outline-variant font-body text-body-md text-on-surface">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="cni-num" class="font-label text-label-md text-on-surface">National ID (CNI)</label>
+                <input id="cni-num" type="text" required value="CM-109482710" class="rounded-sm border-outline-variant font-mono text-mono-sm text-on-surface tabular-nums">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="rccm-num" class="font-label text-label-md text-on-surface">RCCM / Tax ID (NIU)</label>
+                <input id="rccm-num" type="text" required value="RC/BFM/2024/B/0412" class="rounded-sm border-outline-variant font-mono text-mono-sm text-on-surface tabular-nums">
+              </div>
+            </div>
+
+            <!-- Payout Information -->
+            <div class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-md">
+              <h2 class="font-title text-title-md text-on-surface">Step 4: Payout Information</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="momo-payout" class="font-label text-label-md text-on-surface">MTN Mobile Money Number</label>
+                  <input id="momo-payout" type="tel" required value="+237 678 12 34 56" class="rounded-sm border-outline-variant font-mono text-mono-sm text-on-surface tabular-nums">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="om-payout" class="font-label text-label-md text-on-surface">Orange Money Number</label>
+                  <input id="om-payout" type="tel" required value="+237 699 88 77 66" class="rounded-sm border-outline-variant font-mono text-mono-sm text-on-surface tabular-nums">
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm">
+              <span class="font-body text-body-sm text-on-surface-variant">Reviewed by LUNGOBAY admins within 24–48 hours.</span>
+              <button type="submit" id="submit-app-btn" class="bg-secondary text-on-secondary font-label text-label-lg px-gutter-xl py-gutter-sm rounded hover:brightness-95">
+                Submit Application
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right: Verified Seller Badge & Application Statuses -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+          <div class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <h2 class="font-title text-title-sm text-on-surface">Verified Seller Badge Preview</h2>
+            <div class="bg-surface-container-low rounded p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <span id="badge-preview-name" class="font-title text-title-sm text-on-surface truncate">Bafoussam Electro SARL</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm shrink-0">
+                <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+                <span>Verified Seller</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <h2 class="font-title text-title-sm text-on-surface">Application Status</h2>
+            <span id="app-status-pill" class="font-label text-label-md bg-secondary-container text-on-secondary-container px-gutter-md py-gutter-xs rounded-full self-start">Pending Verification</span>
+            <p id="app-status-note" class="font-body text-body-sm text-on-surface-variant text-pretty">
+              Possible statuses: Pending verification, Under review, Verified, Rejected, or Suspended.
+            </p>
+            <a id="admin-review-link" href="admin.html#verification" class="hidden font-label text-label-sm text-primary hover:underline">
+              Inspect application in Admin Verification Queue &rarr;
+            </a>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer id="app-footer"></footer>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function initSellerRegister() {
+      const store = window.LungobayStore;
+      const ui = window.LungobayUI;
+
+      ui.renderFooter();
+
+      const bizInput = document.getElementById('biz-name');
+      const previewName = document.getElementById('badge-preview-name');
+      bizInput.addEventListener('input', () => {
+        previewName.textContent = bizInput.value.trim() || 'Your Store Name';
+      });
+
+      document.getElementById('seller-reg-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const app = store.submitSellerApplication({
+          businessName: bizInput.value.trim(),
+          ownerName: document.getElementById('owner-name').value.trim(),
+          cityRegion: document.getElementById('biz-city').value.trim(),
+          cni: document.getElementById('cni-num').value.trim(),
+          rccm: document.getElementById('rccm-num').value.trim(),
+          momo: document.getElementById('momo-payout').value.trim(),
+          om: document.getElementById('om-payout').value.trim()
+        });
+
+        document.getElementById('reg-step-3').className = 'w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label text-label-sm';
+        document.getElementById('reg-step-4').className = 'w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label text-label-sm';
+        document.getElementById('reg-step-5').className = 'w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-label text-label-sm';
+        document.getElementById('reg-step-4-lbl').className = 'font-label text-label-sm text-on-surface';
+        document.getElementById('reg-step-5-lbl').className = 'font-label text-label-sm text-on-surface';
+
+        const pill = document.getElementById('app-status-pill');
+        const note = document.getElementById('app-status-note');
+        pill.textContent = app.status;
+        pill.className = 'font-label text-label-md bg-primary text-on-primary px-gutter-md py-gutter-xs rounded-full self-start';
+        note.textContent = `Application for "${app.businessName}" submitted! LUNGOBAY administrators are reviewing your RCCM, NIU, and store details.`;
+        document.getElementById('admin-review-link').classList.remove('hidden');
+
+        ui.showToast(`Seller application submitted for ${app.businessName}`);
+      });
+    })();
+  </script>
+</body>
+</html>

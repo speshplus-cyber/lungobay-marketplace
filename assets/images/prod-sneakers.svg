@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5F6F8"/>
+      <stop offset="100%" stop-color="#E2E5EC"/>
+    </linearGradient>
+    <linearGradient id="upper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#24304A"/>
+      <stop offset="100%" stop-color="#101D36"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F5B82E"/>
+      <stop offset="100%" stop-color="#E0A11B"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="305" cy="430" rx="195" ry="26" fill="#101D36" opacity="0.12"/>
+  <g transform="translate(80, 175)">
+    <!-- Midsole & EVA Cushion -->
+    <path d="M32 210 C80 222 210 225 325 220 C395 216 438 205 442 190 C444 178 426 172 405 170 L45 175 C28 178 20 198 32 210 Z" fill="#FFFFFF" stroke="#D8DEE8" stroke-width="3"/>
+    <path d="M34 212 C110 225 250 226 430 202 C434 211 418 220 390 224 C250 236 110 234 38 220 Z" fill="#101D36"/>
+    <!-- Knit Upper -->
+    <path d="M46 176 C42 135 55 82 88 64 C110 52 136 82 162 84 C190 86 218 44 238 40 C266 56 300 94 345 118 C395 144 432 152 436 174 C405 186 210 188 46 176 Z" fill="url(#upper)"/>
+    <!-- Heel Pull & Collar Trim -->
+    <path d="M84 65 C106 54 134 82 162 84 C146 98 122 106 94 94 Z" fill="#EDF0F5"/>
+    <path d="M62 84 L48 56 C46 50 56 46 62 52 L78 72 Z" fill="url(#accent)"/>
+    <!-- Breathable Knit Ribbing & Side Stripe -->
+    <path d="M165 112 C205 128 260 144 335 152" stroke="#F5B82E" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M175 132 C215 144 265 156 320 162" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.85"/>
+    <!-- Laces -->
+    <g stroke="#FFFFFF" stroke-width="6" stroke-linecap="round">
+      <line x1="238" y1="54" x2="262" y2="66"/>
+      <line x1="255" y1="68" x2="280" y2="80"/>
+      <line x1="274" y1="84" x2="300" y2="96"/>
+      <line x1="294" y1="100" x2="320" y2="112"/>
+    </g>
+    <!-- Mesh Texture Dots -->
+    <g fill="#EDF0FF" opacity="0.22">
+      <circle cx="115" cy="135" r="3"/><circle cx="132" cy="135" r="3"/><circle cx="149" cy="135" r="3"/>
+      <circle cx="123" cy="150" r="3"/><circle cx="140" cy="150" r="3"/><circle cx="157" cy="150" r="3"/>
+      <circle cx="355" cy="148" r="3"/><circle cx="372" cy="152" r="3"/><circle cx="389" cy="156" r="3"/>
+    </g>
+  </g>
+</svg>

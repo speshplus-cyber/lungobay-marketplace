@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Central Dashboard — LUNGOBAY</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- SELLER CENTRAL SIDEBAR -->
+    <aside id="seller-sidebar" aria-label="Seller Navigation" class="hidden lg:flex fixed inset-y-0 left-0 z-50 lg:static w-64 bg-primary text-on-primary min-h-screen flex-col shrink-0 border-r border-primary-container overflow-y-auto shadow-xl lg:shadow-none">
+      <div class="flex flex-col gap-gutter-md p-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-primary-container">
+          <a href="index.html" class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-secondary text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">storefront</span>
+            <span class="font-headline text-headline-sm">
+              <span class="text-on-primary">LUNGO</span><span class="text-secondary">BAY</span>
+            </span>
+          </a>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="font-label text-label-sm bg-primary-container text-secondary px-gutter-sm py-gutter-xs rounded-sm">SELLER</span>
+            <button type="button" id="close-seller-sb" aria-label="Close seller menu" class="lg:hidden p-gutter-xs text-on-primary-container hover:text-on-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-primary-container rounded p-gutter-sm flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-sm text-on-primary">Douala Tech Hub</span>
+          <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-tertiary-container">
+            <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+            <span>Verified Seller</span>
+          </span>
+        </div>
+
+        <nav id="seller-nav" class="flex flex-col gap-gutter-xs"></nav>
+      </div>
+    </aside>
+
+    <!-- MAIN SELLER WORKSPACE -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- TOP SELLER BAR -->
+      <header class="bg-surface border-b border-outline-variant px-gutter-md lg:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" id="toggle-seller-sb" aria-label="Toggle seller menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <h1 class="font-headline text-headline-sm text-on-surface">Seller Central</h1>
+            <span class="font-body text-body-sm text-on-surface-variant">Akwa, Douala &bull; Store Rating 4.9 &#9733; (1,240 reviews)</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="index.html" class="font-label text-label-sm text-primary hover:underline">View Marketplace</a>
+          <a href="#add-product" class="inline-flex items-center gap-gutter-xs bg-secondary text-on-secondary font-label text-label-md px-gutter-md py-gutter-xs rounded hover:brightness-95">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">add</span>
+            <span>Add New Product</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- 1. SELLER OVERVIEW METRICS -->
+        <section id="dashboard" aria-labelledby="seller-kpi-heading" class="flex flex-col gap-gutter-md">
+          <h2 id="seller-kpi-heading" class="font-title text-title-md text-on-surface">Store Performance Overview</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <article class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+              <span class="font-label text-label-md text-on-surface-variant">Total Revenue</span>
+              <span id="kpi-rev" class="font-mono text-mono-md text-on-surface tabular-nums"></span>
+              <span class="font-label text-label-sm text-tertiary">+14.2% this month</span>
+            </article>
+
+            <article class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+              <span class="font-label text-label-md text-on-surface-variant">Orders Summary</span>
+              <span id="kpi-orders" class="font-title text-title-md text-on-surface tabular-nums"></span>
+              <span id="kpi-orders-sub" class="font-body text-body-sm text-on-surface-variant tabular-nums"></span>
+            </article>
+
+            <article class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+              <span class="font-label text-label-md text-on-surface-variant">Products Listed</span>
+              <span id="kpi-skus" class="font-title text-title-md text-on-surface tabular-nums"></span>
+              <span class="font-body text-body-sm text-on-surface-variant">Active in marketplace catalog</span>
+            </article>
+
+            <article class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-xs h-full">
+              <span class="font-label text-label-md text-on-surface-variant">Available Escrow Balance</span>
+              <span id="kpi-avail" class="font-mono text-mono-md text-tertiary tabular-nums"></span>
+              <span id="kpi-awaiting" class="font-body text-body-sm text-on-surface-variant tabular-nums"></span>
+            </article>
+          </div>
+        </section>
+
+        <!-- 2. SELLER ESCROW WALLET + SALES CHART -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <section id="escrow-wallet" aria-labelledby="wallet-heading" class="lg:col-span-6 bg-surface border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-trust-green text-headline-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">shield_lock</span>
+                <h2 id="wallet-heading" class="font-title text-title-md text-on-surface">Seller Escrow Wallet</h2>
+              </div>
+              <button type="button" id="request-payout-btn" class="bg-secondary text-on-secondary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm hover:brightness-95">
+                Request Payout (MoMo)
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="bg-tertiary-container rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-tertiary-container">Available for Payout</span>
+                <span id="wallet-avail" class="font-mono text-mono-md text-on-tertiary-container tabular-nums"></span>
+                <span class="font-body text-body-sm text-on-tertiary-container">Delivery confirmed by buyers</span>
+              </div>
+
+              <div class="bg-secondary-container rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-secondary-container">Awaiting Delivery Confirmation</span>
+                <span id="wallet-awaiting" class="font-mono text-mono-md text-on-secondary-container tabular-nums"></span>
+                <span class="font-body text-body-sm text-on-secondary-container">Held in buyer-protection escrow</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-on-surface-variant">Total Sales</span>
+                <span id="wallet-sales" class="font-mono text-mono-sm text-on-surface tabular-nums"></span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-on-surface-variant">Total Payouts</span>
+                <span id="wallet-payouts" class="font-mono text-mono-sm text-on-surface tabular-nums"></span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm text-on-surface-variant">Commissions (8%)</span>
+                <span id="wallet-commissions" class="font-mono text-mono-sm text-on-surface tabular-nums"></span>
+              </div>
+            </div>
+          </section>
+
+          <section id="analytics" aria-labelledby="sales-chart-heading" class="lg:col-span-6 bg-surface border border-outline-variant rounded p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 id="sales-chart-heading" class="font-title text-title-md text-on-surface">Weekly Sales Performance</h2>
+              <span class="font-label text-label-sm text-on-surface-variant">Last 7 days (FCFA)</span>
+            </div>
+            <div class="grid grid-cols-7 gap-gutter-sm items-end h-36 pt-gutter-md border-b border-outline-variant pb-gutter-xs">
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><div class="w-4 bg-primary rounded-t-sm h-16"></div><span class="font-label text-label-sm text-on-surface-variant">Mon</span></div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><div class="w-4 bg-primary rounded-t-sm h-20"></div><span class="font-label text-label-sm text-on-surface-variant">Tue</span></div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><div class="w-4 bg-primary rounded-t-sm h-12"></div><span class="font-label text-label-sm text-on-surface-variant">Wed</span></div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><div class="w-4 bg-primary rounded-t-sm h-24"></div><span class="font-label text-label-sm text-on-surface-variant">Thu</span></div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><div class="w-4 bg-primary rounded-t-sm h-20"></div><span class="font-label text-label-sm text-on-surface-variant">Fri</span></div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><div class="w-4 bg-secondary rounded-t-sm h-24"></div><span class="font-label text-label-sm text-on-surface-variant">Sat</span></div>
+              <div class="flex flex-col items-center gap-gutter-xs h-full justify-end"><div class="w-4 bg-trust-green rounded-t-sm h-16"></div><span class="font-label text-label-sm text-on-surface">Sun</span></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- 3. RECENT ORDERS TABLE -->
+        <section id="orders" aria-labelledby="seller-orders-heading" class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <h2 id="seller-orders-heading" class="font-title text-title-md text-on-surface">Recent Store Orders</h2>
+            <a href="tracking.html" class="font-label text-label-md text-primary hover:underline">Open Logistics Tracker</a>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[820px] text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant text-on-surface-variant">
+                  <th class="py-gutter-sm pr-gutter-md font-label text-label-sm">Order ID</th>
+                  <th class="py-gutter-sm pr-gutter-md font-label text-label-sm">Customer</th>
+                  <th class="py-gutter-sm pr-gutter-md font-label text-label-sm">Product</th>
+                  <th class="py-gutter-sm pr-gutter-md font-label text-label-sm">Amount</th>
+                  <th class="py-gutter-sm pr-gutter-md font-label text-label-sm">Status</th>
+                  <th class="py-gutter-sm font-label text-label-sm text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="seller-orders-tbody" class="divide-y divide-outline-variant"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 4. QUICK PRODUCT MANAGEMENT & STORE CATALOG -->
+        <section id="add-product" aria-labelledby="product-mgmt-heading" class="bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-sm border-b border-outline-variant">
+            <h2 id="product-mgmt-heading" class="font-title text-title-md text-on-surface">Product Management — Quick Listing</h2>
+            <span class="font-body text-body-sm text-on-surface-variant">Configure FCFA pricing, category, and stock for immediate marketplace listing</span>
+          </div>
+
+          <form id="quick-list-form" class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md">
+            <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+              <label for="prod-title" class="font-label text-label-md text-on-surface">Product Title</label>
+              <input id="prod-title" type="text" required placeholder="e.g. HP EliteBook 840 G8 16GB" class="rounded-sm border-outline-variant font-body text-body-md text-on-surface">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="prod-price" class="font-label text-label-md text-on-surface">Price (FCFA)</label>
+              <input id="prod-price" type="number" required min="500" placeholder="320000" class="rounded-sm border-outline-variant font-mono text-mono-sm text-on-surface tabular-nums">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="prod-cat" class="font-label text-label-md text-on-surface">Category</label>
+              <select id="prod-cat" class="rounded-sm border-outline-variant font-body text-body-md text-on-surface">
+                <option>Computers &amp; Laptops</option>
+                <option>Phones &amp; Tablets</option>
+                <option>Electronics &amp; Audio</option>
+                <option>Home &amp; Lifestyle</option>
+              </select>
+            </div>
+            <div class="md:col-span-4 flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+              <span class="font-body text-body-sm text-on-surface-variant">Published listings immediately appear in search &amp; catalog with Verified Seller escrow protection.</span>
+              <button type="submit" class="bg-secondary text-on-secondary font-label text-label-md px-gutter-lg py-gutter-sm rounded hover:brightness-95">
+                Publish Listing
+              </button>
+            </div>
+          </form>
+
+          <div id="products" class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-sm text-on-surface">Active Store Products (Douala Tech Hub)</h3>
+            <div id="seller-products-list" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-sm"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function initSellerDashboard() {
+      const store = window.LungobayStore;
+      const ui = window.LungobayUI;
+
+      const sellerNavItems = [
+        { href: '#dashboard', icon: 'dashboard', label: 'Dashboard', active: true },
+        { href: '#products', icon: 'inventory_2', label: 'Products' },
+        { href: '#add-product', icon: 'add_box', label: 'Add New Product' },
+        { href: '#products', icon: 'warehouse', label: 'Inventory' },
+        { href: '#orders', icon: 'shopping_bag', label: 'Orders', badge: '18' },
+        { href: 'disputes.html', icon: 'assignment_return', label: 'Returns' },
+        { href: '#orders', icon: 'group', label: 'Customers' },
+        { href: 'seller-register.html', icon: 'badge', label: 'Store Profile' },
+        { href: '#add-product', icon: 'campaign', label: 'Promotions' },
+        { href: '#analytics', icon: 'bar_chart', label: 'Sales Analytics' },
+        { href: '#escrow-wallet', icon: 'shield_lock', label: 'Escrow Balance', green: true },
+        { href: '#escrow-wallet', icon: 'account_balance_wallet', label: 'Payouts' },
+        { href: 'admin.html#ledger', icon: 'receipt_long', label: 'Transaction History' },
+        { href: 'product.html', icon: 'star', label: 'Reviews' },
+        { href: 'disputes.html', icon: 'support_agent', label: 'Support' },
+        { href: 'seller-register.html', icon: 'settings', label: 'Settings' }
+      ];
+
+      document.getElementById('seller-nav').innerHTML = sellerNavItems
+        .map(
+          (item) => `
+        <a href="${item.href}" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded ${item.active ? 'bg-secondary text-on-secondary' : 'text-on-primary-container hover:bg-primary-container hover:text-on-primary'} font-label text-label-md">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined ${item.green ? 'text-trust-green' : ''} text-title-md" aria-hidden="true">${item.icon}</span>
+            <span>${item.label}</span>
+          </span>
+          ${item.badge ? `<span class="font-label text-label-sm bg-secondary text-on-secondary px-gutter-xs rounded-full tabular-nums">${item.badge}</span>` : ''}
+        </a>
+      `
+        )
+        .join('');
+
+      document.getElementById('toggle-seller-sb').addEventListener('click', () => {
+        const sb = document.getElementById('seller-sidebar');
+        sb.classList.toggle('hidden');
+        sb.classList.toggle('flex');
+      });
+      document.getElementById('close-seller-sb')?.addEventListener('click', () => {
+        const sb = document.getElementById('seller-sidebar');
+        sb.classList.add('hidden');
+        sb.classList.remove('flex');
+      });
+
+      function renderSellerWorkspace() {
+        const state = store.getState();
+        const seller = state.sellers.find((s) => s.id === 'douala-tech-hub') || state.sellers[0];
+
+        document.getElementById('kpi-rev').textContent = store.formatFCFA(seller.totalRevenue);
+        document.getElementById('kpi-orders').textContent = `${seller.totalOrders} Total Orders`;
+        document.getElementById('kpi-orders-sub').textContent = `${seller.pendingOrders} Pending • ${seller.completedOrders} Completed`;
+        document.getElementById('kpi-skus').textContent = `${seller.activeSkus} Active SKUs`;
+        document.getElementById('kpi-avail').textContent = store.formatFCFA(seller.availableEscrow);
+        document.getElementById('kpi-awaiting').textContent = `Awaiting confirmation: ${store.formatFCFA(seller.awaitingEscrow)}`;
+
+        document.getElementById('wallet-avail').textContent = store.formatFCFA(seller.availableEscrow);
+        document.getElementById('wallet-awaiting').textContent = store.formatFCFA(seller.awaitingEscrow);
+        document.getElementById('wallet-sales').textContent = store.formatFCFA(seller.totalRevenue);
+        document.getElementById('wallet-payouts').textContent = store.formatFCFA(seller.totalPayouts);
+        document.getElementById('wallet-commissions').textContent = store.formatFCFA(seller.commissions);
+
+        const storeOrders = state.orders.filter((o) => o.sellerId === 'douala-tech-hub');
+        const tbody = document.getElementById('seller-orders-tbody');
+        tbody.innerHTML = storeOrders
+          .map((o) => {
+            const canDispatch = o.status.includes('Awaiting Fulfilment');
+            const badgeClass =
+              o.status === 'Completed'
+                ? 'bg-tertiary-container text-on-tertiary-container'
+                : canDispatch
+                  ? 'bg-secondary-container text-on-secondary-container'
+                  : 'bg-primary text-on-primary';
+
+            return `
+              <tr>
+                <td class="py-gutter-sm pr-gutter-md font-mono text-mono-sm text-on-surface tabular-nums">${ui.escapeHtml(o.id)}</td>
+                <td class="py-gutter-sm pr-gutter-md font-body text-body-sm text-on-surface">${ui.escapeHtml(o.customerName)} &bull; ${ui.escapeHtml(o.customerLocation)}</td>
+                <td class="py-gutter-sm pr-gutter-md font-body text-body-sm text-on-surface">${ui.escapeHtml(o.productTitle)}</td>
+                <td class="py-gutter-sm pr-gutter-md font-mono text-mono-sm text-on-surface tabular-nums">${store.formatFCFA(o.amount)}</td>
+                <td class="py-gutter-sm pr-gutter-md"><span class="inline-flex whitespace-nowrap font-label text-label-sm ${badgeClass} px-gutter-sm py-gutter-xs rounded-full">${ui.escapeHtml(o.status)}</span></td>
+                <td class="py-gutter-sm text-right">
+                  ${
+                    canDispatch
+                      ? `<button type="button" data-dispatch-id="${ui.escapeHtml(o.id)}" class="bg-primary text-on-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm hover:bg-primary-container">Dispatch</button>`
+                      : `<a href="tracking.html?order=${encodeURIComponent(o.id)}" class="inline-block bg-surface-container text-on-surface font-label text-label-sm px-gutter-md py-gutter-xs rounded-sm border border-outline-variant hover:border-primary">Track</a>`
+                  }
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+
+        tbody.querySelectorAll('[data-dispatch-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-dispatch-id');
+            store.advanceOrderTracking(id, 6, 'Out for Delivery');
+            ui.showToast(`Order ${id} dispatched via CamPost Express!`);
+            renderSellerWorkspace();
+          });
+        });
+
+        const sellerProducts = state.products.filter((p) => p.sellerId === 'douala-tech-hub');
+        document.getElementById('seller-products-list').innerHTML = sellerProducts
+          .map(
+            (p) => `
+          <a href="product.html?id=${encodeURIComponent(p.id)}" class="border border-outline-variant rounded p-gutter-sm flex items-center gap-gutter-sm hover:border-primary bg-surface-container-low">
+            <img src="${ui.escapeHtml(p.image)}" alt="${ui.escapeHtml(p.shortTitle)}" class="w-12 h-12 rounded-sm object-cover shrink-0">
+            <div class="min-w-0 flex-1">
+              <div class="font-title text-title-sm text-on-surface truncate">${ui.escapeHtml(p.shortTitle)}</div>
+              <div class="font-mono text-mono-sm text-primary tabular-nums">${store.formatFCFA(p.price)} &bull; Stock: ${p.stockCount}</div>
+            </div>
+          </a>
+        `
+          )
+          .join('');
+      }
+
+      document.getElementById('request-payout-btn').addEventListener('click', () => {
+        const paid = store.requestSellerPayout('douala-tech-hub', 'MTN Mobile Money');
+        if (paid > 0) {
+          ui.showToast(`Payout of ${store.formatFCFA(paid)} sent to Douala Tech Hub MTN MoMo!`);
+          renderSellerWorkspace();
+        } else {
+          ui.showToast('No available escrow balance ready for payout.', 'info');
+        }
+      });
+
+      document.getElementById('quick-list-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('prod-title').value;
+        const price = document.getElementById('prod-price').value;
+        const category = document.getElementById('prod-cat').value;
+        const created = store.publishProduct({ title, price, category, sellerId: 'douala-tech-hub' });
+        document.getElementById('prod-title').value = '';
+        document.getElementById('prod-price').value = '';
+        renderSellerWorkspace();
+        ui.showToast(`Published "${created.shortTitle}" to live catalog!`, 'success', 'View Item', () => {
+          window.location.href = `product.html?id=${encodeURIComponent(created.id)}`;
+        });
+      });
+
+      renderSellerWorkspace();
+    })();
+  </script>
+</body>
+</html>
