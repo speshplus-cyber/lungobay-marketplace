@@ -194,7 +194,11 @@
       <div class="border-t border-primary-container">
         <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
           <span class="font-body text-body-sm text-on-primary-container">${escapeHtml(t('footer.copyright'))}</span>
-          <span class="font-label text-label-sm text-secondary">${escapeHtml(t('footer.slogan'))}</span>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="/sitemap" class="font-label text-label-sm text-on-primary-container hover:text-secondary">Sitemap</a>
+            <a href="/sitemap.xml" class="font-label text-label-sm text-on-primary-container hover:text-secondary">XML Sitemap</a>
+            <span class="font-label text-label-sm text-secondary">${escapeHtml(t('footer.slogan'))}</span>
+          </div>
         </div>
       </div>
     `;
