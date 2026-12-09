@@ -1270,8 +1270,31 @@
     try {
       return await apiRequest('/api/sellers?mine=1', { method: 'GET' });
     } catch (_) {
-      return { authenticated: isAuthenticated(), myApplications: [] };
+      return { authenticated: isAuthenticated(), myApplications: [], myShop: null };
     }
+  }
+
+  async function saveShopAsync(shopData) {
+    const resp = await apiRequest('/api/sellers', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'save_shop', ...(shopData || {}) })
+    });
+    if (resp && resp.shop) {
+      const idx = state.sellers.findIndex((s) => s.id === resp.shop.id);
+      if (idx >= 0) {
+        state.sellers[idx] = { ...state.sellers[idx], ...resp.shop };
+      } else {
+        state.sellers.unshift(resp.shop);
+      }
+      saveState();
+      await refresh();
+      return resp.shop;
+    }
+    throw new Error('Could not save shop configuration');
+  }
+
+  async function getShopBySlug(slug) {
+    return apiRequest('/api/sellers?slug=' + encodeURIComponent(String(slug || '').trim()), { method: 'GET' });
   }
 
   function updateSellerApplicationStatus(appId, status) {
@@ -1352,6 +1375,31 @@
     saveState();
     fireSync('/api/products', 'POST', { action: 'publish', title, price: cleanPrice, category, stockCount, condition, sellerId: seller.id });
     return newProd;
+  }
+
+  async function publishProductAsync(prodData) {
+    const resp = await apiRequest('/api/products', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'publish', ...(prodData || {}) })
+    });
+    if (resp && resp.product) {
+      state.products.unshift(resp.product);
+      saveState();
+      await refresh();
+      return resp.product;
+    }
+    throw new Error('Could not publish product');
+  }
+
+  async function deleteProductAsync(productId) {
+    const resp = await apiRequest('/api/products', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'delete', productId })
+    });
+    state.products = state.products.filter((p) => String(p.id) !== String(productId));
+    saveState();
+    await refresh();
+    return resp;
   }
 
   function requestSellerPayout(sellerId, channel, skipServer = false) {
@@ -1458,8 +1506,12 @@
     submitSellerApplication,
     submitSellerApplicationAsync,
     getMySellerApplications,
+    saveShopAsync,
+    getShopBySlug,
     updateSellerApplicationStatus,
     publishProduct,
+    publishProductAsync,
+    deleteProductAsync,
     requestSellerPayout,
     addProductReview,
     addProductQuestion,

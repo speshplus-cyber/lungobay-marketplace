@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create My Shop &bull; Storefront Builder | LUNGOBAY Cameroon</title>
+  <meta name="description" content="Launch your LUNGOBAY online shop in 2 minutes. Personalise your storefront cover banner, logo, theme color, upload product photos with FCFA pricing, and share your WhatsApp shop link.">
+  <meta name="keywords" content="create online shop Cameroon, LUNGOBAY create shop, Douala merchant storefront, MTN MoMo store builder, Yaounde ecommerce shop">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.lungobay.com/create-shop">
+  <meta property="og:site_name" content="LUNGOBAY">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Create My Shop | LUNGOBAY Storefront Studio">
+  <meta property="og:description" content="Build your personalised Cameroonian online storefront in 2 minutes with cover customisation, instant product upload, and Fapshi Mobile Money checkout.">
+  <meta property="og:url" content="https://www.lungobay.com/create-shop">
+  <meta property="og:image" content="https://www.lungobay.com/assets/images/seller-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0F172A">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script src="/js/tailwind-config.js?v=20261208c"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css?v=20261208c">
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header id="app-header"></header>
+
+    <main class="flex-1 max-w-page-max w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- TOP STUDIO HEADER -->
+      <section class="bg-primary text-on-primary rounded-md p-gutter-lg md:p-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md border border-outline-variant">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary/20 text-secondary font-label text-label-sm self-start">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">bolt</span>
+            <span>2-Minute Storefront Studio</span>
+          </div>
+          <h1 class="font-headline text-headline-lg text-on-primary text-balance">Create &amp; Personalise Your Shop</h1>
+          <p class="font-body text-body-md text-on-primary-container">
+            Customise your cover banner, upload products in seconds, and share your live WhatsApp &amp; Fapshi-protected shop link across Cameroon.
+          </p>
+        </div>
+
+        <div id="studio-top-actions" class="hidden flex-wrap items-center gap-gutter-sm">
+          <button type="button" id="toggle-online-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-tertiary text-on-tertiary font-label text-label-md">
+            <span class="w-2 h-2 rounded-full bg-on-tertiary"></span>
+            <span id="toggle-online-label">Shop Online</span>
+          </button>
+          <a id="open-live-shop-btn" href="/shop" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-md hover:brightness-95">
+            <span>View Live Shop</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- AUTH GATE FOR GUESTS -->
+      <section id="studio-auth-gate" class="hidden bg-surface border border-outline-variant rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-md max-w-2xl mx-auto w-full">
+        <div class="w-14 h-14 rounded-full bg-secondary/20 text-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md text-secondary" aria-hidden="true">add_business</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-on-surface">Sign in to Launch &amp; Own Your Storefront</h2>
+        <p class="font-body text-body-md text-on-surface-variant max-w-lg">
+          Your shop URL, custom cover banner, product catalog, and MTN MoMo / Orange Money escrow payouts are permanently linked to your LUNGOBAY merchant account.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
+          <a href="/auth?tab=register&role=business&next=%2Fcreate-shop" class="inline-flex items-center gap-gutter-xs bg-secondary text-on-secondary font-label text-label-lg px-gutter-lg py-gutter-sm rounded-full hover:brightness-95">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_add</span>
+            <span>Create Free Merchant Account</span>
+          </a>
+          <a href="/auth?tab=login&next=%2Fcreate-shop" class="inline-flex items-center gap-gutter-xs bg-surface-container text-on-surface font-label text-label-lg px-gutter-lg py-gutter-sm rounded-full border border-outline-variant hover:bg-surface-container-high">
+            <span>I Already Have an Account</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- MAIN BUILDER WORKSPACE -->
+      <div id="studio-workspace" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- LEFT 7 COLS: 3-STEP BUILDER -->
+        <section class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <!-- 3-STEP TABS -->
+          <div role="tablist" aria-label="Shop Setup Steps" class="grid grid-cols-3 gap-gutter-xs bg-surface border border-outline-variant p-gutter-xs rounded-md">
+            <button type="button" id="tab-btn-identity" role="tab" aria-selected="true" class="py-gutter-sm px-gutter-sm rounded font-label text-label-md bg-primary text-on-primary flex items-center justify-center gap-gutter-xs">
+              <span>1. Shop &amp; Cover</span>
+            </button>
+            <button type="button" id="tab-btn-products" role="tab" aria-selected="false" class="py-gutter-sm px-gutter-sm rounded font-label text-label-md text-on-surface hover:bg-surface-container-low flex items-center justify-center gap-gutter-xs">
+              <span>2. Upload Products</span>
+            </button>
+            <button type="button" id="tab-btn-share" role="tab" aria-selected="false" class="py-gutter-sm px-gutter-sm rounded font-label text-label-md text-on-surface hover:bg-surface-container-low flex items-center justify-center gap-gutter-xs">
+              <span>3. Share &amp; Go Live</span>
+            </button>
+          </div>
+
+          <div id="studio-feedback" class="hidden rounded-sm p-gutter-sm font-label text-label-md" role="status"></div>
+
+          <!-- STEP 1: SHOP & COVER PERSONALISATION -->
+          <form id="shop-identity-form" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+              <div>
+                <h2 class="font-title text-title-md text-on-surface">Shop Identity &amp; Cover Personalisation</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Give customers a memorable storefront in seconds.</p>
+              </div>
+              <span class="font-mono text-label-sm px-gutter-xs py-1 rounded bg-surface-container text-on-surface-variant" id="slug-preview-badge">/shop?slug=...</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="shop-name" class="font-label text-label-md text-on-surface">Shop Name *</label>
+                <input id="shop-name" type="text" required placeholder="e.g. Bonanjo Tech &amp; Style" class="rounded-sm border-outline-variant font-body text-body-md">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="shop-phone" class="font-label text-label-md text-on-surface">WhatsApp &amp; MoMo Phone *</label>
+                <input id="shop-phone" type="tel" required placeholder="+237 677 123 456" class="rounded-sm border-outline-variant font-mono text-body-md">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="shop-tagline" class="font-label text-label-md text-on-surface">Shop Tagline / Bio</label>
+              <input id="shop-tagline" type="text" maxlength="140" placeholder="e.g. Original electronics &amp; fashion delivered same-day in Douala and nationwide" class="rounded-sm border-outline-variant font-body text-body-md">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="shop-location" class="font-label text-label-md text-on-surface">City / Region</label>
+                <select id="shop-location" class="rounded-sm border-outline-variant font-body text-body-md"></select>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="shop-specialty" class="font-label text-label-md text-on-surface">Main Category</label>
+                <select id="shop-specialty" class="rounded-sm border-outline-variant font-body text-body-md">
+                  <option value="Phones &amp; Tablets">Phones &amp; Tablets</option>
+                  <option value="Computers &amp; Laptops">Computers &amp; Laptops</option>
+                  <option value="Electronics &amp; Audio">Electronics &amp; Audio</option>
+                  <option value="Fashion">Fashion &amp; Apparel</option>
+                  <option value="Beauty &amp; Personal Care">Beauty &amp; Personal Care</option>
+                  <option value="Home &amp; Furniture">Home &amp; Lifestyle</option>
+                  <option value="Appliances">Appliances</option>
+                  <option value="Groceries">Groceries &amp; Pantry</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- THEME COLOR SWATCHES -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Storefront Accent Theme</span>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button type="button" data-color="#0F172A" class="theme-swatch w-9 h-9 rounded-full border-2 border-primary" style="background:#0F172A;" aria-label="Midnight Slate"></button>
+                <button type="button" data-color="#EA580C" class="theme-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#EA580C;" aria-label="Cameroon Sunset Amber"></button>
+                <button type="button" data-color="#0D9488" class="theme-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#0D9488;" aria-label="Emerald Teal"></button>
+                <button type="button" data-color="#7C3AED" class="theme-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#7C3AED;" aria-label="Royal Purple"></button>
+                <button type="button" data-color="#B91C1C" class="theme-swatch w-9 h-9 rounded-full border-2 border-transparent" style="background:#B91C1C;" aria-label="Crimson"></button>
+                <label class="inline-flex items-center gap-gutter-xs ml-gutter-xs font-label text-label-sm text-on-surface-variant cursor-pointer">
+                  <span>Custom:</span>
+                  <input id="shop-accent-color" type="color" value="#EA580C" class="w-8 h-8 p-0 border-0 rounded cursor-pointer bg-transparent">
+                </label>
+              </div>
+            </div>
+
+            <!-- COVER BANNER PERSONALISATION -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Cover Banner Image</span>
+                <label class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-primary-container text-on-primary font-label text-label-sm cursor-pointer hover:bg-primary">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">upload</span>
+                  <span>Upload Your Own Cover</span>
+                  <input id="cover-file-input" type="file" accept="image/*" class="hidden">
+                </label>
+              </div>
+              <div class="grid grid-cols-4 gap-gutter-xs">
+                <button type="button" data-cover="/assets/images/seller-banner.jpg" class="cover-preset relative h-16 rounded-sm overflow-hidden border-2 border-primary">
+                  <img src="/assets/images/seller-banner.jpg" alt="Merchant Workspace Cover" class="w-full h-full object-cover">
+                </button>
+                <button type="button" data-cover="/assets/images/hero-marketplace.jpg" class="cover-preset relative h-16 rounded-sm overflow-hidden border-2 border-transparent">
+                  <img src="/assets/images/hero-marketplace.jpg" alt="Marketplace Showcase Cover" class="w-full h-full object-cover">
+                </button>
+                <button type="button" data-cover="/assets/images/prod-smartphone.jpg" class="cover-preset relative h-16 rounded-sm overflow-hidden border-2 border-transparent">
+                  <img src="/assets/images/prod-smartphone.jpg" alt="Tech &amp; Mobile Cover" class="w-full h-full object-cover">
+                </button>
+                <button type="button" data-cover="/assets/images/prod-home-lamp.jpg" class="cover-preset relative h-16 rounded-sm overflow-hidden border-2 border-transparent">
+                  <img src="/assets/images/prod-home-lamp.jpg" alt="Lifestyle &amp; Decor Cover" class="w-full h-full object-cover">
+                </button>
+              </div>
+            </div>
+
+            <!-- LOGO UPLOAD -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <div id="logo-form-preview" class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-title-md overflow-hidden border border-outline-variant">LB</div>
+                <div>
+                  <span class="font-label text-label-md text-on-surface block">Shop Logo / Avatar</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Optional square photo or automatic initials</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <label class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm border border-outline-variant bg-surface-container-low font-label text-label-sm cursor-pointer hover:bg-surface-container">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">add_a_photo</span>
+                  <span>Upload Logo</span>
+                  <input id="logo-file-input" type="file" accept="image/*" class="hidden">
+                </label>
+                <button type="button" id="clear-logo-btn" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm text-on-surface-variant hover:text-error">Reset</button>
+              </div>
+            </div>
+
+            <div class="pt-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+              <button type="submit" id="save-shop-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-xs bg-secondary text-on-secondary font-label text-label-lg px-gutter-lg py-gutter-sm rounded-full hover:brightness-95">
+                <span>Save Shop &amp; Add Products</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- STEP 2: DOUBAYI-INSPIRED FAST PRODUCT UPLOADER -->
+          <div id="shop-products-panel" class="hidden flex flex-col gap-gutter-md">
+            <form id="fast-product-form" class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <div>
+                  <h2 class="font-title text-title-md text-on-surface">Upload a Product (2 Fields Required)</h2>
+                  <p class="font-body text-body-sm text-on-surface-variant">Enter product name and price in FCFA, snap or attach a photo, and publish immediately.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md">
+                <div class="sm:col-span-7 flex flex-col gap-gutter-xs">
+                  <label for="prod-title" class="font-label text-label-md text-on-surface">Product Name *</label>
+                  <input id="prod-title" type="text" required placeholder="e.g. Samsung Galaxy A55 5G (128GB)" class="rounded-sm border-outline-variant font-body text-body-md">
+                </div>
+                <div class="sm:col-span-5 flex flex-col gap-gutter-xs">
+                  <label for="prod-price" class="font-label text-label-md text-on-surface">Price (FCFA) *</label>
+                  <input id="prod-price" type="number" min="500" step="100" required placeholder="245000" class="rounded-sm border-outline-variant font-mono text-body-md">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="prod-category" class="font-label text-label-md text-on-surface">Category</label>
+                  <select id="prod-category" class="rounded-sm border-outline-variant font-body text-body-md">
+                    <option value="Phones &amp; Tablets">Phones &amp; Tablets</option>
+                    <option value="Computers">Computers</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Beauty &amp; Personal Care">Beauty &amp; Personal Care</option>
+                    <option value="Home &amp; Furniture">Home &amp; Furniture</option>
+                    <option value="Appliances">Appliances</option>
+                    <option value="Groceries">Groceries</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="prod-old-price" class="font-label text-label-md text-on-surface">Old Price (Optional Promo)</label>
+                  <input id="prod-old-price" type="number" min="0" step="100" placeholder="295000" class="rounded-sm border-outline-variant font-mono text-body-md">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="prod-stock" class="font-label text-label-md text-on-surface">Stock Qty</label>
+                  <input id="prod-stock" type="number" min="1" value="10" class="rounded-sm border-outline-variant font-mono text-body-md">
+                </div>
+              </div>
+
+              <!-- PHOTO DROP / UPLOAD -->
+              <div class="bg-surface-container-low border border-dashed border-outline rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <img id="prod-img-preview" src="/assets/images/prod-smartphone.jpg" alt="Product Photo Preview" class="w-16 h-16 rounded object-cover border border-outline-variant bg-surface">
+                  <div>
+                    <span class="font-label text-label-md text-on-surface block">Product Photo</span>
+                    <span class="font-body text-body-sm text-on-surface-variant" id="prod-img-status">Auto-compressed for fast Cameroon 3G/4G loading</span>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <label class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm cursor-pointer hover:brightness-110">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">photo_camera</span>
+                    <span>Upload Photo</span>
+                    <input id="prod-file-input" type="file" accept="image/*" class="hidden">
+                  </label>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="prod-desc" class="font-label text-label-md text-on-surface">Short Description (Optional)</label>
+                <textarea id="prod-desc" rows="2" placeholder="Highlight warranty, delivery speed, colors, or key features..." class="rounded-sm border-outline-variant font-body text-body-md"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+                <button type="submit" id="publish-add-another-btn" class="inline-flex items-center justify-center gap-gutter-xs bg-secondary text-on-secondary font-label text-label-lg px-gutter-lg py-gutter-sm rounded-full hover:brightness-95">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_circle</span>
+                  <span>Publish &amp; Add Another</span>
+                </button>
+                <button type="button" id="go-to-share-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-outline-variant bg-surface-container font-label text-label-md text-on-surface hover:bg-surface-container-high">
+                  <span>Next: Share &amp; Go Live</span>
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- SHOP PRODUCTS LIST -->
+            <div class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h3 class="font-title text-title-sm text-on-surface">Products in Your Shop (<span id="my-products-count">0</span>)</h3>
+                <a id="products-view-shop-link" href="/shop" class="font-label text-label-sm text-primary hover:underline">Open Customer View &rarr;</a>
+              </div>
+              <div id="my-shop-products-list" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm"></div>
+            </div>
+          </div>
+
+          <!-- STEP 3: SHARE & GO LIVE -->
+          <div id="shop-share-panel" class="hidden bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-10 h-10 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">rocket_launch</span>
+              </span>
+              <div>
+                <h2 class="font-title text-title-md text-on-surface">Your Storefront Is Ready to Share!</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Copy your link below or share directly to WhatsApp Status &amp; customer chats.</p>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-gutter-sm">
+              <input id="share-url-input" type="text" readonly class="flex-1 bg-transparent border-0 font-mono text-body-sm text-on-surface focus:ring-0 p-0" value="https://www.lungobay.com/shop">
+              <button type="button" id="copy-shop-url-btn" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-sm shrink-0">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">content_copy</span>
+                <span>Copy Link</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <a id="share-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs bg-tertiary text-on-tertiary font-label text-label-lg px-gutter-md py-gutter-sm rounded-full hover:brightness-95">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">chat</span>
+                <span>Share on WhatsApp</span>
+              </a>
+              <a id="visit-storefront-btn" href="/shop" class="inline-flex items-center justify-center gap-gutter-xs bg-secondary text-on-secondary font-label text-label-lg px-gutter-md py-gutter-sm rounded-full hover:brightness-95">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">storefront</span>
+                <span>Visit My Live Shop</span>
+              </a>
+            </div>
+
+            <div class="border-t border-outline-variant pt-gutter-md grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <a href="/seller-register" class="bg-surface-container-low border border-outline-variant rounded p-gutter-md hover:border-primary flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">verified_user</span>
+                <div>
+                  <span class="font-title text-title-sm text-on-surface block">Get Verified Business Badge</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Optional RCCM / NIU KYB check in our Business Safe Space for trusted status.</span>
+                </div>
+              </a>
+              <a href="/seller" class="bg-surface-container-low border border-outline-variant rounded p-gutter-md hover:border-primary flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary" aria-hidden="true">account_balance_wallet</span>
+                <div>
+                  <span class="font-title text-title-sm text-on-surface block">Open Seller Central</span>
+                  <span class="font-body text-body-sm text-on-surface-variant">Track customer orders &amp; withdraw Fapshi Mobile Money payouts.</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT 5 COLS: LIVE STOREFRONT PREVIEW -->
+        <aside class="lg:col-span-5 lg:sticky lg:top-6 flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between px-gutter-xs">
+            <span class="font-label text-label-md text-on-surface flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md text-primary" aria-hidden="true">visibility</span>
+              <span>Live Customer Storefront Preview</span>
+            </span>
+            <span id="preview-status-pill" class="font-label text-label-sm px-gutter-xs py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container">Online</span>
+          </div>
+
+          <!-- STOREFRONT MOCK FRAME -->
+          <div class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm">
+            <div class="relative h-36 bg-primary">
+              <img id="preview-cover-img" src="/assets/images/seller-banner.jpg" alt="Shop Cover Preview" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent"></div>
+              <div id="preview-accent-bar" class="absolute top-0 left-0 right-0 h-1.5" style="background:#EA580C;"></div>
+            </div>
+
+            <div class="px-gutter-md pb-gutter-md -mt-8 relative flex flex-col gap-gutter-sm">
+              <div class="flex items-end justify-between gap-gutter-sm">
+                <div id="preview-logo-badge" class="w-16 h-16 rounded-full border-4 border-surface bg-primary text-on-primary flex items-center justify-center font-headline text-title-lg overflow-hidden shadow-sm">LB</div>
+                <span id="preview-whatsapp-chip" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full text-white font-label text-label-sm" style="background:#EA580C;">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chat</span>
+                  <span>WhatsApp</span>
+                </span>
+              </div>
+
+              <div>
+                <div class="flex items-center gap-gutter-xs">
+                  <h3 id="preview-shop-name" class="font-headline text-title-lg text-on-surface">Your LUNGOBAY Shop</h3>
+                  <span id="preview-verified-icon" class="hidden material-symbols-outlined text-body-md text-tertiary" style="font-variation-settings: 'FILL' 1;" title="Verified Merchant">verified</span>
+                </div>
+                <p id="preview-shop-tagline" class="font-body text-body-sm text-on-surface-variant">Fast Cameroon delivery &bull; Escrow protected</p>
+                <p id="preview-shop-meta" class="font-label text-label-sm text-on-surface-variant mt-1">Douala (Littoral) &bull; Phones &amp; Tablets</p>
+              </div>
+
+              <!-- CIRCULAR CATEGORY HIGHLIGHTS (DOUBAYI STYLE) -->
+              <div class="flex items-center gap-gutter-sm overflow-x-auto py-gutter-xs border-t border-b border-outline-variant">
+                <div class="flex flex-col items-center gap-1 shrink-0">
+                  <div class="w-11 h-11 rounded-full border-2 flex items-center justify-center bg-surface-container-low" id="preview-bubble-all" style="border-color:#EA580C;">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">apps</span>
+                  </div>
+                  <span class="font-label text-label-sm">All</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 shrink-0">
+                  <div class="w-11 h-11 rounded-full border border-outline-variant flex items-center justify-center bg-surface-container-low">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">local_offer</span>
+                  </div>
+                  <span class="font-label text-label-sm">Deals</span>
+                </div>
+                <div class="flex flex-col items-center gap-1 shrink-0">
+                  <div class="w-11 h-11 rounded-full border border-outline-variant flex items-center justify-center bg-surface-container-low">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified_user</span>
+                  </div>
+                  <span class="font-label text-label-sm">Escrow</span>
+                </div>
+              </div>
+
+              <!-- PREVIEW PRODUCTS GRID -->
+              <div id="preview-products-grid" class="grid grid-cols-2 gap-gutter-xs pt-gutter-xs"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer id="app-footer"></footer>
+  </div>
+
+  <script src="/js/i18n.js?v=20261208c"></script>
+  <script src="/js/store.js?v=20261208c"></script>
+  <script src="/js/ui.js?v=20261208c"></script>
+  <script>
+    (async function () {
+      const store = window.LungobayStore;
+      const ui = window.LungobayUI;
+      await store.ready;
+      ui.renderShell('seller');
+
+      const authGate = document.getElementById('studio-auth-gate');
+      const workspace = document.getElementById('studio-workspace');
+      const topActions = document.getElementById('studio-top-actions');
+      const feedback = document.getElementById('studio-feedback');
+
+      if (!store.isAuthenticated()) {
+        authGate.classList.remove('hidden');
+        return;
+      }
+
+      workspace.classList.remove('hidden');
+      topActions.classList.remove('hidden');
+      topActions.classList.add('flex');
+
+      const tabButtons = {
+        identity: document.getElementById('tab-btn-identity'),
+        products: document.getElementById('tab-btn-products'),
+        share: document.getElementById('tab-btn-share')
+      };
+      const panels = {
+        identity: document.getElementById('shop-identity-form'),
+        products: document.getElementById('shop-products-panel'),
+        share: document.getElementById('shop-share-panel')
+      };
+
+      const draft = {
+        id: '',
+        slug: '',
+        name: '',
+        tagline: '',
+        location: store.getState().selectedCity || 'Douala (Littoral)',
+        specialty: 'Phones & Tablets',
+        whatsappPhone: store.getState().customer.phone || '+237 6',
+        accentColor: '#EA580C',
+        coverImage: '/assets/images/seller-banner.jpg',
+        logoImage: '',
+        isOnline: true,
+        verified: false
+      };
+      let pendingProdImage = '/assets/images/prod-smartphone.jpg';
+
+      function slugify(txt) {
+        return String(txt || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'my-shop';
+      }
+
+      function showFeedback(msg, isError) {
+        feedback.textContent = msg;
+        feedback.className = 'rounded-sm p-gutter-sm font-label text-label-md ' +
+          (isError ? 'bg-error-container text-on-error-container' : 'bg-tertiary-container text-on-tertiary-container');
+        feedback.classList.remove('hidden');
+      }
+
+      function switchTab(key) {
+        Object.keys(tabButtons).forEach((k) => {
+          const active = k === key;
+          tabButtons[k].setAttribute('aria-selected', String(active));
+          tabButtons[k].className = active
+            ? 'py-gutter-sm px-gutter-sm rounded font-label text-label-md bg-primary text-on-primary flex items-center justify-center gap-gutter-xs'
+            : 'py-gutter-sm px-gutter-sm rounded font-label text-label-md text-on-surface hover:bg-surface-container-low flex items-center justify-center gap-gutter-xs';
+          panels[k].classList.toggle('hidden', !active);
+        });
+      }
+
+      Object.keys(tabButtons).forEach((k) => {
+        tabButtons[k].addEventListener('click', () => switchTab(k));
+      });
+
+      // Populate cities
+      const locSelect = document.getElementById('shop-location');
+      locSelect.innerHTML = store.CITIES.map((c) => `<option value="${ui.escapeHtml(c)}">${ui.escapeHtml(c)}</option>`).join('');
+
+      // Load owner's shop if already saved
+      const mine = await store.getMySellerApplications();
+      const customer = store.getState().customer || {};
+      if (mine && mine.myShop) {
+        Object.assign(draft, mine.myShop);
+      } else {
+        const latestApp = mine && Array.isArray(mine.myApplications) && mine.myApplications[0];
+        draft.name = (latestApp && latestApp.businessName) || ((customer.name ? customer.name.split(' ')[0] : 'My') + ' Store');
+        draft.slug = slugify(draft.name);
+        draft.location = (latestApp && latestApp.cityRegion) || customer.city || store.CITIES[0];
+        draft.whatsappPhone = (latestApp && latestApp.momoPhone) || customer.phone || '+237 677 000 000';
+      }
+
+      // Bind initial form values
+      document.getElementById('shop-name').value = draft.name;
+      document.getElementById('shop-phone').value = draft.whatsappPhone;
+      document.getElementById('shop-tagline').value = draft.tagline || '';
+      locSelect.value = store.CITIES.includes(draft.location) ? draft.location : store.CITIES[0];
+      document.getElementById('shop-specialty').value = draft.specialty || 'Phones & Tablets';
+      document.getElementById('shop-accent-color').value = draft.accentColor || '#EA580C';
+
+      function compressImageFile(file, maxW, maxH) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              let w = img.width;
+              let h = img.height;
+              const ratio = Math.min(maxW / w, maxH / h, 1);
+              w = Math.round(w * ratio);
+              h = Math.round(h * ratio);
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', 0.78));
+            };
+            img.onerror = () => reject(new Error('Invalid image file'));
+            img.src = reader.result;
+          };
+          reader.onerror = () => reject(new Error('Could not read file'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function getShopProducts() {
+        const all = store.getState().products || [];
+        if (!draft.id) return [];
+        return all.filter((p) => p.sellerId === draft.id);
+      }
+
+      function updatePreview() {
+        const nameVal = document.getElementById('shop-name').value.trim() || 'Your LUNGOBAY Shop';
+        const tagVal = document.getElementById('shop-tagline').value.trim() || 'Fast Cameroon delivery &bull; Escrow protected';
+        const locVal = locSelect.value || 'Douala (Littoral)';
+        const specVal = document.getElementById('shop-specialty').value || 'Marketplace';
+        const colorVal = draft.accentColor || '#EA580C';
+        const activeSlug = draft.slug || slugify(nameVal);
+        const initials = nameVal.split(/\s+/).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase() || 'LB';
+
+        document.getElementById('slug-preview-badge').textContent = '/shop?slug=' + activeSlug;
+        document.getElementById('preview-shop-name').textContent = nameVal;
+        document.getElementById('preview-shop-tagline').textContent = tagVal;
+        document.getElementById('preview-shop-meta').textContent = locVal + ' \u2022 ' + specVal;
+        document.getElementById('preview-cover-img').src = draft.coverImage || '/assets/images/seller-banner.jpg';
+        document.getElementById('preview-accent-bar').style.background = colorVal;
+        document.getElementById('preview-whatsapp-chip').style.background = colorVal;
+        document.getElementById('preview-bubble-all').style.borderColor = colorVal;
+        document.getElementById('preview-verified-icon').classList.toggle('hidden', !draft.verified);
+
+        const renderLogo = (el) => {
+          if (draft.logoImage) {
+            el.innerHTML = `<img src="${ui.escapeHtml(draft.logoImage)}" alt="Logo" class="w-full h-full object-cover">`;
+          } else {
+            el.textContent = initials;
+          }
+        };
+        renderLogo(document.getElementById('preview-logo-badge'));
+        renderLogo(document.getElementById('logo-form-preview'));
+
+        // Online/Draft pill
+        const onlineBtn = document.getElementById('toggle-online-btn');
+        const onlineLabel = document.getElementById('toggle-online-label');
+        const previewStatus = document.getElementById('preview-status-pill');
+        onlineLabel.textContent = draft.isOnline ? 'Shop Online' : 'Draft Mode';
+        onlineBtn.className = draft.isOnline
+          ? 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-tertiary text-on-tertiary font-label text-label-md'
+          : 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface font-label text-label-md';
+        previewStatus.textContent = draft.isOnline ? 'Online' : 'Draft';
+
+        // URL links
+        const fullUrl = 'https://www.lungobay.com/shop?slug=' + encodeURIComponent(activeSlug);
+        const relUrl = '/shop?slug=' + encodeURIComponent(activeSlug);
+        document.getElementById('open-live-shop-btn').href = relUrl;
+        document.getElementById('products-view-shop-link').href = relUrl;
+        document.getElementById('visit-storefront-btn').href = relUrl;
+        document.getElementById('share-url-input').value = fullUrl;
+        const waText = encodeURIComponent(`Shop "${nameVal}" now on LUNGOBAY Cameroon with Mobile Money Escrow Protection: ${fullUrl}`);
+        document.getElementById('share-whatsapp-btn').href = 'https://wa.me/?text=' + waText;
+
+        renderProducts();
+      }
+
+      function renderProducts() {
+        const prods = getShopProducts();
+        document.getElementById('my-products-count').textContent = String(prods.length);
+        const previewGrid = document.getElementById('preview-products-grid');
+        const listEl = document.getElementById('my-shop-products-list');
+
+        if (!prods.length) {
+          previewGrid.innerHTML = `<div class="col-span-2 py-gutter-md text-center font-body text-body-sm text-on-surface-variant bg-surface-container-low rounded">Add your first product in Step 2 to see it live here.</div>`;
+          listEl.innerHTML = `<div class="col-span-2 font-body text-body-sm text-on-surface-variant">No products added to your shop yet.</div>`;
+          return;
+        }
+
+        previewGrid.innerHTML = prods.slice(0, 4).map((p) => `
+          <div class="border border-outline-variant rounded overflow-hidden bg-surface flex flex-col">
+            <img src="${ui.escapeHtml(p.image)}" alt="${ui.escapeHtml(p.title)}" class="w-full h-24 object-cover bg-surface-container-low">
+            <div class="p-2 flex flex-col gap-0.5">
+              <span class="font-title text-label-sm text-on-surface truncate">${ui.escapeHtml(p.title)}</span>
+              <span class="font-mono text-label-sm font-semibold" style="color:${ui.escapeHtml(draft.accentColor)}">${store.formatFCFA(p.price)}</span>
+            </div>
+          </div>
+        `).join('');
+
+        listEl.innerHTML = prods.map((p) => `
+          <div class="border border-outline-variant rounded p-gutter-sm flex items-center justify-between gap-gutter-sm bg-surface-container-low">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <img src="${ui.escapeHtml(p.image)}" alt="${ui.escapeHtml(p.title)}" class="w-12 h-12 rounded object-cover shrink-0 bg-surface">
+              <div class="min-w-0">
+                <p class="font-title text-label-md text-on-surface truncate">${ui.escapeHtml(p.title)}</p>
+                <p class="font-mono text-label-sm text-primary">${store.formatFCFA(p.price)} &bull; Stock: ${p.stockCount || 1}</p>
+              </div>
+            </div>
+            <button type="button" data-del-id="${ui.escapeHtml(p.id)}" class="delete-prod-btn text-on-surface-variant hover:text-error p-1" title="Remove product">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>
+            </button>
+          </div>
+        `).join('');
+
+        listEl.querySelectorAll('.delete-prod-btn').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-del-id');
+            try {
+              await store.deleteProductAsync(id);
+              showFeedback('Product removed from your shop.', false);
+              updatePreview();
+            } catch (err) {
+              showFeedback(err.message || 'Could not remove product', true);
+            }
+          });
+        });
+      }
+
+      // Live bindings
+      ['shop-name', 'shop-tagline', 'shop-phone'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updatePreview);
+      });
+      locSelect.addEventListener('change', updatePreview);
+      document.getElementById('shop-specialty').addEventListener('change', updatePreview);
+
+      document.querySelectorAll('.theme-swatch').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          draft.accentColor = btn.getAttribute('data-color');
+          document.getElementById('shop-accent-color').value = draft.accentColor;
+          updatePreview();
+        });
+      });
+      document.getElementById('shop-accent-color').addEventListener('input', (e) => {
+        draft.accentColor = e.target.value;
+        updatePreview();
+      });
+
+      document.querySelectorAll('.cover-preset').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          draft.coverImage = btn.getAttribute('data-cover');
+          document.querySelectorAll('.cover-preset').forEach((b) => {
+            b.classList.toggle('border-primary', b === btn);
+            b.classList.toggle('border-transparent', b !== btn);
+          });
+          updatePreview();
+        });
+      });
+
+      document.getElementById('cover-file-input').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          draft.coverImage = await compressImageFile(file, 960, 540);
+          updatePreview();
+          showFeedback('Custom cover banner ready! Click Save Shop to publish.', false);
+        } catch (err) {
+          showFeedback(err.message, true);
+        }
+      });
+
+      document.getElementById('logo-file-input').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          draft.logoImage = await compressImageFile(file, 256, 256);
+          updatePreview();
+        } catch (err) {
+          showFeedback(err.message, true);
+        }
+      });
+
+      document.getElementById('clear-logo-btn').addEventListener('click', () => {
+        draft.logoImage = '';
+        updatePreview();
+      });
+
+      document.getElementById('prod-file-input').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          pendingProdImage = await compressImageFile(file, 640, 640);
+          document.getElementById('prod-img-preview').src = pendingProdImage;
+          document.getElementById('prod-img-status').textContent = 'Custom photo attached (' + file.name + ')';
+        } catch (err) {
+          showFeedback(err.message, true);
+        }
+      });
+
+      async function persistShop(nextTab) {
+        const payload = {
+          name: document.getElementById('shop-name').value.trim(),
+          whatsappPhone: document.getElementById('shop-phone').value.trim(),
+          momoPhone: document.getElementById('shop-phone').value.trim(),
+          tagline: document.getElementById('shop-tagline').value.trim(),
+          location: locSelect.value,
+          specialty: document.getElementById('shop-specialty').value,
+          accentColor: draft.accentColor,
+          coverImage: draft.coverImage,
+          logoImage: draft.logoImage,
+          isOnline: draft.isOnline
+        };
+        const btn = document.getElementById('save-shop-btn');
+        btn.disabled = true;
+        try {
+          const saved = await store.saveShopAsync(payload);
+          Object.assign(draft, saved);
+          updatePreview();
+          showFeedback(`Shop "${saved.name}" saved! Your live link is /shop?slug=${saved.slug}`, false);
+          if (nextTab) switchTab(nextTab);
+          return saved;
+        } catch (err) {
+          showFeedback(err.message || 'Could not save shop', true);
+          return null;
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      document.getElementById('shop-identity-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await persistShop('products');
+      });
+
+      document.getElementById('toggle-online-btn').addEventListener('click', async () => {
+        draft.isOnline = !draft.isOnline;
+        if (draft.id) {
+          await persistShop(null);
+        } else {
+          updatePreview();
+        }
+      });
+
+      async function submitProductForm(moveToShare) {
+        const title = document.getElementById('prod-title').value.trim();
+        const price = Number(document.getElementById('prod-price').value);
+        if (!title || !(price > 0)) {
+          if (moveToShare) {
+            switchTab('share');
+            return;
+          }
+          showFeedback('Please enter a product name and valid FCFA price.', true);
+          return;
+        }
+
+        if (!draft.id) {
+          const saved = await persistShop('products');
+          if (!saved) return;
+        }
+
+        const btn = document.getElementById('publish-add-another-btn');
+        btn.disabled = true;
+        try {
+          const prod = await store.publishProductAsync({
+            title,
+            price,
+            originalPrice: Number(document.getElementById('prod-old-price').value) || undefined,
+            category: document.getElementById('prod-category').value,
+            stockCount: Number(document.getElementById('prod-stock').value) || 10,
+            sellerId: draft.id,
+            image: pendingProdImage,
+            description: document.getElementById('prod-desc').value.trim()
+          });
+          document.getElementById('prod-title').value = '';
+          document.getElementById('prod-price').value = '';
+          document.getElementById('prod-old-price').value = '';
+          document.getElementById('prod-desc').value = '';
+          pendingProdImage = '/assets/images/prod-smartphone.jpg';
+          document.getElementById('prod-img-preview').src = pendingProdImage;
+          document.getElementById('prod-img-status').textContent = 'Auto-compressed for fast Cameroon 3G/4G loading';
+          updatePreview();
+          showFeedback(`"${prod.title}" published to your shop!`, false);
+          if (moveToShare) switchTab('share');
+        } catch (err) {
+          showFeedback(err.message || 'Could not publish product', true);
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      document.getElementById('fast-product-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await submitProductForm(false);
+      });
+
+      document.getElementById('go-to-share-btn').addEventListener('click', async () => {
+        await submitProductForm(true);
+      });
+
+      document.getElementById('copy-shop-url-btn').addEventListener('click', async () => {
+        const input = document.getElementById('share-url-input');
+        try {
+          await navigator.clipboard.writeText(input.value);
+        } catch (_) {
+          input.select();
+          document.execCommand('copy');
+        }
+        showFeedback('Storefront link copied to clipboard!', false);
+      });
+
+      updatePreview();
+    })();
+  </script>
+</body>
+</html>

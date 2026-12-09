@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merchant Storefront | LUNGOBAY Cameroon</title>
+  <meta name="description" content="Shop verified local Cameroonian merchant storefronts on LUNGOBAY with Mobile Money Escrow Protection, nationwide delivery, and direct WhatsApp customer support.">
+  <meta name="keywords" content="Cameroon online shop, LUNGOBAY storefront, Douala merchant store, MTN MoMo shopping, Orange Money escrow">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.lungobay.com/shop">
+  <meta property="og:site_name" content="LUNGOBAY">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Merchant Storefront | LUNGOBAY Cameroon">
+  <meta property="og:description" content="Browse personalised local merchant storefronts on LUNGOBAY Cameroon with escrow buyer protection.">
+  <meta property="og:url" content="https://www.lungobay.com/shop">
+  <meta property="og:image" content="https://www.lungobay.com/assets/images/seller-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0F172A">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/site.webmanifest">
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script src="/js/tailwind-config.js?v=20261208c"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css?v=20261208c">
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header id="app-header"></header>
+
+    <main class="flex-1 max-w-page-max w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- DIRECTORY FALLBACK WHEN NO ?slug= IS PASSED -->
+      <section id="shop-directory-section" class="hidden flex flex-col gap-gutter-md">
+        <div class="bg-primary text-on-primary rounded-md p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-primary">LUNGOBAY Merchant Storefronts</h1>
+            <p class="font-body text-body-md text-on-primary-container">Discover verified local shops across Cameroon or launch your own in 2 minutes.</p>
+          </div>
+          <a href="/create-shop" class="inline-flex items-center gap-gutter-xs bg-secondary text-on-secondary font-label text-label-lg px-gutter-lg py-gutter-sm rounded-full hover:brightness-95">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_business</span>
+            <span>Create My Shop</span>
+          </a>
+        </div>
+        <div id="shop-directory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md"></div>
+      </section>
+
+      <!-- STOREFRONT VIEW WHEN ?slug= IS PRESENT -->
+      <div id="shop-storefront-view" class="hidden flex flex-col gap-gutter-lg">
+        <!-- COVER BANNER & IDENTITY -->
+        <section class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm">
+          <div class="relative h-48 md:h-64 bg-primary">
+            <img id="shop-cover-img" src="/assets/images/seller-banner.jpg" alt="Merchant Cover Banner" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+            <div id="shop-accent-strip" class="absolute top-0 left-0 right-0 h-2" style="background:#EA580C;"></div>
+          </div>
+
+          <div class="px-gutter-lg pb-gutter-lg -mt-10 relative flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-end gap-gutter-md">
+              <div id="shop-logo-avatar" class="w-20 h-20 md:w-24 md:h-24 rounded-full border-4 border-surface bg-primary text-on-primary flex items-center justify-center font-headline text-headline-md overflow-hidden shadow-md shrink-0">LB</div>
+              <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <h1 id="shop-title" class="font-headline text-headline-md md:text-headline-lg text-on-surface">Loading Shop...</h1>
+                  <span id="shop-verified-pill" class="hidden inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-body-sm" style="font-variation-settings:'FILL' 1;" aria-hidden="true">verified</span>
+                    <span>Verified</span>
+                  </span>
+                </div>
+                <p id="shop-tagline" class="font-body text-body-md text-on-surface-variant"></p>
+                <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm text-on-surface-variant">
+                  <span id="shop-location" class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">location_on</span><span>Cameroon</span></span>
+                  <span id="shop-rating" class="inline-flex items-center gap-1 text-on-surface tabular-nums">5.0 &#9733;</span>
+                  <span class="inline-flex items-center gap-1 text-tertiary"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">shield_lock</span><span>Fapshi Escrow Protected</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <a id="shop-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-tertiary text-on-tertiary font-label text-label-md hover:brightness-95">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">chat</span>
+                <span>WhatsApp Seller</span>
+              </a>
+              <button type="button" id="shop-share-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-outline-variant bg-surface-container font-label text-label-md text-on-surface hover:bg-surface-container-high">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">share</span>
+                <span>Share</span>
+              </button>
+              <a id="edit-own-shop-btn" href="/create-shop" class="hidden inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-secondary text-on-secondary font-label text-label-md hover:brightness-95">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">edit</span>
+                <span>Edit Shop</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- OFFLINE NOTICE IF MERCHANT SWITCHED SHOP TO DRAFT -->
+        <section id="shop-draft-notice" class="hidden bg-warning-container text-on-warning-container border border-outline rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined" aria-hidden="true">visibility_off</span>
+            <span class="font-label text-label-md">This shop is currently in Draft Mode. Merchants can switch it Online from Create My Shop Studio.</span>
+          </div>
+          <a href="/create-shop" class="font-label text-label-md underline">Go to Studio &rarr;</a>
+        </section>
+
+        <!-- CIRCULAR CATEGORY FILTER PILLS + SEARCH -->
+        <section class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div id="shop-category-pills" class="flex items-center gap-gutter-sm overflow-x-auto pb-1"></div>
+          <div class="flex items-center gap-gutter-xs w-full sm:w-64">
+            <input id="shop-search-input" type="search" placeholder="Search items in this shop..." class="w-full rounded-full border-outline-variant font-body text-body-sm py-gutter-xs px-gutter-md">
+          </div>
+        </section>
+
+        <!-- PRODUCTS GRID -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-on-surface">Shop Catalog (<span id="shop-items-count">0</span>)</h2>
+            <span id="shop-copy-toast" class="hidden font-label text-label-sm text-tertiary">Link copied!</span>
+          </div>
+          <div id="shop-products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter-md"></div>
+        </section>
+
+        <!-- DOUBAYI-STYLE BUILD YOUR OWN CTA FOOTER BANNER -->
+        <section class="bg-primary text-on-primary rounded-md p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-title text-title-md text-on-primary">Launch Your Own Storefront Like This</h2>
+            <p class="font-body text-body-sm text-on-primary-container">Create your LUNGOBAY shop in 2 minutes with cover customisation &amp; Mobile Money escrow payouts.</p>
+          </div>
+          <a href="/create-shop" class="inline-flex items-center gap-gutter-xs bg-secondary text-on-secondary font-label text-label-lg px-gutter-lg py-gutter-sm rounded-full hover:brightness-95">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_business</span>
+            <span>Create My Shop</span>
+          </a>
+        </section>
+      </div>
+    </main>
+
+    <footer id="app-footer"></footer>
+  </div>
+
+  <script src="/js/i18n.js?v=20261208c"></script>
+  <script src="/js/store.js?v=20261208c"></script>
+  <script src="/js/ui.js?v=20261208c"></script>
+  <script>
+    (async function () {
+      const store = window.LungobayStore;
+      const ui = window.LungobayUI;
+      await store.ready;
+      ui.renderShell('catalog');
+
+      const params = new URLSearchParams(window.location.search);
+      const slug = (params.get('slug') || '').trim();
+
+      if (!slug) {
+        const dirSection = document.getElementById('shop-directory-section');
+        const dirGrid = document.getElementById('shop-directory-grid');
+        dirSection.classList.remove('hidden');
+        const sellers = store.getState().sellers || [];
+        dirGrid.innerHTML = sellers.map((s) => `
+          <a href="/shop?slug=${encodeURIComponent(s.slug || s.id)}" class="card-lift bg-surface border border-outline-variant rounded-md overflow-hidden flex flex-col hover:border-primary">
+            <div class="h-28 bg-primary relative">
+              <img src="${ui.escapeHtml(s.coverImage || '/assets/images/seller-banner.jpg')}" alt="${ui.escapeHtml(s.name)}" class="w-full h-full object-cover">
+            </div>
+            <div class="p-gutter-md -mt-7 relative flex flex-col gap-gutter-xs">
+              <div class="w-12 h-12 rounded-full border-2 border-surface bg-primary text-on-primary flex items-center justify-center font-headline text-title-sm overflow-hidden">
+                ${s.logoImage ? `<img src="${ui.escapeHtml(s.logoImage)}" alt="${ui.escapeHtml(s.name)}" class="w-full h-full object-cover">` : ui.escapeHtml(s.initials || 'LB')}
+              </div>
+              <h2 class="font-title text-title-md text-on-surface">${ui.escapeHtml(s.name)}</h2>
+              <p class="font-body text-body-sm text-on-surface-variant">${ui.escapeHtml(s.location)} &bull; ${ui.escapeHtml(s.specialty || 'Storefront')}</p>
+              <span class="font-label text-label-sm text-primary pt-1">Visit Storefront &rarr;</span>
+            </div>
+          </a>
+        `).join('');
+        return;
+      }
+
+      const view = document.getElementById('shop-storefront-view');
+      view.classList.remove('hidden');
+
+      let payload;
+      try {
+        payload = await store.getShopBySlug(slug);
+      } catch (err) {
+        const fallback = (store.getState().sellers || []).find((s) => s.slug === slug || s.id === slug);
+        if (!fallback) {
+          document.getElementById('shop-title').textContent = 'Shop Not Found';
+          document.getElementById('shop-tagline').textContent = 'No storefront matches "' + slug + '". Launch your own shop or explore LUNGOBAY.';
+          document.getElementById('shop-products-grid').innerHTML = `<div class="col-span-full bg-surface border border-outline-variant rounded p-gutter-xl text-center"><a href="/create-shop" class="inline-flex items-center gap-gutter-xs bg-secondary text-on-secondary font-label text-label-lg px-gutter-lg py-gutter-sm rounded-full">Create This Shop Now</a></div>`;
+          return;
+        }
+        payload = {
+          shop: fallback,
+          products: (store.getState().products || []).filter((p) => p.sellerId === fallback.id)
+        };
+      }
+
+      const shop = payload.shop;
+      const allShopProducts = payload.products || [];
+      const accent = shop.accentColor || '#EA580C';
+
+      document.title = `${shop.name} | LUNGOBAY Storefront`;
+      document.getElementById('shop-cover-img').src = shop.coverImage || '/assets/images/seller-banner.jpg';
+      document.getElementById('shop-accent-strip').style.background = accent;
+      document.getElementById('shop-title').textContent = shop.name;
+      document.getElementById('shop-tagline').textContent = shop.tagline || `${shop.specialty || 'Quality products'} shipped across Cameroon with Fapshi Escrow Protection.`;
+      document.getElementById('shop-location').innerHTML = `<span class="material-symbols-outlined text-body-sm" aria-hidden="true">location_on</span><span>${ui.escapeHtml(shop.location || 'Cameroon')}</span>`;
+      document.getElementById('shop-rating').textContent = `${Number(shop.rating || 5).toFixed(1)} \u2605 (${Number(shop.reviewsCount || 1).toLocaleString()})`;
+
+      if (shop.verified) {
+        document.getElementById('shop-verified-pill').classList.remove('hidden');
+      }
+      if (shop.isOnline === false) {
+        document.getElementById('shop-draft-notice').classList.remove('hidden');
+      }
+
+      const avatar = document.getElementById('shop-logo-avatar');
+      if (shop.logoImage) {
+        avatar.innerHTML = `<img src="${ui.escapeHtml(shop.logoImage)}" alt="${ui.escapeHtml(shop.name)}" class="w-full h-full object-cover">`;
+      } else {
+        avatar.textContent = shop.initials || 'LB';
+      }
+
+      const waDigits = String(shop.whatsappPhone || '').replace(/[^\d]/g, '');
+      if (waDigits.length >= 9) {
+        const waBtn = document.getElementById('shop-wa-btn');
+        waBtn.href = `https://wa.me/${waDigits}?text=${encodeURIComponent('Hello ' + shop.name + ', I saw your shop on LUNGOBAY!')}`;
+        waBtn.classList.remove('hidden');
+      }
+
+      // Check if signed-in owner owns this shop to display Edit button
+      if (store.isAuthenticated()) {
+        try {
+          const mine = await store.getMySellerApplications();
+          if (mine && mine.myShop && mine.myShop.id === shop.id) {
+            document.getElementById('edit-own-shop-btn').classList.remove('hidden');
+          }
+        } catch (_) {}
+      }
+
+      let activeFilter = 'all';
+      let searchTerm = '';
+
+      const categories = ['all', 'deals', ...Array.from(new Set(allShopProducts.map((p) => p.category).filter(Boolean)))];
+      const pillsEl = document.getElementById('shop-category-pills');
+
+      function renderPills() {
+        pillsEl.innerHTML = categories.map((cat) => {
+          const selected = activeFilter === cat;
+          const label = cat === 'all' ? 'All Items' : cat === 'deals' ? '% Deals' : cat;
+          const icon = cat === 'all' ? 'apps' : cat === 'deals' ? 'local_offer' : 'category';
+          return `
+            <button type="button" data-cat="${ui.escapeHtml(cat)}" class="shop-pill flex flex-col items-center gap-1 px-2 shrink-0 group">
+              <span class="w-11 h-11 rounded-full flex items-center justify-center border-2 ${selected ? 'bg-primary text-on-primary' : 'bg-surface-container-low text-on-surface border-outline-variant group-hover:border-primary'}" style="${selected ? 'border-color:' + ui.escapeHtml(accent) : ''}">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">${icon}</span>
+              </span>
+              <span class="font-label text-label-sm whitespace-nowrap ${selected ? 'text-primary font-semibold' : 'text-on-surface-variant'}">${ui.escapeHtml(label)}</span>
+            </button>
+          `;
+        }).join('');
+
+        pillsEl.querySelectorAll('.shop-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeFilter = btn.getAttribute('data-cat');
+            renderPills();
+            renderProducts();
+          });
+        });
+      }
+
+      function renderProducts() {
+        const filtered = allShopProducts.filter((p) => {
+          if (activeFilter === 'deals' && !(p.discountPct > 0 || (p.originalPrice && p.originalPrice > p.price))) return false;
+          if (activeFilter !== 'all' && activeFilter !== 'deals' && p.category !== activeFilter) return false;
+          if (searchTerm) {
+            const hay = `${p.title} ${p.description || ''} ${p.category || ''}`.toLowerCase();
+            if (!hay.includes(searchTerm)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('shop-items-count').textContent = String(filtered.length);
+        const grid = document.getElementById('shop-products-grid');
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="col-span-full bg-surface border border-outline-variant rounded-md p-gutter-xl text-center font-body text-body-md text-on-surface-variant">No products matched in this category yet.</div>`;
+          return;
+        }
+        grid.innerHTML = filtered.map((p) => ui.renderProductCard(p)).join('');
+        ui.bindProductCardEvents(grid);
+      }
+
+      document.getElementById('shop-search-input').addEventListener('input', (e) => {
+        searchTerm = e.target.value.trim().toLowerCase();
+        renderProducts();
+      });
+
+      document.getElementById('shop-share-btn').addEventListener('click', async () => {
+        const shareUrl = window.location.href;
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+        } catch (_) {}
+        const toast = document.getElementById('shop-copy-toast');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2500);
+      });
+
+      renderPills();
+      renderProducts();
+    })();
+  </script>
+</body>
+</html>

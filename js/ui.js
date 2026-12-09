@@ -66,6 +66,11 @@
         </div>
 
         <div class="order-2 lg:order-3 flex items-center gap-gutter-sm md:gap-gutter-md shrink-0">
+          <a href="/create-shop" id="header-create-shop-cta" class="inline-flex items-center gap-gutter-xs px-gutter-sm md:px-gutter-md py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm md:text-label-md hover:brightness-95 transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_business</span>
+            <span>${escapeHtml(t('nav.createShop'))}</span>
+          </a>
+
           ${i18n ? i18n.renderLangToggleHtml() : ''}
 
           <a id="header-account-link" href="${store.isAuthenticated() ? '/account' : '/auth?tab=login'}" class="hidden md:flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm ${activeAccount ? 'bg-primary-container' : 'hover:bg-primary-container'} transition-colors duration-state-change">
@@ -173,6 +178,7 @@
         <div class="flex flex-col gap-gutter-sm">
           <h3 class="font-title text-title-sm text-on-primary">${escapeHtml(t('footer.sellOn'))}</h3>
           <ul class="flex flex-col gap-gutter-xs">
+            <li><a href="/create-shop" class="font-body text-body-sm text-secondary hover:underline">${escapeHtml(t('nav.createShop'))}</a></li>
             <li><a href="/seller-register" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.registerBusiness'))}</a></li>
             <li><a href="/seller-register" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('footer.bizVerification'))}</a></li>
             <li><a href="/seller" class="font-body text-body-sm text-on-primary-container hover:text-secondary">${escapeHtml(t('nav.sellerCentral'))}</a></li>

@@ -50,10 +50,10 @@
   }
   </script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="/js/tailwind-config.js?v=20261208b"></script>
+  <script src="/js/tailwind-config.js?v=20261208c"></script>
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css?v=20261208b">
+  <link rel="stylesheet" href="/css/styles.css?v=20261208c">
 </head>
 <body class="bg-surface-container-low text-on-surface antialiased">
   <div class="min-h-screen flex flex-col">
@@ -78,13 +78,19 @@
           </p>
 
           <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-            <a href="#flash-deals" class="inline-flex items-center justify-center gap-gutter-sm bg-secondary text-on-secondary font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:brightness-95 transition-colors duration-state-change">
+            <a href="/create-shop" class="inline-flex items-center justify-center gap-gutter-sm bg-secondary text-on-secondary font-label text-label-lg px-gutter-lg py-gutter-sm rounded-full hover:brightness-95 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_business</span>
+              <span data-i18n="home.createShop">Create My Shop</span>
+            </a>
+            <a href="#flash-deals" class="inline-flex items-center justify-center gap-gutter-sm bg-primary-container text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded border border-outline hover:bg-primary transition-colors duration-state-change">
               <span data-i18n="home.shopDeals">Shop Flash Deals</span>
             </a>
-            <a href="/seller-register" class="inline-flex items-center justify-center gap-gutter-sm bg-primary-container text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded border border-outline hover:bg-primary transition-colors duration-state-change">
-              <span data-i18n="home.sellBtn">Sell on LUNGOBAY</span>
-            </a>
           </div>
+          <p class="font-body text-body-sm text-on-primary-container">
+            <a href="/create-shop" class="inline-flex items-center gap-gutter-xs text-secondary hover:underline" data-i18n="home.merchantPrompt">
+              Are you a merchant? Launch your online storefront in 2 minutes &rarr;
+            </a>
+          </p>
         </div>
       </section>
 
@@ -147,9 +153,15 @@
           <p data-i18n="home.promoDesc" class="font-body text-body-md text-on-primary-container max-w-prose text-pretty">
             Register your verified business on LUNGOBAY, reach shoppers in all 10 regions, and receive automated Fapshi payouts via MTN Mobile Money or Orange Money upon delivery confirmation.
           </p>
-          <a href="/seller-register" class="inline-flex items-center justify-center gap-gutter-sm bg-secondary text-on-secondary font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:brightness-95 transition-colors duration-state-change">
-            <span data-i18n="home.registerStore">Register Your Store</span>
-          </a>
+          <div class="pt-gutter-xs flex flex-wrap gap-gutter-sm">
+            <a href="/create-shop" class="inline-flex items-center justify-center gap-gutter-sm bg-secondary text-on-secondary font-label text-label-lg px-gutter-lg py-gutter-sm rounded-full hover:brightness-95 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_business</span>
+              <span data-i18n="home.createShop">Create My Shop</span>
+            </a>
+            <a href="/seller-register" class="inline-flex items-center justify-center gap-gutter-sm bg-primary-container text-on-primary font-label text-label-lg px-gutter-md py-gutter-sm rounded border border-outline hover:bg-primary transition-colors duration-state-change">
+              <span data-i18n="home.registerStore">Register Your Store</span>
+            </a>
+          </div>
         </div>
         <div class="lg:col-span-5 min-h-[220px]">
           <img src="/assets/images/seller-banner.jpg" alt="Verified LUNGOBAY business owner preparing a customer order" loading="lazy" width="800" height="600" class="w-full h-full object-cover">
@@ -187,9 +199,9 @@
     <footer id="app-footer"></footer>
   </div>
 
-  <script src="/js/store.js?v=20261208b"></script>
-  <script src="/js/i18n.js?v=20261208b"></script>
-  <script src="/js/ui.js?v=20261208b"></script>
+  <script src="/js/store.js?v=20261208c"></script>
+  <script src="/js/i18n.js?v=20261208c"></script>
+  <script src="/js/ui.js?v=20261208c"></script>
   <script>
     (function initHomepage() {
       const store = window.LungobayStore;
@@ -243,7 +255,7 @@
         sellersGrid.innerHTML = sellers
           .map(
             (s) => `
-          <a href="/catalog?seller=${encodeURIComponent(s.name)}" class="card-lift bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm hover:border-primary h-full">
+          <a href="/shop?slug=${encodeURIComponent(s.slug || s.id)}" class="card-lift bg-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm hover:border-primary h-full">
             <div class="flex items-center justify-between gap-gutter-sm">
               <div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-title-md">${ui.escapeHtml(s.initials)}</div>
               <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm">

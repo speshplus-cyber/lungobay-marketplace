@@ -12,10 +12,10 @@
   <link rel="apple-touch-icon" href="/favicon.svg">
   <link rel="manifest" href="/site.webmanifest">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="/js/tailwind-config.js?v=20261208b"></script>
+  <script src="/js/tailwind-config.js?v=20261208c"></script>
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css?v=20261208b">
+  <link rel="stylesheet" href="/css/styles.css?v=20261208c">
 </head>
 <body class="bg-surface-container-low text-on-surface antialiased">
   <div class="min-h-screen flex flex-col">
@@ -37,6 +37,28 @@
 
       <!-- DASHBOARD MAIN PANEL -->
       <section aria-labelledby="dashboard-heading" class="lg:col-span-9 flex flex-col gap-gutter-lg">
+        <!-- MERCHANT QUICK-LAUNCH CTA -->
+        <div class="bg-primary text-on-primary rounded-md p-gutter-md md:p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md border border-outline-variant">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">storefront</span>
+            </span>
+            <div>
+              <h2 class="font-title text-title-md text-on-primary">Ready to Sell on LUNGOBAY?</h2>
+              <p class="font-body text-body-sm text-on-primary-container">Launch your own storefront template in 2 minutes: personalise your cover banner, upload product photos, and share your live WhatsApp shop link.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <a href="/create-shop" class="inline-flex items-center gap-gutter-xs bg-secondary text-on-secondary font-label text-label-lg px-gutter-lg py-gutter-sm rounded-full hover:brightness-95 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_business</span>
+              <span>Create My Shop</span>
+            </a>
+            <a href="/seller-register" class="inline-flex items-center gap-gutter-xs bg-primary-container text-on-primary font-label text-label-md px-gutter-md py-gutter-sm rounded border border-outline hover:bg-primary">
+              <span>Business KYB</span>
+            </a>
+          </div>
+        </div>
+
         <div class="flex flex-wrap items-center justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
             <h1 id="dashboard-heading" data-i18n="acc.overview" class="font-headline text-headline-lg text-on-surface">Account Overview</h1>
@@ -57,9 +79,9 @@
     <footer id="app-footer"></footer>
   </div>
 
-  <script src="/js/store.js?v=20261208b"></script>
-  <script src="/js/i18n.js?v=20261208b"></script>
-  <script src="/js/ui.js?v=20261208b"></script>
+  <script src="/js/store.js?v=20261208c"></script>
+  <script src="/js/i18n.js?v=20261208c"></script>
+  <script src="/js/ui.js?v=20261208c"></script>
   <script>
     (function initAccountDashboard() {
       const store = window.LungobayStore;
